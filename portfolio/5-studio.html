@@ -1,0 +1,564 @@
+<!-- SITE 5: RECORDING STUDIO — Nashville, creative neon design -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundLab - Recording Studio Nashville</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #0a0a0a; color: #e0e0e0; overflow-x: hidden; }
+
+        /* NEON GLOW UTILITY */
+        .neon-green { color: #00ff88; text-shadow: 0 0 10px rgba(0,255,136,0.5); }
+        .neon-pink { color: #ff00ff; text-shadow: 0 0 10px rgba(255,0,255,0.5); }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: rgba(10,10,10,0.85); backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 50px;
+        }
+        .logo { font-family: 'Oswald', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+        .logo span { color: #00ff88; }
+        nav ul { list-style: none; display: flex; gap: 30px; }
+        nav ul a {
+            text-decoration: none; color: #888; font-size: 13px; font-weight: 500;
+            text-transform: uppercase; letter-spacing: 1.5px; transition: 0.3s;
+        }
+        nav ul a:hover { color: #00ff88; }
+        .nav-cta {
+            padding: 10px 24px; border: 1px solid #00ff88; color: #00ff88; border-radius: 4px;
+            text-decoration: none; font-size: 12px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1.5px; transition: 0.3s;
+        }
+        .nav-cta:hover { background: #00ff88; color: #0a0a0a; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative; padding: 120px 50px 80px;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(0,255,136,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(255,0,255,0.06) 0%, transparent 50%),
+                #0a0a0a;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=1400&fit=crop') center/cover;
+            opacity: 0.12;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; }
+        .hero-tag {
+            display: inline-block; padding: 6px 18px; border: 1px solid rgba(0,255,136,0.3);
+            border-radius: 20px; font-size: 11px; color: #00ff88; text-transform: uppercase;
+            letter-spacing: 2px; font-weight: 500; margin-bottom: 25px;
+        }
+        .hero h1 {
+            font-family: 'Oswald', sans-serif; font-size: 72px; font-weight: 700;
+            text-transform: uppercase; line-height: 1.05; margin-bottom: 25px;
+            letter-spacing: -1px;
+        }
+        .hero h1 .line2 { color: #00ff88; text-shadow: 0 0 30px rgba(0,255,136,0.3); }
+        .hero p { font-size: 17px; color: #888; line-height: 1.8; margin-bottom: 40px; max-width: 550px; margin-left: auto; margin-right: auto; }
+        .hero-btns { display: flex; gap: 15px; justify-content: center; }
+        .btn-neon {
+            padding: 15px 40px; background: #00ff88; color: #0a0a0a; border: none;
+            font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: 0.3s;
+            text-decoration: none; display: inline-block;
+            box-shadow: 0 0 20px rgba(0,255,136,0.3);
+        }
+        .btn-neon:hover { box-shadow: 0 0 40px rgba(0,255,136,0.5); transform: translateY(-2px); }
+        .btn-ghost {
+            padding: 15px 40px; background: transparent; color: #fff;
+            border: 1px solid rgba(255,255,255,0.2); font-family: 'Oswald', sans-serif;
+            font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
+            cursor: pointer; transition: 0.3s; text-decoration: none; display: inline-block;
+        }
+        .btn-ghost:hover { border-color: #ff00ff; color: #ff00ff; }
+
+        /* SCROLLING TEXT */
+        .scroll-text {
+            overflow: hidden; background: #111; padding: 14px 0; border-top: 1px solid #1a1a1a;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .scroll-inner {
+            display: flex; gap: 60px; animation: scroll 20s linear infinite; white-space: nowrap;
+            font-family: 'Oswald', sans-serif; font-size: 14px; text-transform: uppercase;
+            letter-spacing: 3px; color: #333;
+        }
+        .scroll-inner span.highlight { color: #00ff88; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* SECTIONS */
+        section { padding: 100px 50px; }
+        .section-label {
+            font-family: 'Oswald', sans-serif; font-size: 12px; text-transform: uppercase;
+            letter-spacing: 3px; color: #00ff88; margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: 'Oswald', sans-serif; font-size: 44px; font-weight: 700;
+            text-transform: uppercase; margin-bottom: 15px; line-height: 1.1;
+        }
+        .section-desc { font-size: 15px; color: #666; max-width: 500px; line-height: 1.7; margin-bottom: 50px; }
+
+        /* SERVICES */
+        .services { background: #0a0a0a; }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .service-card {
+            background: #111; border: 1px solid #1a1a1a; border-radius: 2px;
+            padding: 40px 30px; transition: 0.4s; position: relative; overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, #00ff88, #ff00ff); opacity: 0; transition: 0.4s;
+        }
+        .service-card:hover { border-color: #333; transform: translateY(-5px); }
+        .service-card:hover::before { opacity: 1; }
+        .service-num {
+            font-family: 'Oswald', sans-serif; font-size: 48px; font-weight: 700;
+            color: #1a1a1a; margin-bottom: 15px; line-height: 1;
+        }
+        .service-card:hover .service-num { color: #00ff88; text-shadow: 0 0 20px rgba(0,255,136,0.2); }
+        .service-card h3 {
+            font-family: 'Oswald', sans-serif; font-size: 22px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+        }
+        .service-card p { font-size: 14px; color: #666; line-height: 1.7; margin-bottom: 18px; }
+        .service-price { font-family: 'Oswald', sans-serif; font-size: 18px; color: #00ff88; font-weight: 600; }
+
+        /* PORTFOLIO */
+        .portfolio {
+            background: #0e0e0e;
+            border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a;
+        }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .portfolio-card {
+            background: #111; border: 1px solid #1a1a1a; border-radius: 2px;
+            overflow: hidden; transition: 0.3s; cursor: pointer;
+        }
+        .portfolio-card:hover { border-color: #00ff88; transform: scale(1.02); }
+        .portfolio-img {
+            height: 200px; background: #1a1a1a; display: flex; align-items: center;
+            justify-content: center; overflow: hidden;
+        }
+        .portfolio-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(30%); transition: 0.3s; }
+        .portfolio-card:hover .portfolio-img img { filter: grayscale(0%); }
+        .portfolio-info { padding: 18px; }
+        .portfolio-info h4 { font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 600; text-transform: uppercase; margin-bottom: 4px; }
+        .portfolio-info p { font-size: 12px; color: #555; }
+        .portfolio-tag {
+            display: inline-block; margin-top: 8px; padding: 3px 10px; background: rgba(0,255,136,0.1);
+            color: #00ff88; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; border-radius: 2px;
+        }
+
+        /* EQUIPMENT */
+        .equipment { background: #0a0a0a; }
+        .equip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+        .equip-card {
+            display: flex; gap: 20px; background: #111; border: 1px solid #1a1a1a;
+            border-radius: 2px; padding: 25px; transition: 0.3s;
+        }
+        .equip-card:hover { border-color: #333; }
+        .equip-icon {
+            width: 60px; height: 60px; background: #1a1a1a; border-radius: 2px;
+            display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0;
+        }
+        .equip-card h4 {
+            font-family: 'Oswald', sans-serif; font-size: 16px; text-transform: uppercase;
+            letter-spacing: 0.5px; margin-bottom: 6px;
+        }
+        .equip-card p { font-size: 13px; color: #555; line-height: 1.6; }
+
+        /* REVIEWS */
+        .reviews {
+            background: #0e0e0e;
+            border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a;
+        }
+        .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .review-card {
+            background: #111; border: 1px solid #1a1a1a; border-radius: 2px; padding: 30px;
+            transition: 0.3s;
+        }
+        .review-card:hover { border-color: #333; }
+        .review-quote { font-size: 36px; color: #00ff88; line-height: 1; margin-bottom: 15px; opacity: 0.5; }
+        .review-text { font-size: 14px; color: #888; line-height: 1.8; margin-bottom: 20px; font-style: italic; }
+        .review-author { display: flex; align-items: center; gap: 12px; }
+        .review-avatar {
+            width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
+            border: 2px solid #1a1a1a;
+        }
+        .review-name { font-family: 'Oswald', sans-serif; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+        .review-role { font-size: 11px; color: #555; }
+
+        /* CONTACT FORM */
+        .contact {
+            background:
+                radial-gradient(ellipse at 80% 80%, rgba(255,0,255,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 20%, rgba(0,255,136,0.06) 0%, transparent 50%),
+                #0a0a0a;
+        }
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1000px; margin: 0 auto; }
+        .contact-left h3 {
+            font-family: 'Oswald', sans-serif; font-size: 32px; text-transform: uppercase;
+            margin-bottom: 20px; line-height: 1.2;
+        }
+        .contact-left p { font-size: 15px; color: #666; line-height: 1.7; margin-bottom: 30px; }
+        .contact-detail { margin-bottom: 18px; }
+        .contact-detail .label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #00ff88; margin-bottom: 4px; }
+        .contact-detail .value { font-size: 16px; color: #ccc; }
+        .form-group { margin-bottom: 16px; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 14px 18px; background: #111; border: 1px solid #222;
+            color: #fff; font-size: 14px; outline: none; transition: 0.3s; font-family: inherit;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: #00ff88; }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: #444; }
+        .form-group textarea { height: 100px; resize: vertical; }
+        .form-group select { color: #888; }
+        .form-group select option { background: #111; }
+        .form-submit {
+            width: 100%; padding: 16px; background: #00ff88; color: #0a0a0a; border: none;
+            font-family: 'Oswald', sans-serif; font-size: 15px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: 0.3s;
+        }
+        .form-submit:hover { box-shadow: 0 0 30px rgba(0,255,136,0.4); }
+
+        /* FOOTER */
+        footer {
+            background: #050505; padding: 40px 50px; border-top: 1px solid #1a1a1a;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .footer-logo {
+            font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 700;
+            letter-spacing: 3px; text-transform: uppercase;
+        }
+        .footer-logo span { color: #00ff88; }
+        .footer-links { display: flex; gap: 25px; }
+        .footer-links a { color: #444; text-decoration: none; font-size: 13px; transition: 0.3s; }
+        .footer-links a:hover { color: #00ff88; }
+        .footer-copy { font-size: 12px; color: #333; }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; }
+            nav ul { display: none; }
+            section { padding: 60px 20px; }
+            .hero { padding: 120px 20px 60px; }
+            .hero h1 { font-size: 40px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+            .equip-grid { grid-template-columns: 1fr; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            footer { flex-direction: column; gap: 15px; text-align: center; }
+            .footer-links { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">SOUND<span>LAB</span></div>
+    <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#equipment">Equipment</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-tag">Recording Studio in Nashville</div>
+        <h1>
+            We capture your<br>
+            <span class="line2">sound perfectly</span>
+        </h1>
+        <p>Professional studio with world-class equipment. Vocal recording, instruments, podcasts. Mixing and mastering of any complexity.</p>
+        <div class="hero-btns">
+            <a href="#contact" class="btn-neon">Book a Session</a>
+            <a href="#portfolio" class="btn-ghost">Listen to Our Work</a>
+        </div>
+    </div>
+</section>
+
+<!-- SCROLLING TEXT -->
+<div class="scroll-text">
+    <div class="scroll-inner">
+        <span>Recording</span> <span class="highlight">&#9679;</span>
+        <span>Mixing</span> <span class="highlight">&#9679;</span>
+        <span>Mastering</span> <span class="highlight">&#9679;</span>
+        <span>Podcasts</span> <span class="highlight">&#9679;</span>
+        <span>Voiceover</span> <span class="highlight">&#9679;</span>
+        <span>Arrangement</span> <span class="highlight">&#9679;</span>
+        <span>Recording</span> <span class="highlight">&#9679;</span>
+        <span>Mixing</span> <span class="highlight">&#9679;</span>
+        <span>Mastering</span> <span class="highlight">&#9679;</span>
+        <span>Podcasts</span> <span class="highlight">&#9679;</span>
+        <span>Voiceover</span> <span class="highlight">&#9679;</span>
+        <span>Arrangement</span> <span class="highlight">&#9679;</span>
+    </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Studio Services</h2>
+    <div class="section-desc">From recording to a finished track. We work with all genres - from rap to symphonic music.</div>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-num">01</div>
+            <h3>Vocal Recording</h3>
+            <p>Isolated vocal booth with Class A acoustic treatment. Neumann and Universal Audio microphones.</p>
+            <div class="service-price">from $25 / hour</div>
+        </div>
+        <div class="service-card">
+            <div class="service-num">02</div>
+            <h3>Mixing</h3>
+            <p>Professional mixing of multitrack projects. We work in Pro Tools, Logic Pro, and Ableton Live.</p>
+            <div class="service-price">from $50 / track</div>
+        </div>
+        <div class="service-card">
+            <div class="service-num">03</div>
+            <h3>Mastering</h3>
+            <p>Final processing for streaming platforms. Compliance with Spotify, Apple Music, and YouTube standards.</p>
+            <div class="service-price">from $30 / track</div>
+        </div>
+        <div class="service-card">
+            <div class="service-num">04</div>
+            <h3>Arrangement</h3>
+            <p>Creating arrangements from scratch or refining your ideas. Live instruments and electronics.</p>
+            <div class="service-price">from $80 / track</div>
+        </div>
+        <div class="service-card">
+            <div class="service-num">05</div>
+            <h3>Podcasts</h3>
+            <p>Recording, editing, and post-production of podcasts. Room for simultaneous recording of up to 4 people.</p>
+            <div class="service-price">from $20 / hour</div>
+        </div>
+        <div class="service-card">
+            <div class="service-num">06</div>
+            <h3>Voiceover / Dubbing</h3>
+            <p>Voice recording for commercials, video, and games. Voice talent casting available on request.</p>
+            <div class="service-price">from $35 / hour</div>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+    <div class="section-label">Our Work</div>
+    <h2 class="section-title">Artist Portfolio</h2>
+    <div class="section-desc">Some of the projects we have worked on.</div>
+    <div class="portfolio-grid">
+        <div class="portfolio-card">
+            <div class="portfolio-img">
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=300&fit=crop" alt="Dima Kartashov album cover">
+            </div>
+            <div class="portfolio-info">
+                <h4>Dima Kartashov</h4>
+                <p>Album "Night City" - 12 tracks</p>
+                <span class="portfolio-tag">Hip-Hop</span>
+            </div>
+        </div>
+        <div class="portfolio-card">
+            <div class="portfolio-img">
+                <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=400&h=300&fit=crop" alt="Alisa Voks single cover">
+            </div>
+            <div class="portfolio-info">
+                <h4>Alisa Voks</h4>
+                <p>Single "Without Words" - recording + mixing</p>
+                <span class="portfolio-tag">Pop</span>
+            </div>
+        </div>
+        <div class="portfolio-card">
+            <div class="portfolio-img">
+                <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400&h=300&fit=crop" alt="The Blackouts EP cover">
+            </div>
+            <div class="portfolio-info">
+                <h4>The Blackouts</h4>
+                <p>EP "Voltage" - band recording</p>
+                <span class="portfolio-tag">Rock</span>
+            </div>
+        </div>
+        <div class="portfolio-card">
+            <div class="portfolio-img">
+                <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=400&h=300&fit=crop" alt="Faces of IT podcast cover">
+            </div>
+            <div class="portfolio-info">
+                <h4>Podcast "Faces of IT"</h4>
+                <p>48 episodes - recording and editing</p>
+                <span class="portfolio-tag">Podcast</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EQUIPMENT -->
+<section class="equipment" id="equipment">
+    <div class="section-label">What We Work With</div>
+    <h2 class="section-title">Equipment</h2>
+    <div class="section-desc">We use the best studio equipment from world-renowned manufacturers.</div>
+    <div class="equip-grid">
+        <div class="equip-card">
+            <div class="equip-icon">🎙️</div>
+            <div>
+                <h4>Neumann U87 Ai</h4>
+                <p>Legendary condenser microphone. The industry standard for recording vocals and acoustic instruments.</p>
+            </div>
+        </div>
+        <div class="equip-card">
+            <div class="equip-icon">🎛️</div>
+            <div>
+                <h4>Universal Audio Apollo x16</h4>
+                <p>Audio interface with real-time processing. 16 channels, 24-bit / 192 kHz conversion.</p>
+            </div>
+        </div>
+        <div class="equip-card">
+            <div class="equip-icon">🔊</div>
+            <div>
+                <h4>Genelec 8351B</h4>
+                <p>Three-way studio monitors with coaxial design. Accurate frequency reproduction.</p>
+            </div>
+        </div>
+        <div class="equip-card">
+            <div class="equip-icon">🎹</div>
+            <div>
+                <h4>Native Instruments Komplete S88</h4>
+                <p>Full-size MIDI keyboard with 88 weighted keys for recording parts.</p>
+            </div>
+        </div>
+        <div class="equip-card">
+            <div class="equip-icon">🎚️</div>
+            <div>
+                <h4>SSL AWS 948</h4>
+                <p>Solid State Logic analog console. 48 channels, built-in DAW controller.</p>
+            </div>
+        </div>
+        <div class="equip-card">
+            <div class="equip-icon">🎧</div>
+            <div>
+                <h4>Sennheiser HD 800 S</h4>
+                <p>Open-back reference headphones for precise monitoring during mixing and mastering.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+    <div class="section-label">What They Say</div>
+    <h2 class="section-title">Reviews</h2>
+    <div class="section-desc">Opinions from artists who have worked with us.</div>
+    <div class="reviews-grid">
+        <div class="review-card">
+            <div class="review-quote">"</div>
+            <div class="review-text">I recorded my debut album here. Sound engineer Artyom hears things you don't even notice yourself. The result exceeded all expectations.</div>
+            <div class="review-author">
+                <img class="review-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" alt="Maks Kornev photo">
+                <div>
+                    <div class="review-name">Maks Kornev</div>
+                    <div class="review-role">Hip-Hop Artist</div>
+                </div>
+            </div>
+        </div>
+        <div class="review-card">
+            <div class="review-quote">"</div>
+            <div class="review-text">We've been recording our podcast here for the second season now. Excellent sound, comfortable atmosphere, all the equipment runs like clockwork.</div>
+            <div class="review-author">
+                <img class="review-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face" alt="Katya Mikhaylova photo">
+                <div>
+                    <div class="review-name">Katya Mikhaylova</div>
+                    <div class="review-role">Podcast Host</div>
+                </div>
+            </div>
+        </div>
+        <div class="review-card">
+            <div class="review-quote">"</div>
+            <div class="review-text">The mixing and mastering of our EP was done at the level of top LA studios, and the prices are very reasonable. I recommend them to all Nashville musicians.</div>
+            <div class="review-author">
+                <img class="review-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Stas Gromov photo">
+                <div>
+                    <div class="review-name">Stas Gromov</div>
+                    <div class="review-role">Guitarist, The Blackouts</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT / BOOKING FORM -->
+<section class="contact" id="contact">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Book a Session</h2>
+    <div class="section-desc">Fill out the form and we will call you back to schedule a convenient time.</div>
+    <div class="contact-wrapper">
+        <div class="contact-left">
+            <h3><span class="neon-green">SoundLab</span> Studio</h3>
+            <p>We are located in downtown Nashville, just 5 minutes from the Music Row district. Open 24/7 by appointment.</p>
+            <div class="contact-detail">
+                <div class="label">Address</div>
+                <div class="value">Nashville, 48D Music Square East, Lower Level</div>
+            </div>
+            <div class="contact-detail">
+                <div class="label">Phone</div>
+                <div class="value">1 (800) 555-1234</div>
+            </div>
+            <div class="contact-detail">
+                <div class="label">Email</div>
+                <div class="value">booking@soundlab-nash.com</div>
+            </div>
+            <div class="contact-detail">
+                <div class="label">Hours</div>
+                <div class="value">24/7 (by appointment)</div>
+            </div>
+        </div>
+        <div>
+            <form>
+                <div class="form-group">
+                    <input type="text" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Phone number">
+                </div>
+                <div class="form-group">
+                    <select>
+                        <option value="" disabled selected>Select a service</option>
+                        <option>Vocal Recording</option>
+                        <option>Mixing</option>
+                        <option>Mastering</option>
+                        <option>Arrangement</option>
+                        <option>Podcast</option>
+                        <option>Voiceover</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Tell us about your project..."></textarea>
+                </div>
+                <button type="button" class="form-submit">Submit Request</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">SOUND<span>LAB</span></div>
+    <div class="footer-links">
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a>
+        <a href="#">YouTube</a>
+        <a href="#">SoundCloud</a>
+    </div>
+    <div class="footer-copy">&copy; 2024 SoundLab Studio. Nashville, TN.</div>
+</footer>
+
+</body>
+</html>

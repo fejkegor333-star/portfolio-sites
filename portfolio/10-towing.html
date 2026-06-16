@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOWPRO HTX — Vehicle Towing in Houston</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#0b0b0f',
+            'dark-card': '#12121a',
+            'dark-light': '#1c1c28',
+            'dark-border': '#252535',
+            amber: '#f59e0b',
+            'amber-light': '#fbbf24',
+            'amber-deep': '#d97706',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, sans-serif; }
+
+    .hero-overlay { background: linear-gradient(90deg, rgba(11,11,15,0.95) 0%, rgba(11,11,15,0.8) 40%, rgba(11,11,15,0.4) 100%); }
+    @media (max-width: 1024px) {
+      .hero-overlay { background: linear-gradient(180deg, rgba(11,11,15,0.7) 0%, rgba(11,11,15,0.92) 100%); }
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      color: #0b0b0f;
+      transition: all 0.3s ease;
+    }
+    .btn-amber:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(245,158,11,0.3);
+    }
+
+    .line-amber { width: 40px; height: 3px; background: #f59e0b; }
+
+    .tariff-card {
+      background: #12121a;
+      border: 1px solid #252535;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tariff-card:hover {
+      border-color: #f59e0b;
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(245,158,11,0.06);
+    }
+    .tariff-popular {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #1a1a28 0%, #12121a 100%);
+    }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: all 0.65s ease; }
+    .fade-in.show { opacity: 1; transform: translateY(0); }
+
+    .phone-link { font-variant-numeric: tabular-nums; }
+
+    .pulse-dot {
+      position: relative;
+    }
+    .pulse-dot::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: #22c55e;
+      opacity: 0;
+      animation: dot-pulse 2s ease-in-out infinite;
+    }
+    @keyframes dot-pulse {
+      0%, 100% { opacity: 0; transform: scale(0.8); }
+      50% { opacity: 0.3; transform: scale(1.6); }
+    }
+
+    .stat-divider { width: 1px; background: linear-gradient(180deg, transparent, #252535, transparent); }
+
+    .area-tag {
+      background: #1c1c28;
+      border: 1px solid #252535;
+      transition: all 0.25s ease;
+    }
+    .area-tag:hover {
+      border-color: #f59e0b;
+      color: #f59e0b;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="bg-dark text-white">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-dark/90 backdrop-blur-xl border-b border-dark-border/50">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 bg-amber rounded-lg flex items-center justify-center">
+          <svg class="w-4.5 h-4.5 text-dark" fill="currentColor" viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        </div>
+        <span class="text-lg font-bold tracking-tight">TOWPRO<span class="text-amber">.HTX</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#advantages" class="text-white/40 hover:text-amber transition-colors text-sm">Advantages</a>
+        <a href="#tariffs" class="text-white/40 hover:text-amber transition-colors text-sm">Pricing</a>
+        <a href="#areas" class="text-white/40 hover:text-amber transition-colors text-sm">Service Areas</a>
+        <a href="tel:+18005551234" class="btn-amber font-bold px-5 py-2.5 rounded-lg text-sm flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          Call Now
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative min-h-screen flex items-center">
+    <div class="absolute inset-0">
+      <img src="эвакуатор.png" alt="Tow truck with a vehicle on the flatbed" class="w-full h-full object-cover">
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full pt-24 pb-16">
+      <div class="max-w-2xl">
+        <!-- Status -->
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-2.5 h-2.5 bg-green-400 rounded-full pulse-dot"></div>
+          <span class="text-green-400/80 text-sm font-medium">Dispatcher online - accepting requests 24/7</span>
+        </div>
+
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-[1.05] mb-6">
+          Tow Truck in <br>Houston <br><span class="text-amber">in 15 minutes</span>
+        </h1>
+
+        <p class="text-white/35 text-lg leading-relaxed mb-10 max-w-lg">
+          Arrival in as little as 15 minutes. Sedans, SUVs, minivans. Careful flatbed loading with fixed pricing and no hidden fees.
+        </p>
+
+        <!-- Phone block -->
+        <div class="mb-10">
+          <a href="tel:+18005551234" class="inline-flex items-center gap-5 group">
+            <div class="w-14 h-14 bg-amber/10 border border-amber/20 rounded-2xl flex items-center justify-center group-hover:bg-amber/20 transition-colors">
+              <svg class="w-6 h-6 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <div>
+              <div class="phone-link text-3xl md:text-4xl font-extrabold text-white group-hover:text-amber transition-colors">1 (800) 555-1234</div>
+              <div class="text-white/25 text-sm mt-1">Call us - we answer in 10 seconds</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-4">
+          <a href="tel:+18005551234" class="btn-amber font-bold px-8 py-4 rounded-xl text-base">Request a Tow Truck</a>
+          <a href="#tariffs" class="border border-dark-border text-white/50 hover:border-amber hover:text-amber transition-all px-8 py-4 rounded-xl text-base font-medium">View Pricing</a>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="flex items-center gap-8 md:gap-12 mt-20 pt-8 border-t border-white/5 overflow-x-auto">
+        <div class="shrink-0">
+          <div class="text-2xl font-extrabold text-amber">24/7</div>
+          <div class="text-white/25 text-xs mt-1.5">Around the clock</div>
+        </div>
+        <div class="stat-divider h-10 shrink-0"></div>
+        <div class="shrink-0">
+          <div class="text-2xl font-extrabold text-amber">15 min</div>
+          <div class="text-white/25 text-xs mt-1.5">Average arrival time</div>
+        </div>
+        <div class="stat-divider h-10 shrink-0"></div>
+        <div class="shrink-0">
+          <div class="text-2xl font-extrabold text-amber">from $75</div>
+          <div class="text-white/25 text-xs mt-1.5">Fixed pricing</div>
+        </div>
+        <div class="stat-divider h-10 shrink-0"></div>
+        <div class="shrink-0">
+          <div class="text-2xl font-extrabold text-amber">6,000+</div>
+          <div class="text-white/25 text-xs mt-1.5">Completed tows</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advantages -->
+  <section class="py-24 bg-dark-card" id="advantages">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 fade-in">
+        <div class="line-amber mx-auto mb-5"></div>
+        <h2 class="text-3xl md:text-4xl font-extrabold">Why Choose Us</h2>
+        <p class="text-white/25 mt-4 max-w-lg mx-auto">In business since 2016. Our own fleet, full-time drivers, and full insurance coverage during transport.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-dark-light rounded-2xl p-6 border border-dark-border fade-in hover:border-amber/30 transition-colors">
+          <div class="icon-box bg-amber/10 mb-5">
+            <svg class="w-5 h-5 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="font-bold mb-2">Arrival in 15 Minutes</h3>
+          <p class="text-white/30 text-sm leading-relaxed">Our own fleet and optimized routing. Downtown - as fast as 10 minutes.</p>
+        </div>
+
+        <div class="bg-dark-light rounded-2xl p-6 border border-dark-border fade-in hover:border-amber/30 transition-colors">
+          <div class="icon-box bg-amber/10 mb-5">
+            <svg class="w-5 h-5 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="font-bold mb-2">Cargo Insurance</h3>
+          <p class="text-white/30 text-sm leading-relaxed">Every vehicle is insured during transport. Full liability coverage included.</p>
+        </div>
+
+        <div class="bg-dark-light rounded-2xl p-6 border border-dark-border fade-in hover:border-amber/30 transition-colors">
+          <div class="icon-box bg-amber/10 mb-5">
+            <svg class="w-5 h-5 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <h3 class="font-bold mb-2">Fixed Pricing</h3>
+          <p class="text-white/30 text-sm leading-relaxed">We quote the exact price over the phone before dispatch. No hidden fees or surcharges.</p>
+        </div>
+
+        <div class="bg-dark-light rounded-2xl p-6 border border-dark-border fade-in hover:border-amber/30 transition-colors">
+          <div class="icon-box bg-amber/10 mb-5">
+            <svg class="w-5 h-5 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <h3 class="font-bold mb-2">Careful Loading</h3>
+          <p class="text-white/30 text-sm leading-relaxed">Modern flatbeds with hydraulic systems. We load locked vehicles, lowered suspensions, and accident-damaged cars.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet Showcase -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div class="fade-in">
+          <div class="rounded-2xl overflow-hidden border border-dark-border">
+            <img src="эвакуатор.png" alt="Tow truck with a vehicle on the flatbed" class="w-full h-auto object-cover">
+          </div>
+        </div>
+        <div class="fade-in">
+          <div class="line-amber mb-5"></div>
+          <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Our Own Fleet</h2>
+          <p class="text-white/35 leading-relaxed mb-8">We operate our own tow trucks - no middlemen or subcontractors. Modern flatbed platforms with hydraulic sliding mechanisms for safe loading of any vehicle.</p>
+          <div class="space-y-4">
+            <div class="flex items-center gap-4">
+              <div class="icon-box bg-amber/10">
+                <svg class="w-5 h-5 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <span class="font-medium text-sm">Flatbeds from 3 to 7 tons</span>
+                <span class="text-white/25 text-sm block">Sedans, crossovers, SUVs, minivans</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="icon-box bg-amber/10">
+                <svg class="w-5 h-5 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <span class="font-medium text-sm">Hydraulic sliding mechanism</span>
+                <span class="text-white/25 text-sm block">Damage-free loading - even for locked vehicles</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="icon-box bg-amber/10">
+                <svg class="w-5 h-5 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <span class="font-medium text-sm">Straps and tie-downs for securing</span>
+                <span class="text-white/25 text-sm block">Reliable fastening throughout the entire transport</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tariffs -->
+  <section class="py-24" id="tariffs">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 fade-in">
+        <div class="line-amber mx-auto mb-5"></div>
+        <h2 class="text-3xl md:text-4xl font-extrabold">Pricing</h2>
+        <p class="text-white/25 mt-4 max-w-lg mx-auto">The price is fixed and quoted before the tow truck is dispatched. No surprises.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Tariff 1 -->
+        <div class="tariff-card rounded-2xl p-8 fade-in">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="icon-box bg-amber/10">
+              <svg class="w-5 h-5 text-amber" fill="currentColor" viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+            </div>
+            <div class="text-white/30 text-sm font-medium uppercase tracking-wide">Sedan</div>
+          </div>
+          <div class="text-4xl font-extrabold text-amber mb-1">$75</div>
+          <div class="text-white/15 text-sm mb-8">within city limits</div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-white/40 text-sm">
+              <svg class="w-4.5 h-4.5 text-amber flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              Vehicles up to 4,000 lbs
+            </li>
+            <li class="flex items-center gap-3 text-white/40 text-sm">
+              <svg class="w-4.5 h-4.5 text-amber flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              Arrival in as little as 15 minutes
+            </li>
+            <li class="flex items-center gap-3 text-white/40 text-sm">
+              <svg class="w-4.5 h-4.5 text-amber flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              Loading included
+            </li>
+          </ul>
+          <a href="tel:+18005551234" class="block text-center border border-dark-border text-white/40 font-semibold py-3.5 rounded-xl hover:border-amber hover:text-amber transition-all text-sm">Call Now</a>
+        </div>
+
+        <!-- Tariff 2 - Popular -->
+        <div class="tariff-card tariff-popular rounded-2xl p-8 fade-in relative">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-amber text-dark text-xs font-bold px-4 py-1 rounded-full">Most Popular</div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="icon-box bg-amber/10">
+              <svg class="w-5 h-5 text-amber" fill="currentColor" viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+            </div>
+            <div class="text-white/30 text-sm font-medium uppercase tracking-wide">SUV</div>
+          </div>
+          <div class="text-4xl font-extrabold text-amber mb-1">$125</div>
+          <div class="text-white/15 text-sm mb-8">within city limits</div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-white/40 text-sm">
+              <svg class="w-4.5 h-4.5 text-amber flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              SUVs, crossovers up to 5,500 lbs
+            </li>
+            <li class="flex items-center gap-3 text-white/40 text-sm">
+              <svg class="w-4.5 h-4.5 text-amber flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              Arrival in as little as 15 minutes
+            </li>
+            <li class="flex items-center gap-3 text-white/40 text-sm">
+              <svg class="w-4.5 h-4.5 text-amber flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              Loading + secure tie-down
+            </li>
+            <li class="flex items-center gap-3 text-white/40 text-sm">
+              <svg class="w-4.5 h-4.5 text-amber flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              All-wheel drive - no problem
+            </li>
+          </ul>
+          <a href="tel:+18005551234" class="block text-center btn-amber font-bold py-3.5 rounded-xl text-sm">Call Now</a>
+        </div>
+
+        <!-- Tariff 3 -->
+        <div class="tariff-card rounded-2xl p-8 fade-in">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="icon-box bg-amber/10">
+              <svg class="w-5 h-5 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+            </div>
+            <div class="text-white/30 text-sm font-medium uppercase tracking-wide">Long Distance</div>
+          </div>
+          <div class="text-4xl font-extrabold text-amber mb-1">$3.50<span class="text-lg text-white/20 font-medium">/mi</span></div>
+          <div class="text-white/15 text-sm mb-8">beyond city limits</div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-white/40 text-sm">
+              <svg class="w-4.5 h-4.5 text-amber flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              Any distance
+            </li>
+            <li class="flex items-center gap-3 text-white/40 text-sm">
+              <svg class="w-4.5 h-4.5 text-amber flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              I-45, Dallas, San Antonio
+            </li>
+            <li class="flex items-center gap-3 text-white/40 text-sm">
+              <svg class="w-4.5 h-4.5 text-amber flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              Cargo insurance included
+            </li>
+          </ul>
+          <a href="tel:+18005551234" class="block text-center border border-dark-border text-white/40 font-semibold py-3.5 rounded-xl hover:border-amber hover:text-amber transition-all text-sm">Call Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Areas -->
+  <section class="py-24 bg-dark-card" id="areas">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16 items-start">
+        <div class="fade-in">
+          <div class="line-amber mb-5"></div>
+          <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Service Areas</h2>
+          <p class="text-white/25 mb-8 max-w-md">We cover all of Houston and the surrounding suburbs. Arrival time depends on the area.</p>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between bg-dark-light rounded-xl px-5 py-3.5 border border-dark-border">
+              <span class="text-white/50 text-sm">Downtown, Midtown, Montrose</span>
+              <span class="text-amber font-bold text-sm">10-15 min</span>
+            </div>
+            <div class="flex items-center justify-between bg-dark-light rounded-xl px-5 py-3.5 border border-dark-border">
+              <span class="text-white/50 text-sm">Galleria, Heights, River Oaks</span>
+              <span class="text-amber font-bold text-sm">15-20 min</span>
+            </div>
+            <div class="flex items-center justify-between bg-dark-light rounded-xl px-5 py-3.5 border border-dark-border">
+              <span class="text-white/50 text-sm">Katy, Sugar Land, Memorial</span>
+              <span class="text-amber font-bold text-sm">15-25 min</span>
+            </div>
+            <div class="flex items-center justify-between bg-dark-light rounded-xl px-5 py-3.5 border border-dark-border">
+              <span class="text-white/50 text-sm">Pearland, Pasadena, Cypress</span>
+              <span class="text-amber font-bold text-sm">20-30 min</span>
+            </div>
+            <div class="flex items-center justify-between bg-dark-light rounded-xl px-5 py-3.5 border border-dark-border">
+              <span class="text-white/50 text-sm">I-45 Corridor, outside city</span>
+              <span class="text-amber font-bold text-sm">from 25 min</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-in">
+          <div class="bg-dark rounded-2xl p-8 border border-dark-border">
+            <h3 class="font-bold text-lg mb-4">All Areas</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-white/40">Downtown</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-white/40">Galleria</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-white/40">Heights</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-white/40">Midtown</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-white/40">Montrose</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-white/40">River Oaks</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-white/40">Memorial</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-white/40">Katy</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-white/40">Sugar Land</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-white/40">Cypress</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-white/40">Spring</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-white/40">The Woodlands</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-amber border-amber/30">Pearland</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-amber border-amber/30">Pasadena</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-amber border-amber/30">Humble</span>
+              <span class="area-tag px-3.5 py-1.5 rounded-lg text-sm text-white/40">I-45 Corridor</span>
+            </div>
+            <p class="text-white/20 text-sm mt-6">Don't see your area? Call us - we serve the entire Greater Houston area.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-24">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="bg-dark-card border border-dark-border rounded-3xl p-10 md:p-14 text-center fade-in">
+        <div class="w-16 h-16 bg-amber/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+          <svg class="w-7 h-7 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        </div>
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-3">Need a Tow Truck?</h2>
+        <p class="text-white/30 text-lg mb-8">One call - and we're already on our way</p>
+        <a href="tel:+18005551234" class="phone-link text-4xl md:text-5xl font-extrabold text-amber hover:text-amber-light transition-colors block mb-8">1 (800) 555-1234</a>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="tel:+18005551234" class="btn-amber font-bold px-10 py-4 rounded-xl text-base flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            Call Now
+          </a>
+          <a href="#" class="border border-dark-border text-white/50 hover:border-green-500 hover:text-green-400 transition-all font-bold px-10 py-4 rounded-xl text-base flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+        <p class="text-white/15 text-sm mt-6">Dispatcher answers in 10 seconds</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 border-t border-dark-border/50">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 bg-amber rounded-md flex items-center justify-center">
+          <svg class="w-3.5 h-3.5 text-dark" fill="currentColor" viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        </div>
+        <span class="font-bold tracking-tight">TOWPRO<span class="text-amber">.HTX</span></span>
+      </div>
+      <div class="text-white/15 text-sm">Houston / Around the Clock / 7 Days a Week</div>
+      <span class="text-white/10 text-sm">&copy; 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

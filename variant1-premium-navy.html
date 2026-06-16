@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Cruise Academy — Premium Navy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0B1D3A;
+    --navy-light: #132D5E;
+    --navy-mid: #1A3A6E;
+    --teal: #2EC4B6;
+    --teal-light: #3DD8C9;
+    --teal-dark: #1FA89B;
+    --gold: #C9A96E;
+    --gold-light: #E0C48A;
+    --bg: #F4F7FA;
+    --bg-card: #FFFFFF;
+    --text: #1A2332;
+    --text-light: #6B7B8D;
+    --text-muted: #94A3B8;
+    --shadow: 0 4px 24px rgba(11, 29, 58, 0.08);
+    --shadow-hover: 0 8px 40px rgba(11, 29, 58, 0.14);
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, var(--navy-mid) 100%);
+    padding: 48px 60px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to top, var(--bg), transparent);
+    z-index: 2;
+  }
+
+  .hero-waves {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 80px;
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+
+  .logo-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .hero-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+  }
+
+  .hero-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #fff;
+    font-size: 16px;
+  }
+
+  .hero-greeting {
+    margin-bottom: 8px;
+  }
+
+  .hero-greeting h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .hero-greeting p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    letter-spacing: 0.3px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 28px;
+  }
+
+  .hero-stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+  }
+
+  .hero-stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal-light);
+  }
+
+  .hero-stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 400;
+  }
+
+  /* ===== JOURNEY MAP ===== */
+  .journey-section {
+    max-width: 1320px;
+    margin: -30px auto 40px;
+    padding: 0 60px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .journey-card {
+    background: var(--bg-card);
+    border-radius: 24px;
+    padding: 40px 48px 48px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .journey-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--navy-mid), var(--teal));
+  }
+
+  .journey-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+
+  .journey-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .journey-title span {
+    color: var(--text-light);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    margin-left: 12px;
+  }
+
+  .journey-progress-text {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .progress-circle {
+    width: 56px;
+    height: 56px;
+    position: relative;
+  }
+
+  .progress-circle svg {
+    transform: rotate(-90deg);
+    width: 56px;
+    height: 56px;
+  }
+
+  .progress-circle-bg {
+    fill: none;
+    stroke: #E8EDF2;
+    stroke-width: 5;
+  }
+
+  .progress-circle-fill {
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 150.8;
+    stroke-dashoffset: 87.5;
+    transition: stroke-dashoffset 1s ease;
+  }
+
+  .progress-circle-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .progress-label {
+    font-size: 14px;
+    color: var(--text-light);
+  }
+
+  .progress-label strong {
+    color: var(--navy);
+    font-size: 16px;
+  }
+
+  /* Journey Map */
+  .journey-map {
+    position: relative;
+    height: 220px;
+    margin: 0 -10px;
+  }
+
+  .journey-water {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 100px;
+    background: linear-gradient(to bottom, rgba(46, 196, 182, 0.03), rgba(46, 196, 182, 0.08));
+    border-radius: 0 0 16px 16px;
+  }
+
+  .journey-route {
+    position: absolute;
+    top: 80px;
+    left: 40px;
+    right: 40px;
+    height: 4px;
+    z-index: 1;
+  }
+
+  .route-line-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: #E8EDF2;
+    border-radius: 2px;
+  }
+
+  .route-line-fill {
+    position: absolute;
+    top: 0; left: 0;
+    width: 42%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    border-radius: 2px;
+    transition: width 1.5s ease;
+  }
+
+  .route-line-dashed {
+    position: absolute;
+    top: 0;
+    left: 42%;
+    right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, #CBD5E1 0px, #CBD5E1 8px, transparent 8px, transparent 16px);
+    border-radius: 2px;
+  }
+
+  /* Ports */
+  .port {
+    position: absolute;
+    top: 50px;
+    z-index: 5;
+    text-align: center;
+    transform: translateX(-50%);
+  }
+
+  .port:nth-child(1) { left: 0%; }
+  .port:nth-child(2) { left: 25%; }
+  .port:nth-child(3) { left: 50%; }
+  .port:nth-child(4) { left: 75%; }
+  .port:nth-child(5) { left: 100%; }
+
+  .port-marker {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .port-marker:hover {
+    transform: scale(1.1);
+  }
+
+  .port.completed .port-marker {
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    box-shadow: 0 4px 16px rgba(46, 196, 182, 0.35);
+  }
+
+  .port.current .port-marker {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    box-shadow: 0 4px 20px rgba(11, 29, 58, 0.4);
+    animation: pulse-port 2s ease-in-out infinite;
+  }
+
+  .port.locked .port-marker {
+    background: #E8EDF2;
+    border: 2px solid #D1D9E2;
+  }
+
+  @keyframes pulse-port {
+    0%, 100% { box-shadow: 0 4px 20px rgba(11, 29, 58, 0.4); }
+    50% { box-shadow: 0 4px 30px rgba(11, 29, 58, 0.6), 0 0 0 8px rgba(11, 29, 58, 0.1); }
+  }
+
+  .port-marker svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .port-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 2px;
+    white-space: nowrap;
+  }
+
+  .port.locked .port-name {
+    color: var(--text-muted);
+  }
+
+  .port-lessons {
+    font-size: 11px;
+    color: var(--text-light);
+  }
+
+  .port-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .port.completed .port-tag {
+    background: rgba(46, 196, 182, 0.1);
+    color: var(--teal-dark);
+  }
+
+  .port.current .port-tag {
+    background: rgba(11, 29, 58, 0.08);
+    color: var(--navy);
+  }
+
+  /* Ship */
+  .ship-container {
+    position: absolute;
+    top: 20px;
+    left: 38%;
+    z-index: 10;
+    transform: translateX(-50%);
+    animation: ship-float 3s ease-in-out infinite;
+  }
+
+  @keyframes ship-float {
+    0%, 100% { transform: translateX(-50%) rotate(0deg); }
+    33% { transform: translateX(-50%) rotate(-1.5deg); }
+    66% { transform: translateX(-50%) rotate(1.5deg); }
+  }
+
+  .ship-container svg {
+    width: 140px;
+    height: 70px;
+    filter: drop-shadow(0 6px 16px rgba(11, 29, 58, 0.3));
+  }
+
+  /* Water waves */
+  .wave-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .wave {
+    position: absolute;
+    bottom: 0;
+    left: -10%;
+    width: 120%;
+    height: 30px;
+    opacity: 0.4;
+    animation: wave-move 8s ease-in-out infinite;
+  }
+
+  .wave:nth-child(2) {
+    animation-delay: -2s;
+    opacity: 0.2;
+    bottom: 5px;
+  }
+
+  @keyframes wave-move {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(3%); }
+  }
+
+  /* ===== LESSON CARDS ===== */
+  .lessons-section {
+    max-width: 1320px;
+    margin: 0 auto 60px;
+    padding: 0 60px;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .section-filter {
+    display: flex;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    padding: 8px 18px;
+    border-radius: 10px;
+    border: 1px solid #E2E8F0;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .lesson-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .lesson-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+    border-color: rgba(46, 196, 182, 0.2);
+  }
+
+  .lesson-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+  }
+
+  .lesson-card.completed::after { background: var(--teal); }
+  .lesson-card.current::after { background: var(--navy); }
+  .lesson-card.locked::after { background: #E2E8F0; }
+
+  .lesson-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .lesson-number {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .lesson-card.completed .lesson-number { color: var(--teal-dark); }
+  .lesson-card.current .lesson-number { color: var(--navy); }
+  .lesson-card.locked .lesson-number { color: var(--text-muted); }
+
+  .lesson-badge {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .lesson-card.completed .lesson-badge {
+    background: rgba(46, 196, 182, 0.1);
+    color: var(--teal-dark);
+  }
+
+  .lesson-card.current .lesson-badge {
+    background: rgba(11, 29, 58, 0.08);
+    color: var(--navy);
+  }
+
+  .lesson-card.locked .lesson-badge {
+    background: #F1F5F9;
+    color: var(--text-muted);
+  }
+
+  .lesson-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .lesson-card.locked .lesson-title {
+    color: var(--text-muted);
+  }
+
+  .lesson-desc {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .lesson-card.locked .lesson-desc {
+    color: #C1CBD6;
+  }
+
+  .lesson-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .lesson-duration {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .lesson-btn {
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 0.3px;
+  }
+
+  .lesson-card.completed .lesson-btn {
+    background: rgba(46, 196, 182, 0.1);
+    color: var(--teal-dark);
+  }
+
+  .lesson-card.completed .lesson-btn:hover {
+    background: rgba(46, 196, 182, 0.2);
+  }
+
+  .lesson-card.current .lesson-btn {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(11, 29, 58, 0.25);
+  }
+
+  .lesson-card.current .lesson-btn:hover {
+    box-shadow: 0 6px 24px rgba(11, 29, 58, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .lesson-card.locked .lesson-btn {
+    background: #F1F5F9;
+    color: var(--text-muted);
+    cursor: not-allowed;
+  }
+
+  .lesson-card.locked .lock-overlay {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    background: rgba(148, 163, 184, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lesson-card.locked .lock-overlay svg {
+    width: 20px;
+    height: 20px;
+    opacity: 0.4;
+  }
+
+  .lesson-progress-bar {
+    height: 3px;
+    background: #E8EDF2;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .lesson-progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  .lesson-card.completed .lesson-progress-fill {
+    width: 100%;
+    background: var(--teal);
+  }
+
+  .lesson-card.current .lesson-progress-fill {
+    width: 60%;
+    background: var(--navy);
+  }
+
+  .lesson-card.locked .lesson-progress-fill {
+    width: 0%;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <svg class="hero-waves" viewBox="0 0 1440 80" preserveAspectRatio="none">
+    <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z" fill="rgba(244,247,250,0.3)"/>
+    <path d="M0,50 C300,20 600,70 900,40 C1100,20 1300,50 1440,30 L1440,80 L0,80 Z" fill="rgba(244,247,250,0.5)"/>
+    <path d="M0,60 C240,40 480,70 720,50 C960,30 1200,60 1440,50 L1440,80 L0,80 Z" fill="var(--bg)"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-top">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14,4 Q20,4 21,8 Q22,12 16,13 Q10,14 9,18 Q8,22 14,24" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <circle cx="7" cy="7" r="1.5" fill="rgba(255,255,255,0.5)"/>
+            <circle cx="21" cy="21" r="1.5" fill="rgba(255,255,255,0.5)"/>
+            <path d="M6,25 Q10,23 14,24 Q18,25 22,23" stroke="rgba(255,255,255,0.4)" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="logo-text">Sail to English</div>
+          <div class="logo-sub">Cruise Academy</div>
+        </div>
+      </div>
+      <div class="hero-user">
+        <span>С возвращением</span>
+        <div class="hero-avatar">А</div>
+      </div>
+    </div>
+
+    <div class="hero-greeting">
+      <h1>Ваше путешествие в английский</h1>
+      <p>60 уроков &middot; Шаг за шагом к свободному владению через увлекательный круиз</p>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-value">25</div>
+        <div class="hero-stat-label">Уроков<br>пройдено</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">42%</div>
+        <div class="hero-stat-label">Прогресс<br>курса</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">12ч</div>
+        <div class="hero-stat-label">Время<br>обучения</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">7</div>
+        <div class="hero-stat-label">Дней<br>подряд</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNEY MAP -->
+<div class="journey-section">
+  <div class="journey-card">
+    <div class="journey-header">
+      <div>
+        <div class="journey-title">Маршрут круиза <span>25 / 60 уроков</span></div>
+      </div>
+      <div class="journey-progress-text">
+        <div class="progress-circle">
+          <svg viewBox="0 0 56 56">
+            <circle class="progress-circle-bg" cx="28" cy="28" r="24"/>
+            <circle class="progress-circle-fill" cx="28" cy="28" r="24"/>
+          </svg>
+          <div class="progress-circle-text">42%</div>
+        </div>
+        <div class="progress-label">
+          <strong>Текущий урок</strong><br>
+          26. Expressing Opinions
+        </div>
+      </div>
+    </div>
+
+    <div class="journey-map">
+      <!-- Water background -->
+      <div class="wave-container">
+        <svg class="wave" viewBox="0 0 1200 30" preserveAspectRatio="none">
+          <path d="M0,15 Q150,0 300,15 T600,15 T900,15 T1200,15 L1200,30 L0,30 Z" fill="rgba(46,196,182,0.15)"/>
+        </svg>
+        <svg class="wave" viewBox="0 0 1200 30" preserveAspectRatio="none">
+          <path d="M0,10 Q200,25 400,10 T800,10 T1200,10 L1200,30 L0,30 Z" fill="rgba(46,196,182,0.1)"/>
+        </svg>
+      </div>
+
+      <!-- Route line -->
+      <div class="journey-route">
+        <div class="route-line-bg"></div>
+        <div class="route-line-fill"></div>
+        <div class="route-line-dashed"></div>
+      </div>
+
+      <!-- Ship -->
+      <div class="ship-container">
+        <svg viewBox="0 0 300 130" fill="none">
+          <!-- === HULL === -->
+          <!-- Main hull body - sleek curved shape -->
+          <path d="M12,95 C16,78 28,70 45,67 L230,67 C248,67 262,72 272,80 L280,95 C200,100 80,100 12,95 Z" fill="#0B1D3A"/>
+          <!-- Hull inner shading -->
+          <path d="M18,93 C22,80 32,72 48,69 L228,69 C244,69 258,73 266,80 L273,93 C195,97 75,97 18,93 Z" fill="#132D5E"/>
+          <!-- Glossy hull highlight strip -->
+          <path d="M30,76 C80,74 200,74 260,80" stroke="rgba(255,255,255,0.08)" stroke-width="2" fill="none"/>
+          <!-- Red waterline stripe -->
+          <path d="M22,90 C100,93 200,93 275,90" stroke="#C0392B" stroke-width="2" fill="none" opacity="0.7"/>
+          <!-- Teal accent waterline -->
+          <path d="M25,87 C100,89 200,89 270,87" stroke="#2EC4B6" stroke-width="1" fill="none" opacity="0.4"/>
+          <!-- Portholes row -->
+          <circle cx="65" cy="80" r="2" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="82" cy="80" r="2" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="99" cy="80" r="2" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="116" cy="80" r="2" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="133" cy="80" r="2" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="150" cy="80" r="2" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="167" cy="80" r="2" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="184" cy="80" r="2" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="201" cy="80" r="2" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="218" cy="80" r="2" fill="rgba(255,255,255,0.3)"/>
+
+          <!-- === BOW (front - right side) === -->
+          <path d="M230,67 C250,65 268,68 280,74 L280,95 C274,86 264,76 248,71 L230,67 Z" fill="#0F2548" opacity="0.8"/>
+          <!-- Bow wave splash lines -->
+          <path d="M278,88 Q284,84 288,78" stroke="rgba(255,255,255,0.25)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M280,92 Q286,88 290,83" stroke="rgba(255,255,255,0.15)" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+
+          <!-- === STERN (back - left side) === -->
+          <path d="M45,67 C32,68 22,72 16,78 L12,95 C14,88 20,78 32,72 L45,67 Z" fill="#0B1D3A" opacity="0.6"/>
+
+          <!-- === DECK 1 - Main/Promenade (widest) === -->
+          <rect x="42" y="55" width="194" height="12" rx="1" fill="#FFFFFF"/>
+          <!-- Deck 1 railing line -->
+          <line x1="42" y1="55" x2="236" y2="55" stroke="rgba(11,29,58,0.1)" stroke-width="0.5"/>
+          <!-- Deck 1 cabin windows -->
+          <rect x="52" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.18)"/>
+          <rect x="63" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.22)"/>
+          <rect x="74" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.18)"/>
+          <rect x="85" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.22)"/>
+          <rect x="96" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.18)"/>
+          <rect x="107" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.22)"/>
+          <rect x="118" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.18)"/>
+          <rect x="129" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.22)"/>
+          <rect x="140" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.18)"/>
+          <rect x="151" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.22)"/>
+          <rect x="162" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.18)"/>
+          <rect x="173" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.22)"/>
+          <rect x="184" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.18)"/>
+          <rect x="195" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.22)"/>
+          <rect x="206" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.18)"/>
+          <rect x="217" y="58" width="6" height="6" rx="1.5" fill="rgba(46,196,182,0.22)"/>
+
+          <!-- === DECK 2 - Upper (slightly narrower) === -->
+          <rect x="52" y="43" width="174" height="12" rx="1" fill="#F5F7FA"/>
+          <line x1="52" y1="43" x2="226" y2="43" stroke="rgba(11,29,58,0.08)" stroke-width="0.5"/>
+          <!-- Deck 2 windows -->
+          <rect x="60" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.14)"/>
+          <rect x="70" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.18)"/>
+          <rect x="80" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.14)"/>
+          <rect x="90" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.18)"/>
+          <rect x="100" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.14)"/>
+          <rect x="110" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.18)"/>
+          <rect x="120" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.14)"/>
+          <rect x="130" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.18)"/>
+          <rect x="140" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.14)"/>
+          <rect x="150" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.18)"/>
+          <rect x="160" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.14)"/>
+          <rect x="170" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.18)"/>
+          <rect x="180" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.14)"/>
+          <rect x="190" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.18)"/>
+          <rect x="200" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.14)"/>
+          <rect x="210" y="46" width="5" height="5" rx="1" fill="rgba(46,196,182,0.18)"/>
+
+          <!-- === DECK 3 - Bridge deck === -->
+          <rect x="65" y="31" width="154" height="12" rx="1" fill="#FFFFFF"/>
+          <line x1="65" y1="31" x2="219" y2="31" stroke="rgba(11,29,58,0.06)" stroke-width="0.5"/>
+          <!-- Bridge panoramic windows -->
+          <rect x="72" y="34" width="50" height="5" rx="2" fill="rgba(11,29,58,0.1)"/>
+          <!-- Deck 3 side windows -->
+          <rect x="130" y="34" width="5" height="5" rx="1" fill="rgba(46,196,182,0.12)"/>
+          <rect x="140" y="34" width="5" height="5" rx="1" fill="rgba(46,196,182,0.15)"/>
+          <rect x="150" y="34" width="5" height="5" rx="1" fill="rgba(46,196,182,0.12)"/>
+          <rect x="160" y="34" width="5" height="5" rx="1" fill="rgba(46,196,182,0.15)"/>
+          <rect x="170" y="34" width="5" height="5" rx="1" fill="rgba(46,196,182,0.12)"/>
+          <rect x="180" y="34" width="5" height="5" rx="1" fill="rgba(46,196,182,0.15)"/>
+          <rect x="190" y="34" width="5" height="5" rx="1" fill="rgba(46,196,182,0.12)"/>
+          <rect x="200" y="34" width="5" height="5" rx="1" fill="rgba(46,196,182,0.15)"/>
+
+          <!-- === DECK 4 - Sun deck (top, smaller) === -->
+          <rect x="80" y="21" width="120" height="10" rx="1" fill="#F0F4F8"/>
+          <!-- Pool area on sun deck -->
+          <rect x="155" y="23" width="20" height="6" rx="2" fill="rgba(46,196,182,0.12)"/>
+
+          <!-- === MAIN FUNNEL === -->
+          <path d="M112,21 L114,6 Q115,3 120,3 L132,3 Q137,3 138,6 L140,21 Z" fill="#0B1D3A"/>
+          <!-- Funnel teal brand stripe -->
+          <rect x="114" y="8" width="24" height="6" rx="1" fill="#2EC4B6"/>
+          <!-- Funnel top cap -->
+          <path d="M112,6 L112,3 Q113,1 116,1 L136,1 Q139,1 140,3 L140,6 Z" fill="#1A3A6E"/>
+          <!-- Funnel shadow line -->
+          <line x1="126" y1="3" x2="126" y2="21" stroke="rgba(0,0,0,0.05)" stroke-width="4"/>
+
+          <!-- === SECOND FUNNEL (smaller, behind) === -->
+          <path d="M148,21 L149,12 Q150,10 152,10 L160,10 Q162,10 163,12 L164,21 Z" fill="#0B1D3A" opacity="0.75"/>
+          <rect x="149" y="13" width="14" height="4" rx="1" fill="#2EC4B6" opacity="0.55"/>
+
+          <!-- === ANTENNA/MAST === -->
+          <line x1="126" y1="1" x2="126" y2="-8" stroke="#0B1D3A" stroke-width="1.2"/>
+          <circle cx="126" cy="-9" r="1.8" fill="#2EC4B6"/>
+          <!-- Radar dish -->
+          <ellipse cx="126" cy="-5" rx="4" ry="1" fill="rgba(11,29,58,0.3)"/>
+
+          <!-- === SMOKE === -->
+          <g opacity="0.6">
+            <circle cx="126" cy="-2" r="3" fill="rgba(200,215,225,0.3)">
+              <animate attributeName="cy" values="-2;-10;-22" dur="5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.3;0.12;0" dur="5s" repeatCount="indefinite"/>
+              <animate attributeName="r" values="3;6;10" dur="5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="130" cy="0" r="2" fill="rgba(200,215,225,0.2)">
+              <animate attributeName="cy" values="0;-8;-18" dur="4s" begin="1.5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.2;0.08;0" dur="4s" begin="1.5s" repeatCount="indefinite"/>
+              <animate attributeName="r" values="2;4;7" dur="4s" begin="1.5s" repeatCount="indefinite"/>
+            </circle>
+          </g>
+
+          <!-- === FLAG at stern === -->
+          <line x1="48" y1="55" x2="48" y2="45" stroke="#0B1D3A" stroke-width="0.8"/>
+          <path d="M48,45 L57,47 L48,49 Z" fill="#2EC4B6" opacity="0.8">
+            <animate attributeName="d" values="M48,45 L57,47 L48,49 Z;M48,45 L56,47.5 L48,49 Z;M48,45 L57,47 L48,49 Z" dur="2s" repeatCount="indefinite"/>
+          </path>
+
+          <!-- === LIFEBOAT === -->
+          <ellipse cx="230" cy="60" rx="6" ry="3" fill="#E8EDF2" stroke="#D1D9E2" stroke-width="0.5"/>
+          <ellipse cx="215" cy="60" rx="6" ry="3" fill="#E8EDF2" stroke="#D1D9E2" stroke-width="0.5"/>
+
+          <!-- === WATER REFLECTION === -->
+          <ellipse cx="146" cy="100" rx="100" ry="4" fill="rgba(46,196,182,0.05)"/>
+          <path d="M40,100 Q80,103 120,100 Q160,97 200,100 Q240,103 280,100" stroke="rgba(46,196,182,0.08)" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Ports -->
+      <div class="port completed" style="left: 5%;">
+        <div class="port-marker">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M9 12L11 14L15 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="port-name">Стартовая гавань</div>
+        <div class="port-lessons">Уроки 1-10</div>
+        <div class="port-tag">Пройдено</div>
+      </div>
+
+      <div class="port completed" style="left: 27%;">
+        <div class="port-marker">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M9 12L11 14L15 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="port-name">Бухта основ</div>
+        <div class="port-lessons">Уроки 11-20</div>
+        <div class="port-tag">Пройдено</div>
+      </div>
+
+      <div class="port current" style="left: 50%;">
+        <div class="port-marker">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="4" fill="white"/>
+            <path d="M12 2C12 2 12 8 12 8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 16V22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M6 12H2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M22 12H18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="port-name">Остров грамматики</div>
+        <div class="port-lessons">Уроки 21-35</div>
+        <div class="port-tag">Сейчас</div>
+      </div>
+
+      <div class="port locked" style="left: 73%;">
+        <div class="port-marker">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="7" y="11" width="10" height="8" rx="2" stroke="#B0BCC8" stroke-width="1.5"/>
+            <path d="M9 11V8C9 6.34 10.34 5 12 5C13.66 5 15 6.34 15 8V11" stroke="#B0BCC8" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="port-name">Порт разговорного</div>
+        <div class="port-lessons">Уроки 36-50</div>
+      </div>
+
+      <div class="port locked" style="left: 96%;">
+        <div class="port-marker">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="7" y="11" width="10" height="8" rx="2" stroke="#B0BCC8" stroke-width="1.5"/>
+            <path d="M9 11V8C9 6.34 10.34 5 12 5C13.66 5 15 6.34 15 8V11" stroke="#B0BCC8" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="port-name">Океан свободы</div>
+        <div class="port-lessons">Уроки 51-60</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON CARDS -->
+<div class="lessons-section">
+  <div class="section-header">
+    <div class="section-title">Текущий модуль: Остров грамматики</div>
+    <div class="section-filter">
+      <div class="filter-btn active">Все</div>
+      <div class="filter-btn">Пройдено</div>
+      <div class="filter-btn">В процессе</div>
+    </div>
+  </div>
+
+  <div class="lessons-grid">
+    <!-- Completed -->
+    <div class="lesson-card completed">
+      <div class="lesson-top">
+        <div class="lesson-number">Урок 21</div>
+        <div class="lesson-badge">Пройден</div>
+      </div>
+      <div class="lesson-title">Present Perfect Tense</div>
+      <div class="lesson-desc">Освойте Present Perfect для описания жизненного опыта и недавних событий.</div>
+      <div class="lesson-progress-bar"><div class="lesson-progress-fill"></div></div>
+      <div class="lesson-footer">
+        <div class="lesson-duration">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          15 min
+        </div>
+        <button class="lesson-btn">Повторить</button>
+      </div>
+    </div>
+
+    <!-- Completed -->
+    <div class="lesson-card completed">
+      <div class="lesson-top">
+        <div class="lesson-number">Урок 22</div>
+        <div class="lesson-badge">Пройден</div>
+      </div>
+      <div class="lesson-title">Passive Voice Basics</div>
+      <div class="lesson-desc">Научитесь образовывать и использовать пассивный залог в повседневной речи.</div>
+      <div class="lesson-progress-bar"><div class="lesson-progress-fill"></div></div>
+      <div class="lesson-footer">
+        <div class="lesson-duration">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          20 min
+        </div>
+        <button class="lesson-btn">Повторить</button>
+      </div>
+    </div>
+
+    <!-- Completed -->
+    <div class="lesson-card completed">
+      <div class="lesson-top">
+        <div class="lesson-number">Урок 23</div>
+        <div class="lesson-badge">Пройден</div>
+      </div>
+      <div class="lesson-title">Conditional Sentences I</div>
+      <div class="lesson-desc">Разберитесь в условных предложениях первого типа и их применении.</div>
+      <div class="lesson-progress-bar"><div class="lesson-progress-fill"></div></div>
+      <div class="lesson-footer">
+        <div class="lesson-duration">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          18 min
+        </div>
+        <button class="lesson-btn">Повторить</button>
+      </div>
+    </div>
+
+    <!-- Current -->
+    <div class="lesson-card current">
+      <div class="lesson-top">
+        <div class="lesson-number">Урок 24</div>
+        <div class="lesson-badge">В процессе</div>
+      </div>
+      <div class="lesson-title">Conditional Sentences II</div>
+      <div class="lesson-desc">Изучите условные предложения второго типа для гипотетических ситуаций.</div>
+      <div class="lesson-progress-bar"><div class="lesson-progress-fill"></div></div>
+      <div class="lesson-footer">
+        <div class="lesson-duration">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          22 min
+        </div>
+        <button class="lesson-btn">Продолжить</button>
+      </div>
+    </div>
+
+    <!-- Locked -->
+    <div class="lesson-card locked">
+      <div class="lock-overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="11" width="14" height="10" rx="2"/>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+        </svg>
+      </div>
+      <div class="lesson-top">
+        <div class="lesson-number">Урок 25</div>
+        <div class="lesson-badge">Закрыт</div>
+      </div>
+      <div class="lesson-title">Reported Speech</div>
+      <div class="lesson-desc">Научитесь точно переводить прямую речь в косвенную.</div>
+      <div class="lesson-progress-bar"><div class="lesson-progress-fill"></div></div>
+      <div class="lesson-footer">
+        <div class="lesson-duration">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C1CBD6" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          20 min
+        </div>
+        <button class="lesson-btn">Закрыто</button>
+      </div>
+    </div>
+
+    <!-- Locked -->
+    <div class="lesson-card locked">
+      <div class="lock-overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="11" width="14" height="10" rx="2"/>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+        </svg>
+      </div>
+      <div class="lesson-top">
+        <div class="lesson-number">Урок 26</div>
+        <div class="lesson-badge">Закрыт</div>
+      </div>
+      <div class="lesson-title">Expressing Opinions</div>
+      <div class="lesson-desc">Развивайте навыки выражения и отстаивания своего мнения на английском.</div>
+      <div class="lesson-progress-bar"><div class="lesson-progress-fill"></div></div>
+      <div class="lesson-footer">
+        <div class="lesson-duration">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C1CBD6" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          25 min
+        </div>
+        <button class="lesson-btn">Закрыто</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">Sail to English &copy; 2026 &middot; Cruise Academy</div>
+
+</body>
+</html>

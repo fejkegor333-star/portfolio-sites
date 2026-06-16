@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+.git
+.gitignore
+README.md
+yarn-error.log
+npm-debug.log
+.DS_Store
+.vscode

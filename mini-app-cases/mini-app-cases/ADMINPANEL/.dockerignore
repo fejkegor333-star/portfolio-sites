@@ -1,0 +1,14 @@
+node_modules
+.next
+.env
+.git
+.gitignore
+README.md
+npm-debug.log
+.DS_Store
+.vscode
+**/page-old.tsx
+**/*-old.tsx
+**/*.old.tsx
+**/*-old.*
+**/*.old.*

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SILHOUETTE — Luxury Fashion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#f5f1ec',
+            ivory: '#faf9f6',
+            ink: '#111111',
+            'ink-light': '#2a2a2a',
+            taupe: '#9c8e82',
+            'taupe-light': '#c4b8ae',
+            blush: '#d4a59a',
+            noir: '#1a1a1a',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit', sans-serif; background: #faf9f6; font-weight: 300; }
+    .font-editorial { font-family: 'Bodoni Moda', serif; }
+
+    /* Editorial large text */
+    .editorial-hero {
+      font-size: clamp(4rem, 10vw, 12rem);
+      line-height: 0.85;
+      letter-spacing: -0.03em;
+    }
+
+    /* Magazine grid image hover */
+    .mag-img {
+      overflow: hidden;
+      position: relative;
+    }
+    .mag-img img {
+      transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .mag-img:hover img {
+      transform: scale(1.08);
+    }
+    .mag-img .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2rem;
+      background: linear-gradient(transparent, rgba(17,17,17,0.7));
+      transform: translateY(100%);
+      transition: transform 0.5s ease;
+    }
+    .mag-img:hover .caption {
+      transform: translateY(0);
+    }
+
+    /* Horizontal scroll for lookbook */
+    .lookbook-scroll {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .lookbook-scroll::-webkit-scrollbar { display: none; }
+    .lookbook-item {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+    }
+
+    /* Product hover */
+    .fashion-card {
+      position: relative;
+      cursor: pointer;
+    }
+    .fashion-card .img-wrap {
+      overflow: hidden;
+    }
+    .fashion-card img {
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .fashion-card:hover img {
+      transform: scale(1.06);
+    }
+    .fashion-card .quick-add {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #111;
+      color: #faf9f6;
+      text-align: center;
+      padding: 1rem;
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .fashion-card:hover .quick-add {
+      transform: translateY(0);
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    /* Split reveal */
+    .split-reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .split-reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .split-reveal-left.show, .split-reveal-right.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Elegant buttons */
+    .btn-editorial {
+      background: #111;
+      color: #faf9f6;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      transition: all 0.4s ease;
+    }
+    .btn-editorial:hover {
+      background: #2a2a2a;
+      transform: translateY(-2px);
+    }
+    .btn-editorial-outline {
+      border: 1px solid #111;
+      color: #111;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      transition: all 0.4s ease;
+    }
+    .btn-editorial-outline:hover {
+      background: #111;
+      color: #faf9f6;
+    }
+
+    /* Divider line animation */
+    .line-anim {
+      width: 0;
+      height: 1px;
+      background: #111;
+      transition: width 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .line-anim.show { width: 100%; }
+  </style>
+</head>
+<body class="bg-ivory text-ink">
+
+  <!-- Top bar -->
+  <div class="bg-ink text-ivory text-center py-2">
+    <p class="text-[11px] tracking-[0.2em] uppercase font-light">Complimentary shipping on orders over $150</p>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 bg-ivory/95 backdrop-blur-xl">
+    <div class="max-w-[1400px] mx-auto px-8 h-20 flex items-center justify-between">
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#new" class="text-taupe text-[11px] tracking-[0.15em] uppercase hover:text-ink transition-colors">New Arrivals</a>
+        <a href="#collection" class="text-taupe text-[11px] tracking-[0.15em] uppercase hover:text-ink transition-colors">Collection</a>
+        <a href="#lookbook" class="text-taupe text-[11px] tracking-[0.15em] uppercase hover:text-ink transition-colors">Lookbook</a>
+      </div>
+      <a href="#" class="font-editorial text-3xl tracking-[0.1em]">
+        SILHOUETTE
+      </a>
+      <div class="flex items-center gap-6">
+        <button class="text-taupe hover:text-ink transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button class="text-taupe hover:text-ink transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        </button>
+        <button class="relative text-taupe hover:text-ink transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="absolute -top-1 -right-1 w-4 h-4 bg-ink text-ivory text-[8px] rounded-full flex items-center justify-center">4</span>
+        </button>
+      </div>
+    </div>
+    <div class="h-px bg-ink/5"></div>
+  </nav>
+
+  <!-- Hero Section: Editorial Magazine Style -->
+  <section class="pt-8 pb-20 bg-ivory overflow-hidden">
+    <div class="max-w-[1400px] mx-auto px-8">
+      <!-- Magazine header -->
+      <div class="flex items-center justify-between mb-6 reveal">
+        <span class="text-taupe text-[11px] tracking-[0.2em] uppercase">Spring / Summer 2025</span>
+        <span class="text-taupe text-[11px] tracking-[0.2em] uppercase">Vol. 08 — Issue 01</span>
+      </div>
+
+      <!-- Giant title -->
+      <h1 class="font-editorial editorial-hero text-center mb-8 reveal">
+        <span class="italic font-normal">New</span> Season
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-center text-taupe text-lg font-light max-w-md mx-auto mb-12 reveal">
+        A new collection inspired by Mediterranean architecture. Natural fabrics, refined silhouettes, impeccable tailoring.
+      </p>
+
+      <!-- Magazine Grid -->
+      <div class="grid grid-cols-12 gap-3 reveal">
+        <div class="col-span-12 md:col-span-8 mag-img aspect-[16/9] rounded-sm">
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1200&q=85" alt="Collection" class="w-full h-full object-cover">
+          <div class="caption">
+            <p class="text-ivory/60 text-[11px] tracking-[0.2em] uppercase">Collection</p>
+            <p class="text-ivory font-editorial text-2xl mt-1 italic">Coastal Living</p>
+          </div>
+        </div>
+        <div class="col-span-6 md:col-span-4 mag-img aspect-[3/4] md:aspect-auto rounded-sm">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=85" alt="Model" class="w-full h-full object-cover">
+          <div class="caption">
+            <p class="text-ivory font-editorial text-lg italic">Look 01</p>
+          </div>
+        </div>
+        <div class="col-span-6 md:col-span-4 mag-img aspect-[3/4] rounded-sm">
+          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&q=85" alt="Model" class="w-full h-full object-cover">
+          <div class="caption">
+            <p class="text-ivory font-editorial text-lg italic">Look 02</p>
+          </div>
+        </div>
+        <div class="col-span-12 md:col-span-8 mag-img aspect-[16/9] rounded-sm">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1200&q=85" alt="Collection" class="w-full h-full object-cover object-top">
+          <div class="caption">
+            <p class="text-ivory/60 text-[11px] tracking-[0.2em] uppercase">Exclusive</p>
+            <p class="text-ivory font-editorial text-2xl mt-1 italic">Limited Capsule</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-12 reveal">
+        <a href="#collection" class="btn-editorial px-12 py-4 inline-block">View Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories: Minimal pills + images -->
+  <section class="py-20 bg-parchment">
+    <div class="max-w-[1400px] mx-auto px-8">
+      <div class="text-center mb-14 reveal">
+        <span class="text-taupe text-[11px] tracking-[0.2em] uppercase">Categories</span>
+        <h2 class="font-editorial text-4xl mt-3 italic">Explore</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-6 reveal">
+        <a href="#" class="group text-center">
+          <div class="aspect-[3/4] rounded-sm overflow-hidden mb-4 mag-img">
+            <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=400&q=80" alt="Dresses" class="w-full h-full object-cover">
+          </div>
+          <p class="text-[12px] tracking-[0.15em] uppercase group-hover:text-taupe transition-colors">Dresses</p>
+        </a>
+        <a href="#" class="group text-center">
+          <div class="aspect-[3/4] rounded-sm overflow-hidden mb-4 mag-img">
+            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&q=80" alt="Suits" class="w-full h-full object-cover">
+          </div>
+          <p class="text-[12px] tracking-[0.15em] uppercase group-hover:text-taupe transition-colors">Suits</p>
+        </a>
+        <a href="#" class="group text-center">
+          <div class="aspect-[3/4] rounded-sm overflow-hidden mb-4 mag-img">
+            <img src="https://images.unsplash.com/photo-1434389677669-e08b4cda3a64?w=400&q=80" alt="Outerwear" class="w-full h-full object-cover">
+          </div>
+          <p class="text-[12px] tracking-[0.15em] uppercase group-hover:text-taupe transition-colors">Outerwear</p>
+        </a>
+        <a href="#" class="group text-center">
+          <div class="aspect-[3/4] rounded-sm overflow-hidden mb-4 mag-img">
+            <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=400&q=80" alt="Accessories" class="w-full h-full object-cover">
+          </div>
+          <p class="text-[12px] tracking-[0.15em] uppercase group-hover:text-taupe transition-colors">Accessories</p>
+        </a>
+        <a href="#" class="group text-center">
+          <div class="aspect-[3/4] rounded-sm overflow-hidden mb-4 mag-img">
+            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80" alt="Shoes" class="w-full h-full object-cover">
+          </div>
+          <p class="text-[12px] tracking-[0.15em] uppercase group-hover:text-taupe transition-colors">Shoes</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals: Products -->
+  <section id="new" class="py-24 bg-ivory">
+    <div class="max-w-[1400px] mx-auto px-8">
+      <div class="flex items-end justify-between mb-14 reveal">
+        <div>
+          <span class="text-taupe text-[11px] tracking-[0.2em] uppercase">Shop</span>
+          <h2 class="font-editorial text-4xl mt-3"><span class="italic">New</span> Arrivals</h2>
+        </div>
+        <a href="#" class="hidden md:flex items-center gap-2 text-[11px] tracking-[0.15em] uppercase text-ink hover:text-taupe transition-colors">
+          All Products
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10 reveal">
+        <!-- Product 1 -->
+        <div class="fashion-card">
+          <div class="img-wrap aspect-[3/4] bg-parchment mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1495385794356-15371f348c31?w=500&q=80" alt="Dress" class="w-full h-full object-cover">
+            <div class="quick-add">Quick View</div>
+          </div>
+          <h3 class="text-sm font-normal">Riviera Dress</h3>
+          <p class="text-taupe text-[12px] mt-0.5">Linen, white</p>
+          <p class="text-sm mt-2 font-medium">$189</p>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="fashion-card">
+          <div class="img-wrap aspect-[3/4] bg-parchment mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80" alt="Jacket" class="w-full h-full object-cover">
+            <div class="quick-add">Quick View</div>
+          </div>
+          <h3 class="text-sm font-normal">Toscana Jacket</h3>
+          <p class="text-taupe text-[12px] mt-0.5">Wool, beige</p>
+          <p class="text-sm mt-2 font-medium">$345</p>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="fashion-card">
+          <div class="img-wrap aspect-[3/4] bg-parchment mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1583846783214-7229a91b20ed?w=500&q=80" alt="Shirt" class="w-full h-full object-cover">
+            <div class="quick-add">Quick View</div>
+          </div>
+          <h3 class="text-sm font-normal">Amalfi Shirt</h3>
+          <p class="text-taupe text-[12px] mt-0.5">Cotton, sky blue</p>
+          <p class="text-sm mt-2 font-medium">$124</p>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="fashion-card">
+          <div class="img-wrap aspect-[3/4] bg-parchment mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80" alt="Bag" class="w-full h-full object-cover">
+            <div class="quick-add">Quick View</div>
+          </div>
+          <h3 class="text-sm font-normal">Portofino Bag</h3>
+          <p class="text-taupe text-[12px] mt-0.5">Leather, terracotta</p>
+          <p class="text-sm mt-2 font-medium">$280</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lookbook Horizontal Scroll -->
+  <section id="lookbook" class="py-24 bg-parchment">
+    <div class="max-w-[1400px] mx-auto px-8">
+      <div class="flex items-end justify-between mb-14 reveal">
+        <div>
+          <span class="text-taupe text-[11px] tracking-[0.2em] uppercase">Editorial</span>
+          <h2 class="font-editorial text-4xl mt-3"><span class="italic">Lookbook</span> SS25</h2>
+        </div>
+        <div class="flex gap-3">
+          <button onclick="document.querySelector('.lookbook-scroll').scrollBy({left:-400,behavior:'smooth'})" class="w-10 h-10 border border-ink/20 flex items-center justify-center hover:bg-ink hover:text-ivory transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button onclick="document.querySelector('.lookbook-scroll').scrollBy({left:400,behavior:'smooth'})" class="w-10 h-10 border border-ink/20 flex items-center justify-center hover:bg-ink hover:text-ivory transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lookbook-scroll pl-8 pr-8 reveal">
+      <div class="lookbook-item w-[300px] md:w-[380px]">
+        <div class="mag-img aspect-[3/4] rounded-sm">
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=85" alt="Look 1" class="w-full h-full object-cover">
+        </div>
+        <p class="font-editorial italic text-lg mt-4">Look 01</p>
+        <p class="text-taupe text-[12px] mt-1">Riviera Dress + Portofino Bag</p>
+      </div>
+      <div class="lookbook-item w-[300px] md:w-[380px]">
+        <div class="mag-img aspect-[3/4] rounded-sm">
+          <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=85" alt="Look 2" class="w-full h-full object-cover">
+        </div>
+        <p class="font-editorial italic text-lg mt-4">Look 02</p>
+        <p class="text-taupe text-[12px] mt-1">Toscana Jacket + Capri Trousers</p>
+      </div>
+      <div class="lookbook-item w-[300px] md:w-[380px]">
+        <div class="mag-img aspect-[3/4] rounded-sm">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600&q=85" alt="Look 3" class="w-full h-full object-cover">
+        </div>
+        <p class="font-editorial italic text-lg mt-4">Look 03</p>
+        <p class="text-taupe text-[12px] mt-1">Sorrento Trench + Amalfi Shirt</p>
+      </div>
+      <div class="lookbook-item w-[300px] md:w-[380px]">
+        <div class="mag-img aspect-[3/4] rounded-sm">
+          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&q=85" alt="Look 4" class="w-full h-full object-cover">
+        </div>
+        <p class="font-editorial italic text-lg mt-4">Look 04</p>
+        <p class="text-taupe text-[12px] mt-1">Firenze Suit + Roma Top</p>
+      </div>
+      <div class="lookbook-item w-[300px] md:w-[380px]">
+        <div class="mag-img aspect-[3/4] rounded-sm">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=85" alt="Look 5" class="w-full h-full object-cover">
+        </div>
+        <p class="font-editorial italic text-lg mt-4">Look 05</p>
+        <p class="text-taupe text-[12px] mt-1">Positano Dress + Ischia Sandals</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Quote Banner -->
+  <section class="py-32 bg-ink text-ivory relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+      <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1920&q=60" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="relative z-10 max-w-[900px] mx-auto px-8 text-center reveal">
+      <span class="font-editorial text-8xl md:text-9xl text-ivory/10 leading-none">"</span>
+      <blockquote class="font-editorial text-3xl md:text-4xl italic leading-snug -mt-16 mb-8">
+        Fashion is architecture. It is a matter of proportions.
+      </blockquote>
+      <p class="text-taupe-light text-sm tracking-[0.15em] uppercase">— Coco Chanel</p>
+    </div>
+  </section>
+
+  <!-- About / Brand Story -->
+  <section class="py-24 bg-ivory">
+    <div class="max-w-[1400px] mx-auto px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div class="split-reveal-left">
+          <div class="aspect-[4/5] mag-img rounded-sm">
+            <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=800&q=85" alt="About" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="split-reveal-right">
+          <span class="text-taupe text-[11px] tracking-[0.2em] uppercase">About the Brand</span>
+          <h2 class="font-editorial text-4xl md:text-5xl mt-4 mb-6 leading-tight">
+            <span class="italic">Timeless</span><br>Elegance
+          </h2>
+          <p class="text-taupe leading-relaxed mb-6">
+            SILHOUETTE is a premium fashion brand. We create pieces designed to endure beyond a single season. Natural fabrics, honest tailoring, and meticulous attention to detail — that is our philosophy.
+          </p>
+          <p class="text-taupe leading-relaxed mb-10">
+            Every collection tells a story. Every silhouette makes a statement. We believe that true luxury lies in simplicity.
+          </p>
+          <a href="#" class="btn-editorial-outline px-10 py-4 inline-block">Discover More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="py-20 bg-parchment">
+    <div class="max-w-[600px] mx-auto px-8 text-center reveal">
+      <span class="text-taupe text-[11px] tracking-[0.2em] uppercase">Newsletter</span>
+      <h2 class="font-editorial text-3xl md:text-4xl mt-3 mb-4"><span class="italic">Stay</span> in the Know</h2>
+      <p class="text-taupe text-sm mb-8">New collections, private sales, and editorial content — delivered weekly.</p>
+      <div class="flex gap-0">
+        <input type="email" placeholder="Your email" class="flex-1 bg-ivory border border-ink/10 px-6 py-4 text-sm focus:outline-none focus:border-ink transition-colors">
+        <button class="btn-editorial px-8 py-4">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16 bg-ink text-ivory">
+    <div class="max-w-[1400px] mx-auto px-8">
+      <div class="text-center mb-14">
+        <span class="font-editorial text-3xl tracking-[0.1em]">SILHOUETTE</span>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
+        <div>
+          <h4 class="text-taupe-light text-[10px] tracking-[0.2em] uppercase mb-6">Shop</h4>
+          <div class="space-y-3">
+            <a href="#" class="block text-ivory/40 text-sm hover:text-ivory transition-colors">New Arrivals</a>
+            <a href="#" class="block text-ivory/40 text-sm hover:text-ivory transition-colors">Dresses</a>
+            <a href="#" class="block text-ivory/40 text-sm hover:text-ivory transition-colors">Suits</a>
+            <a href="#" class="block text-ivory/40 text-sm hover:text-ivory transition-colors">Outerwear</a>
+            <a href="#" class="block text-ivory/40 text-sm hover:text-ivory transition-colors">Accessories</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-taupe-light text-[10px] tracking-[0.2em] uppercase mb-6">Brand</h4>
+          <div class="space-y-3">
+            <a href="#" class="block text-ivory/40 text-sm hover:text-ivory transition-colors">About Us</a>
+            <a href="#" class="block text-ivory/40 text-sm hover:text-ivory transition-colors">Lookbook</a>
+            <a href="#" class="block text-ivory/40 text-sm hover:text-ivory transition-colors">Journal</a>
+            <a href="#" class="block text-ivory/40 text-sm hover:text-ivory transition-colors">Sustainability</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-taupe-light text-[10px] tracking-[0.2em] uppercase mb-6">Help</h4>
+          <div class="space-y-3">
+            <a href="#" class="block text-ivory/40 text-sm hover:text-ivory transition-colors">Shipping</a>
+            <a href="#" class="block text-ivory/40 text-sm hover:text-ivory transition-colors">Returns</a>
+            <a href="#" class="block text-ivory/40 text-sm hover:text-ivory transition-colors">Size Guide</a>
+            <a href="#" class="block text-ivory/40 text-sm hover:text-ivory transition-colors">FAQ</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-taupe-light text-[10px] tracking-[0.2em] uppercase mb-6">Contact</h4>
+          <div class="space-y-3">
+            <p class="text-ivory/40 text-sm">+1 (212) 555-0022</p>
+            <p class="text-ivory/40 text-sm">hello@silhouette.com</p>
+          </div>
+          <div class="flex gap-4 mt-6">
+            <a href="#" class="text-ivory/30 hover:text-ivory transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="text-ivory/30 hover:text-ivory transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9a6.33 6.33 0 00-.79-.05A6.34 6.34 0 003.15 15.3a6.34 6.34 0 0010.86 4.43 6.34 6.34 0 001.83-4.43V8.73a8.3 8.3 0 004.87 1.56V6.84a4.85 4.85 0 01-1.12-.15z"/></svg>
+            </a>
+            <a href="#" class="text-ivory/30 hover:text-ivory transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="h-px bg-ivory/5 mb-8"></div>
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-ivory/20 text-xs">&copy; 2024 SILHOUETTE. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-ivory/20 text-xs hover:text-ivory/60 transition-colors">Privacy Policy</a>
+          <a href="#" class="text-ivory/20 text-xs hover:text-ivory/60 transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal, .split-reveal-left, .split-reveal-right');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

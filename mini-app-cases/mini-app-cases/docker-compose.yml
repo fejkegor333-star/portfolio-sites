@@ -1,0 +1,167 @@
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: mergeverse-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      # Обязательно задайте в .env (без слабых дефолтов в репозитории)
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-miniappdb}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - mergeverse-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: mergeverse-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    networks:
+      - mergeverse-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Backend API
+  backend:
+    build:
+      context: ./BACKEND
+      dockerfile: Dockerfile
+    container_name: mergeverse-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-miniappdb}?schema=public
+      PORT: 6001
+      WEBAPP_URL: ${WEBAPP_URL:-https://testappdgsg.sbs}
+      ADMIN_WEBAPP_URL: ${ADMIN_WEBAPP_URL:-}
+      ADMIN_IDS: ${ADMIN_IDS:-}
+      JWT_SECRET: ${JWT_SECRET}
+      BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      # true = вход без проверки подписи initData (ОПАСНО: подделка user.id). Только для отладки.
+      TELEGRAM_INITDATA_TRUST_INSECURE: ${TELEGRAM_INITDATA_TRUST_INSECURE:-false}
+      # true = если подпись не сошлась ни с одним токеном, всё равно принять initData (ОПАСНО). Экстренный обход.
+      TELEGRAM_ALLOW_UNVERIFIED_INITDATA: ${TELEGRAM_ALLOW_UNVERIFIED_INITDATA:-false}
+      NOWPAYMENTS_API_KEY: ${NOWPAYMENTS_API_KEY:-}
+      NOWPAYMENTS_IPN_SECRET: ${NOWPAYMENTS_IPN_SECRET:-}
+      NOWPAYMENT_IPN_KEY: ${NOWPAYMENT_IPN_KEY:-}
+      TON_API_KEY: ${TON_API_KEY:-}
+      TON_WALLET_ADDRESS: ${TON_WALLET_ADDRESS:-}
+      EMAIL_HOST: ${EMAIL_HOST:-smtp.example.com}
+      EMAIL_PORT: ${EMAIL_PORT:-587}
+      EMAIL_USER: ${EMAIL_USER:-}
+      EMAIL_PASS: ${EMAIL_PASS:-}
+      EMAIL_PASSWORD: ${EMAIL_PASSWORD:-}
+      EMAIL_FROM: ${EMAIL_FROM:-noreply@testappdgsg.sbs}
+      # CRYPTOBOT_API_TOKEN, STARS_PER_USD, PAYMENT_* и др. — из env_file (.env)
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:6001/api/stats/public').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
+    networks:
+      - mergeverse-network
+
+  # Frontend (Telegram Mini App)
+  frontend:
+    build:
+      context: ./FRONTEND
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://testappdgsg.sbs/api}
+    container_name: mergeverse-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      # .env задаёт PORT=6001 для бэкенда — без явного 3000 Next слушает 6001, Caddy даёт 502 на frontend:3000
+      PORT: "3000"
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://testappdgsg.sbs/api}
+    networks:
+      - mergeverse-network
+
+  # Admin Panel (Caddy: https://testappdgsg.sbs/admin → admin:3001)
+  admin:
+    build:
+      context: ./ADMINPANEL
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://testappdgsg.sbs/api}
+    container_name: mergeverse-admin
+    restart: unless-stopped 
+    depends_on:
+      backend:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: "3001"
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://testappdgsg.sbs/api}
+    networks:
+      - mergeverse-network
+
+  # Caddy Reverse Proxy with Auto HTTPS
+  caddy:
+    image: caddy:2-alpine
+    container_name: mergeverse-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - mergeverse-network
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+      admin:
+        condition: service_started
+
+networks:
+  mergeverse-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  caddy_data:
+  caddy_config:

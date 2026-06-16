@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS — Smart Home & Gadgets</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deep: '#050a18',
+            'deep-card': '#0c1428',
+            'deep-border': '#162040',
+            electric: '#3b82f6',
+            'electric-light': '#60a5fa',
+            cyan: '#06b6d4',
+            'cyan-light': '#22d3ee',
+            slate: '#64748b',
+            'slate-light': '#94a3b8',
+            surface: '#0f172a',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Sora', sans-serif; background: #050a18; }
+
+    /* Gradient orb backgrounds */
+    .orb-blue {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .orb-cyan {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(6,182,212,0.1) 0%, transparent 70%);
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    /* Grid dot pattern */
+    .dot-grid {
+      background-image: radial-gradient(circle, rgba(59,130,246,0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Glass card */
+    .glass-card {
+      background: rgba(15,23,42,0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(59,130,246,0.1);
+      transition: all 0.4s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(59,130,246,0.3);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(59,130,246,0.08);
+    }
+
+    /* Tech product card */
+    .tech-card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.8), rgba(12,20,40,0.9));
+      border: 1px solid rgba(59,130,246,0.08);
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+      overflow: hidden;
+    }
+    .tech-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #3b82f6, #06b6d4, transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .tech-card:hover {
+      border-color: rgba(59,130,246,0.2);
+      transform: translateY(-8px);
+      box-shadow: 0 30px 80px rgba(59,130,246,0.1);
+    }
+    .tech-card:hover::before {
+      opacity: 1;
+    }
+    .tech-card:hover .tech-img {
+      transform: scale(1.05);
+    }
+    .tech-img {
+      transition: transform 0.6s ease;
+    }
+
+    /* Glow button */
+    .btn-glow {
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      color: white;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .btn-glow::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      border-radius: inherit;
+      z-index: -1;
+      filter: blur(15px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .btn-glow:hover {
+      transform: translateY(-2px);
+    }
+    .btn-glow:hover::before {
+      opacity: 0.5;
+    }
+
+    .btn-glass {
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.2);
+      color: #60a5fa;
+      transition: all 0.3s ease;
+    }
+    .btn-glass:hover {
+      background: rgba(59,130,246,0.2);
+      border-color: rgba(59,130,246,0.4);
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .float { animation: float 6s ease-in-out infinite; }
+    .float-delay { animation: float 6s ease-in-out infinite 2s; }
+
+    /* Pulse ring */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border: 1px solid rgba(59,130,246,0.3);
+      border-radius: 50%;
+      animation: pulse-ring 2s ease-out infinite;
+    }
+
+    /* Category card line animation */
+    .cat-line {
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #3b82f6, #06b6d4);
+      transition: width 0.5s ease;
+    }
+    .group:hover .cat-line {
+      width: 100%;
+    }
+
+    /* Spec badge */
+    .spec-badge {
+      background: rgba(59,130,246,0.08);
+      border: 1px solid rgba(59,130,246,0.1);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #050a18; }
+    ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 2px; }
+  </style>
+</head>
+<body class="bg-deep text-white">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-deep/80 backdrop-blur-2xl border-b border-deep-border">
+    <div class="max-w-[1300px] mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <!-- Logo: Hexagon -->
+        <div class="relative w-8 h-8">
+          <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="url(#grad)" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="4" fill="url(#grad)"/>
+            <defs>
+              <linearGradient id="grad" x1="4" y1="2" x2="28" y2="30">
+                <stop stop-color="#3b82f6"/>
+                <stop offset="1" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="text-lg font-semibold tracking-wide">NEXUS</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#catalog" class="text-slate text-sm hover:text-electric-light transition-colors">Catalog</a>
+        <a href="#ecosystem" class="text-slate text-sm hover:text-electric-light transition-colors">Ecosystem</a>
+        <a href="#setup" class="text-slate text-sm hover:text-electric-light transition-colors">Setups</a>
+        <a href="#support" class="text-slate text-sm hover:text-electric-light transition-colors">Support</a>
+      </div>
+      <div class="flex items-center gap-5">
+        <button class="text-slate hover:text-electric-light transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button class="relative text-slate hover:text-electric-light transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="absolute -top-1 -right-1 w-4 h-4 bg-gradient-to-r from-electric to-cyan text-white text-[8px] rounded-full flex items-center justify-center font-semibold">2</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center overflow-hidden pt-16">
+    <!-- Background effects -->
+    <div class="orb-blue" style="top:-200px;right:-200px;"></div>
+    <div class="orb-cyan" style="bottom:-100px;left:-200px;"></div>
+    <div class="absolute inset-0 dot-grid"></div>
+
+    <div class="relative z-10 max-w-[1300px] mx-auto px-6 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Left -->
+        <div>
+          <div class="inline-flex items-center gap-2 bg-electric/10 border border-electric/20 text-electric-light px-4 py-1.5 rounded-full text-xs font-medium mb-8">
+            <span class="relative w-2 h-2">
+              <span class="w-2 h-2 bg-cyan rounded-full absolute inset-0 animate-ping"></span>
+              <span class="w-2 h-2 bg-cyan rounded-full absolute inset-0"></span>
+            </span>
+            New: Hub Pro 2.0
+          </div>
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] mb-6">
+            Smart Home<br>
+            <span class="bg-gradient-to-r from-electric to-cyan bg-clip-text text-transparent">of the Next Generation</span>
+          </h1>
+          <p class="text-slate-light text-lg leading-relaxed max-w-md mb-10 font-light">
+            A unified device ecosystem for your home. Control lighting, climate, and security from a single app.
+          </p>
+          <div class="flex flex-wrap gap-4 mb-12">
+            <a href="#catalog" class="btn-glow px-8 py-4 rounded-xl text-sm font-medium">Browse Devices</a>
+            <a href="#ecosystem" class="btn-glass px-8 py-4 rounded-xl text-sm font-medium">How It Works</a>
+          </div>
+
+          <!-- Mini specs -->
+          <div class="flex gap-6">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-electric/10 flex items-center justify-center">
+                <svg class="w-4 h-4 text-electric" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <span class="text-slate text-sm">Zigbee 3.0</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-cyan/10 flex items-center justify-center">
+                <svg class="w-4 h-4 text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.858 15.355-5.858 21.213 0"/></svg>
+              </div>
+              <span class="text-slate text-sm">Wi-Fi 6E</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-electric/10 flex items-center justify-center">
+                <svg class="w-4 h-4 text-electric" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <span class="text-slate text-sm">Matter</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Product showcase -->
+        <div class="relative flex items-center justify-center">
+          <div class="float relative">
+            <div class="w-[350px] h-[350px] md:w-[420px] md:h-[420px] rounded-3xl overflow-hidden border border-deep-border shadow-2xl shadow-electric/5">
+              <img src="https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=800&q=85" alt="Smart Hub" class="w-full h-full object-cover">
+            </div>
+            <!-- Floating badges -->
+            <div class="absolute -right-6 top-12 glass-card rounded-xl p-4 float-delay">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-electric to-cyan flex items-center justify-center">
+                  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                </div>
+                <div>
+                  <p class="text-xs font-medium">Lighting</p>
+                  <p class="text-electric text-[11px]">12 devices</p>
+                </div>
+              </div>
+            </div>
+            <div class="absolute -left-8 bottom-20 glass-card rounded-xl p-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan to-electric flex items-center justify-center">
+                  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                </div>
+                <div>
+                  <p class="text-xs font-medium">Home</p>
+                  <p class="text-cyan text-[11px]">23°C — Comfort</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="py-20 bg-deep relative">
+    <div class="max-w-[1300px] mx-auto px-6">
+      <div class="text-center mb-14 reveal">
+        <span class="text-electric text-xs tracking-[0.2em] uppercase font-medium">Categories</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-3">What We Offer</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+        <a href="#" class="group glass-card rounded-2xl p-6 text-center">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br from-electric/10 to-cyan/10 flex items-center justify-center">
+            <svg class="w-7 h-7 text-electric" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3 class="font-semibold text-sm mb-1">Lighting</h3>
+          <p class="text-slate text-xs">Smart bulbs and strips</p>
+          <div class="cat-line mt-4 mx-auto"></div>
+        </a>
+        <a href="#" class="group glass-card rounded-2xl p-6 text-center">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br from-electric/10 to-cyan/10 flex items-center justify-center">
+            <svg class="w-7 h-7 text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="font-semibold text-sm mb-1">Cameras</h3>
+          <p class="text-slate text-xs">Video surveillance</p>
+          <div class="cat-line mt-4 mx-auto"></div>
+        </a>
+        <a href="#" class="group glass-card rounded-2xl p-6 text-center">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br from-electric/10 to-cyan/10 flex items-center justify-center">
+            <svg class="w-7 h-7 text-electric" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/></svg>
+          </div>
+          <h3 class="font-semibold text-sm mb-1">Climate</h3>
+          <p class="text-slate text-xs">Sensors and air conditioners</p>
+          <div class="cat-line mt-4 mx-auto"></div>
+        </a>
+        <a href="#" class="group glass-card rounded-2xl p-6 text-center">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br from-electric/10 to-cyan/10 flex items-center justify-center">
+            <svg class="w-7 h-7 text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <h3 class="font-semibold text-sm mb-1">Security</h3>
+          <p class="text-slate text-xs">Smart locks and sensors</p>
+          <div class="cat-line mt-4 mx-auto"></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section id="catalog" class="py-20 bg-deep relative">
+    <div class="orb-blue" style="top:50%;right:-300px;"></div>
+    <div class="max-w-[1300px] mx-auto px-6 relative z-10">
+      <div class="flex items-end justify-between mb-14 reveal">
+        <div>
+          <span class="text-electric text-xs tracking-[0.2em] uppercase font-medium">Shop</span>
+          <h2 class="text-3xl md:text-4xl font-bold mt-3">Bestsellers</h2>
+        </div>
+        <a href="#" class="hidden md:flex items-center gap-2 text-electric-light text-sm hover:gap-3 transition-all">
+          All Devices
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+        <!-- Product 1 -->
+        <div class="tech-card rounded-2xl overflow-hidden">
+          <div class="aspect-square bg-surface p-8 flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=500&q=80" alt="Hub Pro" class="tech-img w-3/4 h-3/4 object-contain">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="spec-badge text-[10px] text-electric px-2 py-1 rounded-md">Zigbee</span>
+              <span class="spec-badge text-[10px] text-cyan px-2 py-1 rounded-md">Matter</span>
+              <span class="spec-badge text-[10px] text-electric px-2 py-1 rounded-md">Wi-Fi 6E</span>
+            </div>
+            <h3 class="font-semibold text-lg">Nexus Hub Pro 2.0</h3>
+            <p class="text-slate text-sm mt-1">Central smart home controller</p>
+            <div class="flex items-center justify-between mt-5">
+              <span class="text-xl font-bold bg-gradient-to-r from-electric to-cyan bg-clip-text text-transparent">$149</span>
+              <button class="btn-glow px-5 py-2.5 rounded-lg text-xs font-medium">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="tech-card rounded-2xl overflow-hidden">
+          <div class="aspect-square bg-surface p-8 flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1557324232-b8917d3c3dcb?w=500&q=80" alt="Camera" class="tech-img w-3/4 h-3/4 object-contain">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="spec-badge text-[10px] text-electric px-2 py-1 rounded-md">4K HDR</span>
+              <span class="spec-badge text-[10px] text-cyan px-2 py-1 rounded-md">Night Vision</span>
+            </div>
+            <h3 class="font-semibold text-lg">Nexus Cam 360</h3>
+            <p class="text-slate text-sm mt-1">Panoramic camera with AI recognition</p>
+            <div class="flex items-center justify-between mt-5">
+              <span class="text-xl font-bold bg-gradient-to-r from-electric to-cyan bg-clip-text text-transparent">$85</span>
+              <button class="btn-glow px-5 py-2.5 rounded-lg text-xs font-medium">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="tech-card rounded-2xl overflow-hidden">
+          <div class="aspect-square bg-surface p-8 flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1544428571-12092834b735?w=500&q=80" alt="LED Strip" class="tech-img w-3/4 h-3/4 object-contain">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="spec-badge text-[10px] text-electric px-2 py-1 rounded-md">RGBW</span>
+              <span class="spec-badge text-[10px] text-cyan px-2 py-1 rounded-md">16M colors</span>
+            </div>
+            <h3 class="font-semibold text-lg">Nexus Light Strip 5M</h3>
+            <p class="text-slate text-sm mt-1">Addressable LED strip with sync</p>
+            <div class="flex items-center justify-between mt-5">
+              <span class="text-xl font-bold bg-gradient-to-r from-electric to-cyan bg-clip-text text-transparent">$50</span>
+              <button class="btn-glow px-5 py-2.5 rounded-lg text-xs font-medium">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ecosystem Section -->
+  <section id="ecosystem" class="py-24 relative overflow-hidden">
+    <div class="absolute inset-0 dot-grid"></div>
+    <div class="orb-cyan" style="top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+    <div class="relative z-10 max-w-[1300px] mx-auto px-6">
+      <div class="text-center mb-16 reveal">
+        <span class="text-electric text-xs tracking-[0.2em] uppercase font-medium">Ecosystem</span>
+        <h2 class="text-3xl md:text-5xl font-bold mt-3 mb-6">
+          Everything Works <span class="bg-gradient-to-r from-electric to-cyan bg-clip-text text-transparent">Together</span>
+        </h2>
+        <p class="text-slate-light max-w-lg mx-auto">
+          All Nexus devices are united in a single ecosystem. Create automation scenarios and control your home with your voice or from the app.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        <div class="glass-card rounded-2xl p-8">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-electric to-electric/30 flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-3">One App</h3>
+          <p class="text-slate text-sm leading-relaxed">Control all your devices from the Nexus Home app. iOS, Android, watchOS.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-8">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan to-cyan/30 flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-3">Scenarios</h3>
+          <p class="text-slate text-sm leading-relaxed">Create automations: "Good Morning," "Away from Home," "Cinema Mode," and more.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-8">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-electric to-cyan flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-3">Voice Control</h3>
+          <p class="text-slate text-sm leading-relaxed">Compatible with Alexa, Google Home, and Apple HomeKit. Just speak — your home obeys.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="py-20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-electric/20 to-cyan/20"></div>
+    <div class="absolute inset-0 dot-grid"></div>
+    <div class="relative z-10 max-w-[700px] mx-auto px-6 text-center reveal">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">
+        Ready to Make Your Home <span class="bg-gradient-to-r from-electric to-cyan bg-clip-text text-transparent">Smarter</span>?
+      </h2>
+      <p class="text-slate-light mb-10">
+        Get a personalized consultation and a curated device selection for your home. Free of charge.
+      </p>
+      <div class="flex gap-3 max-w-md mx-auto">
+        <input type="email" placeholder="Your email" class="flex-1 bg-deep border border-deep-border px-6 py-4 rounded-xl text-sm focus:outline-none focus:border-electric transition-colors placeholder-slate">
+        <button class="btn-glow px-8 py-4 rounded-xl text-sm font-medium whitespace-nowrap">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust badges -->
+  <section class="py-16 bg-deep border-t border-deep-border">
+    <div class="max-w-[1300px] mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 reveal">
+        <div class="text-center">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-electric/10 flex items-center justify-center">
+            <svg class="w-6 h-6 text-electric" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          </div>
+          <p class="font-medium text-sm">1–3 Day Delivery</p>
+          <p class="text-slate text-xs mt-1">Nationwide shipping</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-cyan/10 flex items-center justify-center">
+            <svg class="w-6 h-6 text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <p class="font-medium text-sm">3-Year Warranty</p>
+          <p class="text-slate text-xs mt-1">Official manufacturer</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-electric/10 flex items-center justify-center">
+            <svg class="w-6 h-6 text-electric" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <p class="font-medium text-sm">24/7 Support</p>
+          <p class="text-slate text-xs mt-1">Chat and phone</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-cyan/10 flex items-center justify-center">
+            <svg class="w-6 h-6 text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </div>
+          <p class="font-medium text-sm">30-Day Returns</p>
+          <p class="text-slate text-xs mt-1">No questions asked</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16 bg-surface border-t border-deep-border">
+    <div class="max-w-[1300px] mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-14">
+        <div>
+          <div class="flex items-center gap-2.5 mb-6">
+            <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+              <path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="url(#grad2)" stroke-width="1.5"/>
+              <circle cx="16" cy="16" r="4" fill="url(#grad2)"/>
+              <defs>
+                <linearGradient id="grad2" x1="4" y1="2" x2="28" y2="30">
+                  <stop stop-color="#3b82f6"/>
+                  <stop offset="1" stop-color="#06b6d4"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="font-semibold tracking-wide">NEXUS</span>
+          </div>
+          <p class="text-slate text-sm leading-relaxed">Next-generation smart home. Devices, ecosystem, automation.</p>
+        </div>
+        <div>
+          <h4 class="text-electric/60 text-xs tracking-[0.15em] uppercase font-medium mb-6">Catalog</h4>
+          <div class="space-y-3">
+            <a href="#" class="block text-slate/60 text-sm hover:text-electric-light transition-colors">Hubs</a>
+            <a href="#" class="block text-slate/60 text-sm hover:text-electric-light transition-colors">Lighting</a>
+            <a href="#" class="block text-slate/60 text-sm hover:text-electric-light transition-colors">Cameras</a>
+            <a href="#" class="block text-slate/60 text-sm hover:text-electric-light transition-colors">Sensors</a>
+            <a href="#" class="block text-slate/60 text-sm hover:text-electric-light transition-colors">Accessories</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-electric/60 text-xs tracking-[0.15em] uppercase font-medium mb-6">Company</h4>
+          <div class="space-y-3">
+            <a href="#" class="block text-slate/60 text-sm hover:text-electric-light transition-colors">About Us</a>
+            <a href="#" class="block text-slate/60 text-sm hover:text-electric-light transition-colors">Blog</a>
+            <a href="#" class="block text-slate/60 text-sm hover:text-electric-light transition-colors">Support</a>
+            <a href="#" class="block text-slate/60 text-sm hover:text-electric-light transition-colors">For Developers</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-electric/60 text-xs tracking-[0.15em] uppercase font-medium mb-6">Contact</h4>
+          <div class="space-y-3">
+            <p class="text-slate/60 text-sm">1 (800) 555-1234</p>
+            <p class="text-slate/60 text-sm">support@nexus.tech</p>
+            <p class="text-slate/60 text-sm">Mon–Sun: around the clock</p>
+          </div>
+          <div class="flex gap-3 mt-6">
+            <a href="#" class="w-9 h-9 glass-card rounded-lg flex items-center justify-center text-slate/60 hover:text-electric transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 glass-card rounded-lg flex items-center justify-center text-slate/60 hover:text-electric transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9a6.33 6.33 0 00-.79-.05A6.34 6.34 0 003.15 15.3a6.34 6.34 0 0010.86 4.43 6.34 6.34 0 001.83-4.43V8.73a8.3 8.3 0 004.87 1.56V6.84a4.85 4.85 0 01-1.12-.15z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 glass-card rounded-lg flex items-center justify-center text-slate/60 hover:text-electric transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="h-px bg-deep-border mb-8"></div>
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-slate/30 text-xs">&copy; 2024 NEXUS Technologies. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-slate/30 text-xs hover:text-electric/60 transition-colors">Privacy</a>
+          <a href="#" class="text-slate/30 text-xs hover:text-electric/60 transition-colors">Terms</a>
+          <a href="#" class="text-slate/30 text-xs hover:text-electric/60 transition-colors">API</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

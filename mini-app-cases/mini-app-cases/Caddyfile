@@ -1,0 +1,35 @@
+# Отключаем HTTP/3 (QUIC): в логах H3_REQUEST_CANCELLED к Next.js — WebView/Edge часто рвёт QUIC.
+{
+	servers {
+		protocols h1 h2
+	}
+}
+
+# API по пути /api на apex + www
+testappdgsg.sbs, www.testappdgsg.sbs {
+	log {
+		output file /var/log/caddy/access.log
+	}
+
+	@api path /api /api/*
+	handle @api {
+		reverse_proxy backend:6001
+	}
+
+	handle /admin* {
+		reverse_proxy admin:3001
+	}
+
+	handle {
+		reverse_proxy frontend:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+	}
+
+	encode gzip
+}

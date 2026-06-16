@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мебель.РНД - Премиальная мебель</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__logo">Мебель.<span>РНД</span></a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html" class="nav__link active">Главная</a></li>
+        <li><a href="catalog.html" class="nav__link">Каталог</a></li>
+        <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+        <li>
+          <a href="cart.html" class="nav__link nav__cart">
+            Корзина
+            <span class="nav__cart-count" id="cartCount">0</span>
+          </a>
+        </li>
+      </ul>
+      <div class="nav__burger" id="burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero loaded" id="hero">
+    <div class="hero__bg" style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&q=80')"></div>
+    <div class="hero__overlay"></div>
+    <div class="container hero__content">
+      <p class="hero__subtitle">Premium Collection 2026</p>
+      <h1 class="hero__title">Мебель, которая создает <em>атмосферу</em></h1>
+      <p class="hero__desc">Авторские коллекции для тех, кто ценит безупречное качество, натуральные материалы и продуманный дизайн каждой детали.</p>
+      <div class="hero__actions">
+        <a href="catalog.html" class="btn btn--primary">Смотреть каталог</a>
+        <a href="#about" class="btn btn--outline">О нас</a>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__label">Коллекции</p>
+        <h2 class="section__title">Выберите свой стиль</h2>
+        <p class="section__desc">Каждая категория - это тщательно подобранная коллекция, объединенная единой идеей и эстетикой</p>
+      </div>
+      <div class="categories__grid">
+        <a href="catalog.html" class="category-card reveal">
+          <img class="category-card__img" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Диваны">
+          <div class="category-card__overlay"></div>
+          <div class="category-card__content">
+            <h3 class="category-card__name">Диваны</h3>
+            <span class="category-card__count">24 модели</span>
+          </div>
+        </a>
+        <a href="catalog.html" class="category-card reveal">
+          <img class="category-card__img" src="https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=600&q=80" alt="Кресла">
+          <div class="category-card__overlay"></div>
+          <div class="category-card__content">
+            <h3 class="category-card__name">Кресла</h3>
+            <span class="category-card__count">18 моделей</span>
+          </div>
+        </a>
+        <a href="catalog.html" class="category-card reveal">
+          <img class="category-card__img" src="https://images.unsplash.com/photo-1532372576444-dda954194ad0?w=600&q=80" alt="Столы">
+          <div class="category-card__overlay"></div>
+          <div class="category-card__content">
+            <h3 class="category-card__name">Столы</h3>
+            <span class="category-card__count">32 модели</span>
+          </div>
+        </a>
+        <a href="catalog.html" class="category-card reveal">
+          <img class="category-card__img" src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=600&q=80" alt="Спальня">
+          <div class="category-card__overlay"></div>
+          <div class="category-card__content">
+            <h3 class="category-card__name">Спальня</h3>
+            <span class="category-card__count">15 моделей</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Products -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__label">Бестселлеры</p>
+        <h2 class="section__title">Популярные модели</h2>
+        <p class="section__desc">Самые востребованные позиции нашего каталога, проверенные временем и отзывами клиентов</p>
+      </div>
+      <div class="products__grid">
+
+        <a href="product.html" class="product-card reveal">
+          <div class="product-card__image">
+            <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=500&q=80" alt="Кресло Nordic">
+            <span class="product-card__badge">New</span>
+            <div class="product-card__actions">
+              <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('nordic')">В корзину</button>
+            </div>
+          </div>
+          <div class="product-card__info">
+            <p class="product-card__category">Кресла</p>
+            <h3 class="product-card__name">Кресло Nordic Velvet</h3>
+            <div class="product-card__price">
+              <span class="product-card__current-price">89 900 &#8381;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="product.html" class="product-card reveal">
+          <div class="product-card__image">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&q=80" alt="Диван Milano">
+            <div class="product-card__actions">
+              <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('milano')">В корзину</button>
+            </div>
+          </div>
+          <div class="product-card__info">
+            <p class="product-card__category">Диваны</p>
+            <h3 class="product-card__name">Диван Milano Leather</h3>
+            <div class="product-card__price">
+              <span class="product-card__current-price">245 000 &#8381;</span>
+              <span class="product-card__old-price">289 000 &#8381;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="product.html" class="product-card reveal">
+          <div class="product-card__image">
+            <img src="https://images.unsplash.com/photo-1530018607912-eff2daa1bac4?w=500&q=80" alt="Стол Oak">
+            <div class="product-card__actions">
+              <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('oak')">В корзину</button>
+            </div>
+          </div>
+          <div class="product-card__info">
+            <p class="product-card__category">Столы</p>
+            <h3 class="product-card__name">Обеденный стол Oak Line</h3>
+            <div class="product-card__price">
+              <span class="product-card__current-price">156 000 &#8381;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="product.html" class="product-card reveal">
+          <div class="product-card__image">
+            <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=500&q=80" alt="Кровать Dream">
+            <span class="product-card__badge">-15%</span>
+            <div class="product-card__actions">
+              <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('dream')">В корзину</button>
+            </div>
+          </div>
+          <div class="product-card__info">
+            <p class="product-card__category">Спальня</p>
+            <h3 class="product-card__name">Кровать Dream Cloud</h3>
+            <div class="product-card__price">
+              <span class="product-card__current-price">198 000 &#8381;</span>
+              <span class="product-card__old-price">233 000 &#8381;</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about reveal">
+        <div class="about__image">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80" alt="Мастерская Мебель.РНД">
+        </div>
+        <div class="about__content">
+          <p class="about__label">О нас</p>
+          <h2 class="about__title">Мебель с характером и историей</h2>
+          <p class="about__text">Мы создаем мебель, которая становится частью вашего дома. Каждое изделие проходит через руки мастеров с многолетним опытом, а в производстве используются только натуральные материалы - массив дуба, ореха, итальянская кожа и европейский текстиль.</p>
+          <p class="about__text">За 12 лет работы мы обставили более 3 000 интерьеров и ни разу не получили возврат по качеству. Это не просто мебель, это инвестиция в комфорт на десятилетия.</p>
+          <a href="catalog.html" class="btn btn--primary">Перейти в каталог</a>
+        </div>
+      </div>
+
+      <div class="features reveal">
+        <div class="feature">
+          <div class="feature__icon">&#9830;</div>
+          <h4 class="feature__title">Натуральные материалы</h4>
+          <p class="feature__text">Массив дуба, ореха, итальянская кожа и премиальный текстиль</p>
+        </div>
+        <div class="feature">
+          <div class="feature__icon">&#9733;</div>
+          <h4 class="feature__title">Гарантия 10 лет</h4>
+          <p class="feature__text">Полная гарантия на каркас и механизмы трансформации</p>
+        </div>
+        <div class="feature">
+          <div class="feature__icon">&#8962;</div>
+          <h4 class="feature__title">Доставка и сборка</h4>
+          <p class="feature__text">Бесплатная доставка по городу и профессиональная сборка</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__label">Отзывы</p>
+        <h2 class="section__title">Что говорят клиенты</h2>
+      </div>
+      <div class="testimonials__grid">
+        <div class="testimonial reveal">
+          <div class="testimonial__stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+          <p class="testimonial__text">"Заказывали диван Milano для гостиной. Качество кожи невероятное, спустя два года выглядит как новый. Отдельное спасибо за аккуратную доставку и сборку."</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">А</div>
+            <div>
+              <p class="testimonial__name">Алексей Морозов</p>
+              <p class="testimonial__role">Дизайнер интерьеров</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial reveal">
+          <div class="testimonial__stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+          <p class="testimonial__text">"Обставили полностью спальню и кабинет. Всё идеально подобрано по цвету и стилю. Ребята помогли с выбором и терпеливо ждали, пока мы определимся с тканью."</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">Е</div>
+            <div>
+              <p class="testimonial__name">Елена Волкова</p>
+              <p class="testimonial__role">Владелица квартиры</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial reveal">
+          <div class="testimonial__stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+          <p class="testimonial__text">"Работаю с Мебель.РНД уже 5 лет, закупаю мебель для своих проектов. Ни одного промаха по срокам и качеству. Рекомендую всем коллегам."</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">И</div>
+            <div>
+              <p class="testimonial__name">Игорь Петренко</p>
+              <p class="testimonial__role">Архитектор</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner -->
+  <section class="banner">
+    <div class="banner__bg" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400&q=80')"></div>
+    <div class="banner__overlay"></div>
+    <div class="banner__content">
+      <h2 class="banner__title">Индивидуальный заказ</h2>
+      <p class="banner__text">Не нашли подходящую модель? Мы изготовим мебель по вашим размерам и пожеланиям. Любой материал, любая конфигурация.</p>
+      <a href="contacts.html" class="btn btn--primary">Обсудить проект</a>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="container">
+      <h2 class="newsletter__title">Будьте в курсе новинок</h2>
+      <p class="newsletter__text">Подпишитесь на рассылку и получите скидку 10% на первый заказ</p>
+      <form class="newsletter__form" onsubmit="event.preventDefault(); alert('Вы подписались на рассылку!')">
+        <input type="email" class="newsletter__input" placeholder="Ваш email" required>
+        <button type="submit" class="newsletter__btn">Подписаться</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Мебель.<span>РНД</span></div>
+          <p class="footer__about">Премиальная мебель из натуральных материалов. Создаем интерьеры, в которых хочется жить. Работаем с 2014 года.</p>
+        </div>
+        <div>
+          <h4 class="footer__heading">Каталог</h4>
+          <ul class="footer__list">
+            <li><a href="catalog.html">Диваны</a></li>
+            <li><a href="catalog.html">Кресла</a></li>
+            <li><a href="catalog.html">Столы</a></li>
+            <li><a href="catalog.html">Спальня</a></li>
+            <li><a href="catalog.html">Декор</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Компания</h4>
+          <ul class="footer__list">
+            <li><a href="#">О нас</a></li>
+            <li><a href="#">Доставка</a></li>
+            <li><a href="#">Гарантия</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Контакты</h4>
+          <ul class="footer__list">
+            <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><a href="mailto:info@luxwood.ru">info@luxwood.ru</a></li>
+            <li><a href="#">Москва, ул. Дизайна, 12</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Мебель.РНД. Все права защищены.</span>
+        <span>Политика конфиденциальности</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

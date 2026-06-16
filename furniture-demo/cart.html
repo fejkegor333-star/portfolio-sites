@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина - Мебель.РНД</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__logo">Мебель.<span>РНД</span></a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html" class="nav__link">Главная</a></li>
+        <li><a href="catalog.html" class="nav__link">Каталог</a></li>
+        <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+        <li>
+          <a href="cart.html" class="nav__link nav__cart active">
+            Корзина
+            <span class="nav__cart-count" id="cartCount">0</span>
+          </a>
+        </li>
+      </ul>
+      <div class="nav__burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-header__title">Корзина</h1>
+      <p class="breadcrumbs"><a href="index.html">Главная</a> / <span>Корзина</span></p>
+    </div>
+  </div>
+
+  <!-- Cart -->
+  <div class="container" style="padding-top: 60px; padding-bottom: 120px;">
+    <div class="cart-layout">
+      <!-- Cart Items -->
+      <div class="cart-items">
+
+        <div class="cart-item">
+          <div class="cart-item__img">
+            <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=300&q=80" alt="Кресло Nordic">
+          </div>
+          <div>
+            <h3 class="cart-item__name">Кресло Nordic Velvet</h3>
+            <p class="cart-item__meta">Цвет: Серый / Материал: Бархат</p>
+            <div class="quantity-control" style="margin-top: 12px;">
+              <button class="quantity-btn">-</button>
+              <span class="quantity-value">1</span>
+              <button class="quantity-btn">+</button>
+            </div>
+          </div>
+          <div class="cart-item__price">89 900 &#8381;</div>
+          <button class="cart-item__remove">&times;</button>
+        </div>
+
+        <div class="cart-item">
+          <div class="cart-item__img">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=80" alt="Диван Milano">
+          </div>
+          <div>
+            <h3 class="cart-item__name">Диван Milano Leather</h3>
+            <p class="cart-item__meta">Цвет: Коричневый / Материал: Кожа</p>
+            <div class="quantity-control" style="margin-top: 12px;">
+              <button class="quantity-btn">-</button>
+              <span class="quantity-value">1</span>
+              <button class="quantity-btn">+</button>
+            </div>
+          </div>
+          <div class="cart-item__price">245 000 &#8381;</div>
+          <button class="cart-item__remove">&times;</button>
+        </div>
+
+        <div class="cart-item">
+          <div class="cart-item__img">
+            <img src="https://images.unsplash.com/photo-1530018607912-eff2daa1bac4?w=300&q=80" alt="Стол Oak">
+          </div>
+          <div>
+            <h3 class="cart-item__name">Обеденный стол Oak Line</h3>
+            <p class="cart-item__meta">Цвет: Натуральный дуб / Материал: Массив</p>
+            <div class="quantity-control" style="margin-top: 12px;">
+              <button class="quantity-btn">-</button>
+              <span class="quantity-value">2</span>
+              <button class="quantity-btn">+</button>
+            </div>
+          </div>
+          <div class="cart-item__price">312 000 &#8381;</div>
+          <button class="cart-item__remove">&times;</button>
+        </div>
+
+      </div>
+
+      <!-- Summary -->
+      <div class="cart-summary">
+        <h2 class="cart-summary__title">Ваш заказ</h2>
+
+        <div class="cart-summary__row">
+          <span class="cart-summary__row--label">Кресло Nordic Velvet x1</span>
+          <span>89 900 &#8381;</span>
+        </div>
+        <div class="cart-summary__row">
+          <span class="cart-summary__row--label">Диван Milano Leather x1</span>
+          <span>245 000 &#8381;</span>
+        </div>
+        <div class="cart-summary__row">
+          <span class="cart-summary__row--label">Стол Oak Line x2</span>
+          <span>312 000 &#8381;</span>
+        </div>
+        <div class="cart-summary__row">
+          <span class="cart-summary__row--label">Доставка</span>
+          <span style="color: var(--gold);">Бесплатно</span>
+        </div>
+
+        <div class="cart-summary__total">
+          <span>Итого</span>
+          <span>646 900 &#8381;</span>
+        </div>
+
+        <button class="btn btn--primary btn--full" onclick="alert('Заказ оформлен! Реквизиты для оплаты отправлены на ваш email.')">Оформить заказ</button>
+
+        <div class="cart-summary__bank">
+          <strong>Оплата банковским переводом</strong><br><br>
+          После оформления заказа вы получите письмо с реквизитами для оплаты. Заказ будет зарезервирован на 3 рабочих дня.<br><br>
+          <strong>Реквизиты:</strong><br>
+          ООО "ЛЮКСВУД"<br>
+          ИНН: 7712345678<br>
+          КПП: 771201001<br>
+          Р/с: 40702810900000012345<br>
+          Банк: АО "Альфа-Банк"<br>
+          БИК: 044525593
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Мебель.<span>РНД</span></div>
+          <p class="footer__about">Премиальная мебель из натуральных материалов.</p>
+        </div>
+        <div>
+          <h4 class="footer__heading">Каталог</h4>
+          <ul class="footer__list">
+            <li><a href="catalog.html">Диваны</a></li>
+            <li><a href="catalog.html">Кресла</a></li>
+            <li><a href="catalog.html">Столы</a></li>
+            <li><a href="catalog.html">Спальня</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Компания</h4>
+          <ul class="footer__list">
+            <li><a href="#">О нас</a></li>
+            <li><a href="#">Доставка</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Контакты</h4>
+          <ul class="footer__list">
+            <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><a href="mailto:info@luxwood.ru">info@luxwood.ru</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Мебель.РНД. Все права защищены.</span>
+        <span>Политика конфиденциальности</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

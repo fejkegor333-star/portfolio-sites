@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Bot MAX - Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0c0c1d;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Phone Frame */
+.phone {
+  width: 375px;
+  min-height: 720px;
+  background: #12122a;
+  border-radius: 40px;
+  overflow: hidden;
+  border: 3px solid #1e1e3f;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+  position: relative;
+}
+.phone::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 120px; height: 28px;
+  background: #0c0c1d;
+  border-radius: 0 0 16px 16px;
+  z-index: 10;
+}
+.phone-label {
+  text-align: center;
+  color: #5a5a8a;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 36px 0 0;
+  background: transparent;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, #1a1a3e 0%, #0f0f2d 100%);
+  padding: 12px 20px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.header-avatar {
+  width: 42px; height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(124,58,237,0.3);
+}
+.header-info h3 { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
+.header-info span { font-size: 11px; color: #6b6b9a; font-weight: 500; }
+
+.content { padding: 16px 18px; }
+
+/* Welcome */
+.welcome { text-align: center; padding: 16px 0 6px; }
+.welcome h2 {
+  font-size: 22px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff, #a5b4fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+}
+.welcome p { font-size: 13px; color: #6b6b9a; font-weight: 500; }
+.free-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 10px;
+  box-shadow: 0 4px 12px rgba(16,185,129,0.25);
+  letter-spacing: 0.3px;
+}
+
+/* Category Cards */
+.categories {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.cat-btn {
+  background: linear-gradient(145deg, #1a1a3e, #161636);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 18px;
+  padding: 20px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.cat-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cat-btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.12); }
+.cat-btn:hover::before { opacity: 1; }
+.cat-btn:nth-child(1) { --accent: #818cf8; }
+.cat-btn:nth-child(2) { --accent: #f472b6; }
+.cat-btn:nth-child(3) { --accent: #fb923c; }
+.cat-btn:nth-child(4) { --accent: #34d399; }
+.cat-btn .icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+  display: block;
+}
+.cat-btn .label { font-size: 14px; font-weight: 700; letter-spacing: -0.2px; }
+.cat-btn .desc { font-size: 10px; color: #6b6b9a; margin-top: 3px; font-weight: 500; }
+
+/* Menu Buttons */
+.menu-buttons {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.menu-btn {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 14px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.menu-btn:hover { background: rgba(255,255,255,0.06); }
+.menu-btn .icon { font-size: 18px; }
+.menu-btn .label { font-size: 13px; font-weight: 600; }
+.menu-btn .arrow { margin-left: auto; color: #4a4a7a; font-size: 18px; }
+
+/* Model List */
+.model-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.model-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.model-item:hover { background: rgba(255,255,255,0.06); }
+.model-item.active {
+  border-color: #7c3aed;
+  background: rgba(124,58,237,0.08);
+  box-shadow: 0 0 0 1px rgba(124,58,237,0.2);
+}
+.model-dot {
+  width: 38px; height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+}
+.model-name { font-size: 13px; font-weight: 700; }
+.model-desc { font-size: 10px; color: #6b6b9a; font-weight: 500; margin-top: 1px; }
+.model-badge {
+  margin-left: auto;
+  font-size: 9px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.badge-free { background: rgba(16,185,129,0.15); color: #34d399; }
+.badge-pro { background: rgba(124,58,237,0.15); color: #a78bfa; }
+
+.back-btn {
+  color: #7c3aed;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Chat */
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+  min-height: 370px;
+}
+.msg {
+  max-width: 88%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+.msg-user {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+  box-shadow: 0 4px 12px rgba(124,58,237,0.2);
+}
+.msg-bot {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.06);
+  align-self: flex-start;
+  border-bottom-left-radius: 6px;
+}
+.msg-bot b { color: #a5b4fc; }
+.msg-meta {
+  font-size: 10px;
+  color: #5a5a8a;
+  margin-top: 6px;
+  font-weight: 500;
+}
+.input-area {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  gap: 8px;
+}
+.input-field {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 12px 16px;
+  color: #fff;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-field:focus { border-color: #7c3aed; }
+.input-field::placeholder { color: #4a4a7a; }
+.send-btn {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  border: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(124,58,237,0.25);
+  transition: transform 0.15s;
+}
+.send-btn:hover { transform: scale(1.05); }
+
+/* Profile */
+.profile-card {
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(124,58,237,0.2);
+  position: relative;
+  overflow: hidden;
+}
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -50%;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+}
+.profile-card .avatar {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 auto 10px;
+  border: 2px solid rgba(255,255,255,0.2);
+}
+.profile-card .name { font-size: 18px; font-weight: 800; }
+.profile-card .plan {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.stat-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 14px;
+  padding: 14px 8px;
+  text-align: center;
+}
+.stat-box .num {
+  font-size: 22px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a78bfa, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat-box .label { font-size: 10px; color: #5a5a8a; margin-top: 2px; font-weight: 600; }
+
+.premium-btn {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  width: 100%;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(239,68,68,0.2);
+  letter-spacing: 0.3px;
+  transition: transform 0.15s;
+}
+.premium-btn:hover { transform: scale(1.02); }
+
+.section-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 18px 0 8px;
+  color: #8b8bb5;
+  letter-spacing: 0.3px;
+}
+
+/* Bottom nav hint */
+.bottom-hint {
+  text-align: center;
+  padding: 10px;
+  font-size: 10px;
+  color: #3a3a6a;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-top: 1px solid rgba(255,255,255,0.03);
+  margin-top: 12px;
+}
+</style>
+</head>
+<body>
+
+<!-- Screen 1: Main Menu -->
+<div class="phone">
+  <div class="phone-label">Главное меню</div>
+  <div class="header">
+    <div class="header-avatar">🤖</div>
+    <div class="header-info">
+      <h3>AI Assistant</h3>
+      <span>MAX Bot</span>
+    </div>
+  </div>
+  <div class="content">
+    <div class="welcome">
+      <h2>Привет! 👋</h2>
+      <p>Выберите тип генерации</p>
+      <div class="free-badge">🎁 3 бесплатных запроса</div>
+    </div>
+    <div class="categories">
+      <div class="cat-btn">
+        <span class="icon">💬</span>
+        <div class="label">Текст</div>
+        <div class="desc">ChatGPT, Claude</div>
+      </div>
+      <div class="cat-btn">
+        <span class="icon">🖼</span>
+        <div class="label">Фото</div>
+        <div class="desc">Midjourney, DALL-E</div>
+      </div>
+      <div class="cat-btn">
+        <span class="icon">🎬</span>
+        <div class="label">Видео</div>
+        <div class="desc">Sora, Runway</div>
+      </div>
+      <div class="cat-btn">
+        <span class="icon">🎵</span>
+        <div class="label">Музыка</div>
+        <div class="desc">Suno, Udio</div>
+      </div>
+    </div>
+    <div class="menu-buttons">
+      <div class="menu-btn">
+        <span class="icon">👤</span>
+        <span class="label">Профиль</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="menu-btn">
+        <span class="icon">⭐</span>
+        <span class="label">Премиум</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="menu-btn">
+        <span class="icon">📋</span>
+        <span class="label">История</span>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Screen 2: Model Selection -->
+<div class="phone">
+  <div class="phone-label">Выбор модели</div>
+  <div class="header">
+    <div class="header-avatar" style="background:linear-gradient(135deg,#818cf8,#6366f1);">💬</div>
+    <div class="header-info">
+      <h3>Генерация текста</h3>
+      <span>Выберите модель</span>
+    </div>
+  </div>
+  <div class="content">
+    <div class="back-btn">← Назад</div>
+    <div class="model-list">
+      <div class="model-item active">
+        <div class="model-dot" style="background:linear-gradient(135deg,#10a37f,#0d8c6d);">G</div>
+        <div>
+          <div class="model-name">ChatGPT 4o</div>
+          <div class="model-desc">Универсальная модель OpenAI</div>
+        </div>
+        <span class="model-badge badge-free">FREE</span>
+      </div>
+      <div class="model-item">
+        <div class="model-dot" style="background:linear-gradient(135deg,#d97706,#b45309);">C</div>
+        <div>
+          <div class="model-name">Claude 4</div>
+          <div class="model-desc">Лучший для анализа и кода</div>
+        </div>
+        <span class="model-badge badge-pro">PRO</span>
+      </div>
+      <div class="model-item">
+        <div class="model-dot" style="background:linear-gradient(135deg,#4285f4,#2563eb);">G</div>
+        <div>
+          <div class="model-name">Gemini 2.5</div>
+          <div class="model-desc">Google AI, мультимодальная</div>
+        </div>
+        <span class="model-badge badge-free">FREE</span>
+      </div>
+      <div class="model-item">
+        <div class="model-dot" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);">D</div>
+        <div>
+          <div class="model-name">DeepSeek R1</div>
+          <div class="model-desc">Рассуждение и логика</div>
+        </div>
+        <span class="model-badge badge-pro">PRO</span>
+      </div>
+      <div class="model-item">
+        <div class="model-dot" style="background:linear-gradient(135deg,#ef4444,#b91c1c);">L</div>
+        <div>
+          <div class="model-name">Llama 4</div>
+          <div class="model-desc">Meta, Open Source</div>
+        </div>
+        <span class="model-badge badge-free">FREE</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Screen 3: Chat -->
+<div class="phone">
+  <div class="phone-label">Чат с моделью</div>
+  <div class="header">
+    <div class="header-avatar" style="background:linear-gradient(135deg,#10a37f,#0d8c6d);">G</div>
+    <div class="header-info">
+      <h3>ChatGPT 4o</h3>
+      <span>Осталось: 2 из 3 запросов</span>
+    </div>
+  </div>
+  <div class="content" style="display:flex;flex-direction:column;min-height:580px;">
+    <div class="chat-area">
+      <div class="msg msg-user">
+        Напиши описание товара для маркетплейса: беспроводные наушники с шумоподавлением
+      </div>
+      <div class="msg msg-bot">
+        🎧 <b>Беспроводные наушники с активным шумоподавлением</b><br><br>
+        Погрузитесь в мир чистого звука! Наушники с технологией ANC эффективно блокируют внешний шум, позволяя наслаждаться музыкой в любой обстановке.<br><br>
+        ✅ Активное шумоподавление<br>
+        ✅ До 30 часов автономной работы<br>
+        ✅ Bluetooth 5.3<br>
+        ✅ Быстрая зарядка за 10 минут
+        <div class="msg-meta">⚡ ChatGPT 4o · 1.2 сек · 156 токенов</div>
+      </div>
+    </div>
+    <div class="input-area">
+      <input class="input-field" placeholder="Введите запрос..." />
+      <button class="send-btn">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- Screen 4: Profile -->
+<div class="phone">
+  <div class="phone-label">Профиль</div>
+  <div class="header">
+    <div class="header-avatar" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">👤</div>
+    <div class="header-info">
+      <h3>Профиль</h3>
+      <span>Управление аккаунтом</span>
+    </div>
+  </div>
+  <div class="content">
+    <div class="back-btn">← Назад</div>
+    <div class="profile-card">
+      <div class="avatar">T</div>
+      <div class="name">Timur</div>
+      <div class="plan">Бесплатный план</div>
+    </div>
+    <div class="stats">
+      <div class="stat-box">
+        <div class="num">1</div>
+        <div class="label">Запросов</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">2</div>
+        <div class="label">Осталось</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">0</div>
+        <div class="label">Генераций</div>
+      </div>
+    </div>
+    <div class="premium-btn">⭐ Купить Премиум</div>
+    <div class="section-title">Тарифы</div>
+    <div class="model-list">
+      <div class="model-item">
+        <div class="model-dot" style="background:linear-gradient(135deg,#f59e0b,#d97706);">7</div>
+        <div>
+          <div class="model-name">1 неделя</div>
+          <div class="model-desc">Безлимитные запросы</div>
+        </div>
+        <span class="model-badge badge-pro">199 ₽</span>
+      </div>
+      <div class="model-item">
+        <div class="model-dot" style="background:linear-gradient(135deg,#ef4444,#dc2626);">30</div>
+        <div>
+          <div class="model-name">1 месяц</div>
+          <div class="model-desc">Безлимит + все модели</div>
+        </div>
+        <span class="model-badge badge-pro">499 ₽</span>
+      </div>
+      <div class="model-item">
+        <div class="model-dot" style="background:linear-gradient(135deg,#10b981,#059669);">∞</div>
+        <div>
+          <div class="model-name">Навсегда</div>
+          <div class="model-desc">Пожизненный доступ</div>
+        </div>
+        <span class="model-badge badge-pro">1 990 ₽</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты - Мебель.РНД</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__logo">Мебель.<span>РНД</span></a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html" class="nav__link">Главная</a></li>
+        <li><a href="catalog.html" class="nav__link">Каталог</a></li>
+        <li><a href="contacts.html" class="nav__link active">Контакты</a></li>
+        <li>
+          <a href="cart.html" class="nav__link nav__cart">
+            Корзина
+            <span class="nav__cart-count" id="cartCount">0</span>
+          </a>
+        </li>
+      </ul>
+      <div class="nav__burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-header__title">Контакты</h1>
+      <p class="breadcrumbs"><a href="index.html">Главная</a> / <span>Контакты</span></p>
+    </div>
+  </div>
+
+  <!-- Contacts -->
+  <div class="container">
+    <div class="contacts">
+      <!-- Contact Info -->
+      <div>
+        <div class="contact-info__item">
+          <p class="contact-info__label">Адрес шоурума</p>
+          <p class="contact-info__value">г. Москва, ул. Дизайна, д. 12<br>БЦ "Интерьер", 2 этаж</p>
+        </div>
+        <div class="contact-info__item">
+          <p class="contact-info__label">Телефон</p>
+          <p class="contact-info__value">
+            <a href="tel:+74951234567" style="color: var(--gold);">+7 (495) 123-45-67</a><br>
+            Пн-Пт: 10:00 - 20:00<br>
+            Сб-Вс: 11:00 - 18:00
+          </p>
+        </div>
+        <div class="contact-info__item">
+          <p class="contact-info__label">Email</p>
+          <p class="contact-info__value">
+            <a href="mailto:info@luxwood.ru" style="color: var(--gold);">info@luxwood.ru</a><br>
+            Ответим в течение 2 часов в рабочее время
+          </p>
+        </div>
+        <div class="contact-info__item">
+          <p class="contact-info__label">Социальные сети</p>
+          <p class="contact-info__value">
+            <a href="#" style="color: var(--gold); margin-right: 20px;">Telegram</a>
+            <a href="#" style="color: var(--gold); margin-right: 20px;">VK</a>
+            <a href="#" style="color: var(--gold);">Instagram</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div>
+        <h2 style="font-size: 1.5rem; margin-bottom: 8px;">Напишите нам</h2>
+        <p style="color: var(--gray); margin-bottom: 32px; font-size: 0.95rem;">Мы свяжемся с вами в ближайшее время</p>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Сообщение отправлено! Мы свяжемся с вами в ближайшее время.')">
+          <div class="form-group">
+            <label class="form-label">Имя</label>
+            <input type="text" class="form-input" placeholder="Ваше имя" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Телефон</label>
+            <input type="tel" class="form-input" placeholder="+7 (___) ___-__-__" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Сообщение</label>
+            <textarea class="form-textarea" placeholder="Опишите ваш запрос..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary">Отправить</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="map-placeholder">
+      <div style="text-align: center;">
+        <p style="font-size: 1.2rem; margin-bottom: 8px; color: var(--gray-light);">Карта</p>
+        <p style="color: var(--gray);">Москва, ул. Дизайна, д. 12</p>
+        <p style="color: var(--gray); margin-top: 12px; font-size: 0.85rem;">Здесь будет интегрирована Яндекс.Карта или Google Maps</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" style="margin-top: 80px;">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Мебель.<span>РНД</span></div>
+          <p class="footer__about">Премиальная мебель из натуральных материалов. Создаем интерьеры, в которых хочется жить.</p>
+        </div>
+        <div>
+          <h4 class="footer__heading">Каталог</h4>
+          <ul class="footer__list">
+            <li><a href="catalog.html">Диваны</a></li>
+            <li><a href="catalog.html">Кресла</a></li>
+            <li><a href="catalog.html">Столы</a></li>
+            <li><a href="catalog.html">Спальня</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Компания</h4>
+          <ul class="footer__list">
+            <li><a href="#">О нас</a></li>
+            <li><a href="#">Доставка</a></li>
+            <li><a href="#">Гарантия</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Контакты</h4>
+          <ul class="footer__list">
+            <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><a href="mailto:info@luxwood.ru">info@luxwood.ru</a></li>
+            <li><a href="#">Москва, ул. Дизайна, 12</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Мебель.РНД. Все права защищены.</span>
+        <span>Политика конфиденциальности</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

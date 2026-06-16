@@ -1,0 +1,903 @@
+<!-- SITE 4: CABLE — Cables, electrical & heating equipment, Houston, TX -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cable Pro - Electrical Equipment & Cable Products in Houston, TX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; color: #333; background: #f1f3f6; }
+
+        /* ===== TOPBAR ===== */
+        .topbar {
+            background: #0b1929; color: #7a93ad; font-size: 12px;
+            padding: 7px 0; letter-spacing: 0.3px;
+        }
+        .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+        .topbar .container { display: flex; justify-content: space-between; align-items: center; }
+        .topbar a { color: #7a93ad; text-decoration: none; transition: 0.2s; }
+        .topbar a:hover { color: #ffa726; }
+        .topbar-left, .topbar-right { display: flex; gap: 20px; align-items: center; }
+        .topbar-divider { width: 1px; height: 12px; background: #1e3350; }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: #fff; border-bottom: 3px solid #ffa726;
+            padding: 0; position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .header .container {
+            display: flex; align-items: center; justify-content: space-between; height: 68px;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-mark {
+            width: 44px; height: 44px; background: #0b1929; display: flex;
+            align-items: center; justify-content: center; position: relative;
+        }
+        .logo-mark::before {
+            content: ''; width: 20px; height: 20px; border: 3px solid #ffa726;
+            border-radius: 50%; position: absolute;
+        }
+        .logo-mark::after {
+            content: ''; width: 0; height: 24px; border-left: 3px solid #ffa726;
+            position: absolute;
+        }
+        .logo-text { font-family: 'Roboto Condensed', sans-serif; }
+        .logo-title { font-size: 22px; font-weight: 700; color: #0b1929; text-transform: uppercase; letter-spacing: 2px; line-height: 1; }
+        .logo-sub { font-size: 10px; color: #999; text-transform: uppercase; letter-spacing: 1.5px; }
+
+        .header-search {
+            flex: 1; max-width: 460px; margin: 0 30px; display: flex;
+            border: 2px solid #e0e4ea; border-radius: 4px; overflow: hidden; transition: 0.3s;
+        }
+        .header-search:focus-within { border-color: #ffa726; }
+        .header-search input {
+            flex: 1; padding: 11px 16px; border: none; font-size: 14px;
+            outline: none; font-family: inherit; color: #333;
+        }
+        .header-search input::placeholder { color: #aaa; }
+        .header-search button {
+            padding: 0 20px; background: #ffa726; border: none; color: #fff;
+            font-size: 16px; cursor: pointer; transition: 0.2s; display: flex;
+            align-items: center; justify-content: center;
+        }
+        .header-search button:hover { background: #ef6c00; }
+
+        .header-right { display: flex; align-items: center; gap: 20px; }
+        .header-phone { text-align: right; }
+        .header-phone a {
+            font-size: 18px; font-weight: 700; color: #0b1929; text-decoration: none;
+            display: block; line-height: 1.2;
+        }
+        .header-phone small { font-size: 11px; color: #999; font-weight: 400; }
+        .header-cart {
+            display: flex; align-items: center; gap: 8px; padding: 10px 18px;
+            background: #0b1929; color: #fff; font-weight: 700; font-size: 13px;
+            text-decoration: none; transition: 0.2s; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .header-cart:hover { background: #ffa726; }
+        .cart-badge {
+            background: #ffa726; color: #0b1929; width: 20px; height: 20px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 700;
+        }
+
+        /* ===== NAV BAR ===== */
+        .main-nav { background: #0b1929; }
+        .main-nav .container { display: flex; align-items: center; gap: 0; }
+        .catalog-btn {
+            display: flex; align-items: center; gap: 10px; padding: 12px 22px;
+            background: #ffa726; color: #0b1929; font-weight: 700; font-size: 14px;
+            text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; border: none;
+            font-family: inherit; transition: 0.2s;
+        }
+        .catalog-btn:hover { background: #ffb74d; }
+        .hamburger { display: flex; flex-direction: column; gap: 3px; }
+        .hamburger span { width: 18px; height: 2px; background: #0b1929; }
+        .nav-links { display: flex; }
+        .nav-links a {
+            padding: 12px 18px; color: #8aa4c0; text-decoration: none; font-size: 13px;
+            font-weight: 500; transition: 0.2s; border-bottom: 2px solid transparent;
+        }
+        .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.04); }
+        .nav-links a.active { color: #ffa726; border-bottom-color: #ffa726; }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, #0b1929 0%, #132d4a 50%, #1a3d5e 100%);
+            position: relative; overflow: hidden;
+        }
+        .hero::after {
+            content: ''; position: absolute; right: -100px; top: -100px;
+            width: 500px; height: 500px; border: 60px solid rgba(255,167,38,0.06);
+            border-radius: 50%;
+        }
+        .hero::before {
+            content: ''; position: absolute; right: 100px; bottom: -150px;
+            width: 350px; height: 350px; border: 40px solid rgba(255,167,38,0.04);
+            border-radius: 50%;
+        }
+        .hero .container {
+            display: flex; align-items: center; gap: 40px;
+            padding-top: 55px; padding-bottom: 55px; position: relative; z-index: 2;
+        }
+        .hero-left { flex: 1; }
+        .hero-tag {
+            display: inline-block; padding: 5px 14px; background: rgba(255,167,38,0.15);
+            color: #ffa726; font-size: 12px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1.5px; margin-bottom: 18px; border-left: 3px solid #ffa726;
+        }
+        .hero h1 {
+            font-family: 'Roboto Condensed', sans-serif; font-size: 42px; font-weight: 700;
+            color: #fff; line-height: 1.15; margin-bottom: 16px; text-transform: uppercase;
+        }
+        .hero h1 span { color: #ffa726; }
+        .hero p { font-size: 15px; color: #7a93ad; line-height: 1.7; margin-bottom: 28px; max-width: 480px; }
+        .hero-btns { display: flex; gap: 12px; }
+        .btn-orange {
+            display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px;
+            background: #ffa726; color: #0b1929; font-weight: 700; font-size: 14px;
+            text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px;
+            transition: 0.2s; border: none; cursor: pointer; font-family: inherit;
+        }
+        .btn-orange:hover { background: #ffb74d; transform: translateY(-1px); }
+        .btn-outline-light {
+            display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px;
+            background: transparent; color: #fff; font-weight: 700; font-size: 14px;
+            text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px;
+            transition: 0.2s; border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-outline-light:hover { border-color: #ffa726; color: #ffa726; }
+        .hero-right { flex: 0 0 440px; position: relative; }
+        .hero-img {
+            width: 100%; height: 340px; object-fit: cover;
+            border: 3px solid rgba(255,167,38,0.3); position: relative; z-index: 2;
+        }
+        .hero-img-bg {
+            position: absolute; top: 12px; left: 12px; right: -12px; bottom: -12px;
+            border: 2px solid rgba(255,167,38,0.15); z-index: 1;
+        }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar { background: #fff; border-bottom: 1px solid #e8ecf0; }
+        .stats-bar .container {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+        }
+        .stat-item {
+            padding: 22px 20px; text-align: center; border-right: 1px solid #e8ecf0;
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-num {
+            font-family: 'Roboto Condensed', sans-serif; font-size: 32px; font-weight: 700;
+            color: #0b1929; line-height: 1;
+        }
+        .stat-num span { color: #ffa726; }
+        .stat-label { font-size: 12px; color: #999; margin-top: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 55px 0; }
+        .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; }
+        .section-title {
+            font-family: 'Roboto Condensed', sans-serif; font-size: 28px; font-weight: 700;
+            color: #0b1929; text-transform: uppercase; letter-spacing: 0.5px;
+            padding-left: 14px; border-left: 4px solid #ffa726;
+        }
+        .section-link {
+            font-size: 13px; color: #ffa726; text-decoration: none; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.5px; transition: 0.2s;
+        }
+        .section-link:hover { color: #ef6c00; }
+
+        /* ===== CATEGORIES ===== */
+        .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .cat-card {
+            height: 170px; position: relative; overflow: hidden; cursor: pointer;
+            display: flex; align-items: flex-end; transition: 0.3s;
+        }
+        .cat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
+        .cat-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: 0.4s; }
+        .cat-card:hover img { transform: scale(1.05); }
+        .cat-card-overlay {
+            position: relative; z-index: 2; width: 100%; padding: 16px 20px;
+            background: linear-gradient(transparent, rgba(11,25,41,0.92));
+        }
+        .cat-card h4 {
+            font-family: 'Roboto Condensed', sans-serif; font-size: 16px; font-weight: 700;
+            color: #fff; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .cat-card p { font-size: 12px; color: #7a93ad; margin-top: 2px; }
+
+        /* ===== PRODUCTS ===== */
+        .products-section { background: #fff; padding: 55px 0; }
+        .catalog-toolbar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 22px; flex-wrap: wrap; gap: 12px;
+        }
+        .filter-tabs { display: flex; gap: 6px; }
+        .filter-tab {
+            padding: 8px 16px; background: #f1f3f6; border: 1px solid #e0e4ea;
+            font-size: 13px; font-weight: 500; color: #666; cursor: pointer;
+            transition: 0.2s; font-family: inherit;
+        }
+        .filter-tab:hover { border-color: #ffa726; color: #ffa726; }
+        .filter-tab.active { background: #0b1929; color: #fff; border-color: #0b1929; }
+        .sort-wrap select {
+            padding: 8px 12px; border: 1px solid #e0e4ea; font-size: 13px;
+            color: #666; font-family: inherit; background: #f1f3f6; cursor: pointer;
+        }
+        .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .product-card {
+            background: #fff; border: 1px solid #e8ecf0; transition: 0.3s;
+            position: relative; overflow: hidden;
+        }
+        .product-card:hover { border-color: #ffa726; box-shadow: 0 8px 25px rgba(0,0,0,0.08); transform: translateY(-2px); }
+        .product-badge {
+            position: absolute; top: 10px; left: 0; z-index: 3;
+            padding: 3px 12px 3px 8px; font-size: 11px; font-weight: 700;
+            color: #fff; text-transform: uppercase; letter-spacing: 0.3px;
+        }
+        .badge-hit { background: #ffa726; }
+        .badge-new { background: #43a047; }
+        .badge-sale { background: #e53935; }
+        .product-img-wrap {
+            height: 190px; overflow: hidden; display: flex; align-items: center;
+            justify-content: center; background: #f8f9fb; position: relative;
+        }
+        .product-img-wrap img {
+            width: 100%; height: 100%; object-fit: cover; transition: 0.3s;
+        }
+        .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+        .product-body { padding: 16px; }
+        .product-brand {
+            font-size: 10px; font-weight: 700; color: #ffa726; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 5px;
+        }
+        .product-name {
+            font-size: 14px; font-weight: 700; color: #0b1929; margin-bottom: 6px;
+            line-height: 1.35; min-height: 38px;
+        }
+        .product-specs { font-size: 12px; color: #999; line-height: 1.5; margin-bottom: 14px; }
+        .product-footer { display: flex; justify-content: space-between; align-items: flex-end; }
+        .product-price-wrap {}
+        .product-old-price { font-size: 12px; color: #bbb; text-decoration: line-through; }
+        .product-price {
+            font-family: 'Roboto Condensed', sans-serif; font-size: 22px;
+            font-weight: 700; color: #0b1929; line-height: 1;
+        }
+        .product-price small { font-size: 13px; color: #999; font-weight: 400; }
+        .btn-cart {
+            padding: 8px 14px; background: #0b1929; color: #ffa726; border: none;
+            font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s;
+            text-transform: uppercase; letter-spacing: 0.5px; font-family: inherit;
+        }
+        .btn-cart:hover { background: #ffa726; color: #0b1929; }
+
+        /* ===== PROMO BANNER ===== */
+        .promo-banner {
+            background: linear-gradient(135deg, #0b1929, #1a3d5e);
+            position: relative; overflow: hidden;
+        }
+        .promo-banner .container {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-top: 40px; padding-bottom: 40px; position: relative; z-index: 2;
+        }
+        .promo-banner::after {
+            content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 40%;
+            background: linear-gradient(135deg, transparent, rgba(255,167,38,0.08));
+        }
+        .promo-left h2 {
+            font-family: 'Roboto Condensed', sans-serif; font-size: 32px; font-weight: 700;
+            color: #fff; text-transform: uppercase; margin-bottom: 8px;
+        }
+        .promo-left h2 span { color: #ffa726; }
+        .promo-left p { font-size: 15px; color: #7a93ad; max-width: 500px; }
+
+        /* ===== ADVANTAGES ===== */
+        .adv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .adv-card {
+            background: #fff; padding: 28px 22px; border: 1px solid #e8ecf0;
+            border-top: 3px solid #ffa726; transition: 0.3s;
+        }
+        .adv-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+        .adv-icon {
+            width: 50px; height: 50px; background: #0b1929; display: flex;
+            align-items: center; justify-content: center; margin-bottom: 16px;
+        }
+        .adv-icon svg { width: 24px; height: 24px; }
+        .adv-card h4 {
+            font-family: 'Roboto Condensed', sans-serif; font-size: 16px; font-weight: 700;
+            color: #0b1929; text-transform: uppercase; margin-bottom: 8px;
+        }
+        .adv-card p { font-size: 13px; color: #888; line-height: 1.6; }
+
+        /* ===== BRANDS ===== */
+        .brands-section { background: #fff; }
+        .brands-row {
+            display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+        }
+        .brand-card {
+            border: 1px solid #e8ecf0; padding: 20px 10px; text-align: center;
+            transition: 0.2s; cursor: pointer;
+        }
+        .brand-card:hover { border-color: #ffa726; }
+        .brand-name {
+            font-family: 'Roboto Condensed', sans-serif; font-size: 15px; font-weight: 700;
+            color: #0b1929; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .brand-card small { font-size: 11px; color: #bbb; }
+
+        /* ===== CONTACTS ===== */
+        .contacts-section {
+            background: #0b1929; padding: 55px 0;
+        }
+        .contacts-section .section-title { color: #fff; border-left-color: #ffa726; }
+        .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; }
+        .contacts-info { display: flex; flex-direction: column; gap: 22px; }
+        .contact-row { display: flex; gap: 14px; align-items: flex-start; }
+        .contact-icon-box {
+            width: 44px; height: 44px; background: rgba(255,167,38,0.12); display: flex;
+            align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .contact-icon-box svg { width: 20px; height: 20px; }
+        .contact-row h5 { font-size: 12px; color: #ffa726; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+        .contact-row p { font-size: 14px; color: #8aa4c0; line-height: 1.5; }
+        .c-form { display: grid; gap: 12px; }
+        .c-form input, .c-form textarea {
+            padding: 13px 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+            color: #fff; font-size: 14px; outline: none; font-family: inherit; transition: 0.2s;
+        }
+        .c-form input::placeholder, .c-form textarea::placeholder { color: #4a6580; }
+        .c-form input:focus, .c-form textarea:focus { border-color: #ffa726; background: rgba(255,255,255,0.08); }
+        .c-form textarea { height: 80px; resize: vertical; }
+        .c-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .c-form button {
+            padding: 14px; background: #ffa726; color: #0b1929; border: none;
+            font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s;
+            text-transform: uppercase; letter-spacing: 0.5px; font-family: inherit;
+        }
+        .c-form button:hover { background: #ffb74d; }
+
+        /* ===== FOOTER ===== */
+        footer { background: #060e18; padding: 30px 0; border-top: 1px solid #0f2035; }
+        .footer-grid {
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .footer-copy { font-size: 12px; color: #3a5068; }
+        .footer-legal { font-size: 11px; color: #2a3f55; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(3, 1fr); }
+            .hero-right { flex: 0 0 340px; }
+        }
+        @media (max-width: 768px) {
+            .topbar { display: none; }
+            .header-search { display: none; }
+            .main-nav .container { flex-wrap: wrap; }
+            .nav-links { display: none; }
+            section { padding: 35px 0; }
+            .hero .container { flex-direction: column; padding-top: 35px; padding-bottom: 35px; }
+            .hero-right { flex: auto; width: 100%; }
+            .hero h1 { font-size: 28px; }
+            .stats-bar .container { grid-template-columns: repeat(2, 1fr); }
+            .stat-item:nth-child(2) { border-right: none; }
+            .cat-grid { grid-template-columns: 1fr 1fr; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .adv-grid { grid-template-columns: repeat(2, 1fr); }
+            .brands-row { grid-template-columns: repeat(3, 1fr); }
+            .contacts-grid { grid-template-columns: 1fr; }
+            .promo-banner .container { flex-direction: column; gap: 20px; text-align: center; }
+            .footer-grid { flex-direction: column; gap: 8px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <div class="container">
+        <div class="topbar-left">
+            <a href="#">Houston, TX, 234 Main Street</a>
+            <span class="topbar-divider"></span>
+            <span>Mon-Fri 8:00 AM - 6:00 PM, Sat 9:00 AM - 3:00 PM</span>
+        </div>
+        <div class="topbar-right">
+            <a href="#">Shipping & Payment</a>
+            <span class="topbar-divider"></span>
+            <a href="#">Documents & Certificates</a>
+            <span class="topbar-divider"></span>
+            <a href="#">info@cablepro-houston.com</a>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="container">
+        <a href="#" class="logo">
+            <div class="logo-mark"></div>
+            <div class="logo-text">
+                <div class="logo-title">Cable Pro</div>
+                <div class="logo-sub">electrical equipment</div>
+            </div>
+        </a>
+        <div class="header-search">
+            <input type="text" placeholder="Search: NM-B wire, ABB breakers, heaters...">
+            <button>&#128269;</button>
+        </div>
+        <div class="header-right">
+            <div class="header-phone">
+                <a href="#">1 (800) 555-1234</a>
+                <small>We'll call you back in 30 seconds</small>
+            </div>
+            <a href="#" class="header-cart">
+                <svg width="18" height="18" fill="none" stroke="#ffa726" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+                Cart
+                <span class="cart-badge">0</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN NAV -->
+<div class="main-nav">
+    <div class="container">
+        <button class="catalog-btn">
+            <span class="hamburger"><span></span><span></span><span></span></span>
+            Catalog
+        </button>
+        <div class="nav-links">
+            <a href="#" class="active">Cables & Wire</a>
+            <a href="#">Circuit Breakers</a>
+            <a href="#">Heating Equipment</a>
+            <a href="#">Lighting</a>
+            <a href="#">Panels & Enclosures</a>
+            <a href="#">Deals</a>
+            <a href="#">Contact Us</a>
+        </div>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-left">
+            <div class="hero-tag">Warehouse in Houston, TX</div>
+            <h1>Cable products and <span>electrical equipment</span> wholesale and retail</h1>
+            <p>Over 12,000 items in stock. Power and control cables, circuit breakers, heating and lighting equipment. Same-day shipping, delivery across Texas in 1-2 days.</p>
+            <div class="hero-btns">
+                <a href="#products" class="btn-orange">Browse Catalog</a>
+                <a href="#contacts" class="btn-outline-light">Request a Quote</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <img class="hero-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=380&fit=crop" alt="Cable products">
+            <div class="hero-img-bg"></div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+    <div class="container">
+        <div class="stat-item">
+            <div class="stat-num">12 <span>000+</span></div>
+            <div class="stat-label">Products in Stock</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">16 <span>years</span></div>
+            <div class="stat-label">In Business</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">3 <span>200+</span></div>
+            <div class="stat-label">Regular Customers</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">1-2 <span>days</span></div>
+            <div class="stat-label">Delivery Across Texas</div>
+        </div>
+    </div>
+</div>
+
+<!-- CATEGORIES -->
+<section>
+    <div class="container">
+        <div class="section-head">
+            <h2 class="section-title">Product Categories</h2>
+            <a href="#" class="section-link">All Categories &#8594;</a>
+        </div>
+        <div class="cat-grid">
+            <div class="cat-card">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=250&fit=crop" alt="Cables">
+                <div class="cat-card-overlay">
+                    <h4>Cables & Wire</h4>
+                    <p>1,240 products</p>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=500&h=250&fit=crop" alt="Circuit breakers">
+                <div class="cat-card-overlay">
+                    <h4>Circuit Breakers</h4>
+                    <p>920 products</p>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=500&h=250&fit=crop" alt="Lighting">
+                <div class="cat-card-overlay">
+                    <h4>Lighting</h4>
+                    <p>560 products</p>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&h=250&fit=crop" alt="Heating">
+                <div class="cat-card-overlay">
+                    <h4>Heating Equipment</h4>
+                    <p>340 products</p>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=500&h=250&fit=crop" alt="Panels">
+                <div class="cat-card-overlay">
+                    <h4>Panels & Enclosures</h4>
+                    <p>280 products</p>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=500&h=250&fit=crop" alt="Tools">
+                <div class="cat-card-overlay">
+                    <h4>Tools & Hardware</h4>
+                    <p>430 products</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCT CATALOG -->
+<section class="products-section" id="products">
+    <div class="container">
+        <div class="section-head">
+            <h2 class="section-title">Popular Products</h2>
+            <a href="#" class="section-link">Full Catalog &#8594;</a>
+        </div>
+        <div class="catalog-toolbar">
+            <div class="filter-tabs">
+                <button class="filter-tab active">All</button>
+                <button class="filter-tab">Cables</button>
+                <button class="filter-tab">Breakers</button>
+                <button class="filter-tab">Heating</button>
+                <button class="filter-tab">Lighting</button>
+                <button class="filter-tab">Panels</button>
+            </div>
+            <div class="sort-wrap">
+                <select>
+                    <option>By Popularity</option>
+                    <option>Price: Low to High</option>
+                    <option>Price: High to Low</option>
+                    <option>By Name</option>
+                </select>
+            </div>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <span class="product-badge badge-hit">Best</span>
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=350&h=250&fit=crop&crop=center" alt="NM-B Cable">
+                </div>
+                <div class="product-body">
+                    <div class="product-brand">Southwire</div>
+                    <div class="product-name">NM-B 12/3 Romex Cable</div>
+                    <div class="product-specs">Power, copper, 600V, 12/3 AWG</div>
+                    <div class="product-footer">
+                        <div class="product-price-wrap">
+                            <div class="product-price">$0.42 <small>/ft</small></div>
+                        </div>
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <span class="product-badge badge-new">New</span>
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=350&h=250&fit=crop" alt="ABB">
+                </div>
+                <div class="product-body">
+                    <div class="product-brand">ABB</div>
+                    <div class="product-name">ABB S203 C25 Circuit Breaker</div>
+                    <div class="product-specs">3-pole, 25A, C-curve</div>
+                    <div class="product-footer">
+                        <div class="product-price-wrap">
+                            <div class="product-price">$18.90</div>
+                        </div>
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=350&h=250&fit=crop" alt="Convector heater">
+                </div>
+                <div class="product-body">
+                    <div class="product-brand">Ballu</div>
+                    <div class="product-name">Ballu BEC/EZER Convector Heater</div>
+                    <div class="product-specs">2000W, electronic, up to 270 sq ft</div>
+                    <div class="product-footer">
+                        <div class="product-price-wrap">
+                            <div class="product-old-price">$52.00</div>
+                            <div class="product-price">$45.90</div>
+                        </div>
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=350&h=250&fit=crop" alt="LED light">
+                </div>
+                <div class="product-body">
+                    <div class="product-brand">IEK</div>
+                    <div class="product-name">LED Panel Light DPO 4014</div>
+                    <div class="product-specs">36W, 4000K, IP20</div>
+                    <div class="product-footer">
+                        <div class="product-price-wrap">
+                            <div class="product-price">$12.50</div>
+                        </div>
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <span class="product-badge badge-sale">-15%</span>
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1509390144018-eeaf65052242?w=350&h=250&fit=crop" alt="Control cable">
+                </div>
+                <div class="product-body">
+                    <div class="product-brand">Nexans</div>
+                    <div class="product-name">10-Conductor Control Cable 16 AWG</div>
+                    <div class="product-specs">Control, 10 conductors, 16 AWG</div>
+                    <div class="product-footer">
+                        <div class="product-price-wrap">
+                            <div class="product-old-price">$2.18/ft</div>
+                            <div class="product-price">$1.85 <small>/ft</small></div>
+                        </div>
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=350&h=250&fit=crop" alt="Electrical panel">
+                </div>
+                <div class="product-body">
+                    <div class="product-brand">Schneider Electric</div>
+                    <div class="product-name">24-Space Distribution Panel</div>
+                    <div class="product-specs">Surface mount, IP31, 24 spaces</div>
+                    <div class="product-footer">
+                        <div class="product-price-wrap">
+                            <div class="product-price">$23.40</div>
+                        </div>
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <span class="product-badge badge-hit">Best</span>
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=350&h=250&fit=crop" alt="High voltage cable">
+                </div>
+                <div class="product-body">
+                    <div class="product-brand">Southwire</div>
+                    <div class="product-name">MV-105 500 MCM Power Cable</div>
+                    <div class="product-specs">Medium voltage, 15 kV, aluminum</div>
+                    <div class="product-footer">
+                        <div class="product-price-wrap">
+                            <div class="product-price">$8.90 <small>/ft</small></div>
+                        </div>
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=350&h=250&fit=crop&crop=bottom" alt="Radiant floor heating">
+                </div>
+                <div class="product-body">
+                    <div class="product-brand">SunTouch</div>
+                    <div class="product-name">Radiant Floor Heating Mat 65 sq ft</div>
+                    <div class="product-specs">900W, dual-conductor mat</div>
+                    <div class="product-footer">
+                        <div class="product-price-wrap">
+                            <div class="product-old-price">$105.00</div>
+                            <div class="product-price">$89.00</div>
+                        </div>
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo-banner">
+    <div class="container">
+        <div class="promo-left">
+            <h2>Wholesale customers get <span>up to 25% off</span></h2>
+            <p>We issue invoices in 15 minutes. Full documentation package: invoices, certificates, quality passports. We work with purchase orders and net terms.</p>
+        </div>
+        <a href="#contacts" class="btn-orange">Request Price List</a>
+    </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section>
+    <div class="container">
+        <div class="section-head">
+            <h2 class="section-title">Why Choose Us</h2>
+        </div>
+        <div class="adv-grid">
+            <div class="adv-card">
+                <div class="adv-icon">
+                    <svg fill="none" stroke="#ffa726" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                </div>
+                <h4>Everything in Stock</h4>
+                <p>Our own 27,000 sq ft warehouse in Houston. Same-day shipping, no delays.</p>
+            </div>
+            <div class="adv-card">
+                <div class="adv-icon">
+                    <svg fill="none" stroke="#ffa726" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h4>100% Certified</h4>
+                <p>All products are fully certified. Complete documentation included with every order.</p>
+            </div>
+            <div class="adv-card">
+                <div class="adv-icon">
+                    <svg fill="none" stroke="#ffa726" stroke-width="2" viewBox="0 0 24 24"><path d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+                </div>
+                <h4>Fast Delivery</h4>
+                <p>Our own fleet. Free delivery in Houston on orders over $150. Across Texas in 1-2 business days.</p>
+            </div>
+            <div class="adv-card">
+                <div class="adv-icon">
+                    <svg fill="none" stroke="#ffa726" stroke-width="2" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </div>
+                <h4>Dedicated Account Manager</h4>
+                <p>A dedicated account manager for every customer. Free technical consultation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands-section">
+    <div class="container">
+        <div class="section-head">
+            <h2 class="section-title">Our Brands</h2>
+            <a href="#" class="section-link">All Manufacturers &#8594;</a>
+        </div>
+        <div class="brands-row">
+            <div class="brand-card">
+                <div class="brand-name">ABB</div>
+                <small>Switzerland</small>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">Schneider</div>
+                <small>France</small>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">IEK</div>
+                <small>USA</small>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">Nexans</div>
+                <small>France</small>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">Legrand</div>
+                <small>France</small>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">EKF</div>
+                <small>USA</small>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">Southwire</div>
+                <small>USA</small>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">Ballu</div>
+                <small>USA</small>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">SunTouch</div>
+                <small>USA</small>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">Lumination</div>
+                <small>USA</small>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">Eaton</div>
+                <small>USA</small>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">Wago</div>
+                <small>Germany</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="contacts-section" id="contacts">
+    <div class="container">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contacts-grid">
+            <div class="contacts-info">
+                <div class="contact-row">
+                    <div class="contact-icon-box">
+                        <svg fill="none" stroke="#ffa726" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <div>
+                        <h5>Warehouse & Office Address</h5>
+                        <p>Houston, TX 77001,<br>234 Main Street, Suite 12</p>
+                    </div>
+                </div>
+                <div class="contact-row">
+                    <div class="contact-icon-box">
+                        <svg fill="none" stroke="#ffa726" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    </div>
+                    <div>
+                        <h5>Phone</h5>
+                        <p>1 (800) 555-1234<br>1 (800) 555-1235 (wholesale)</p>
+                    </div>
+                </div>
+                <div class="contact-row">
+                    <div class="contact-icon-box">
+                        <svg fill="none" stroke="#ffa726" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div>
+                        <h5>Email</h5>
+                        <p>info@cablepro-houston.com<br>orders@cablepro-houston.com</p>
+                    </div>
+                </div>
+                <div class="contact-row">
+                    <div class="contact-icon-box">
+                        <svg fill="none" stroke="#ffa726" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <h5>Business Hours</h5>
+                        <p>Mon-Fri: 8:00 AM - 6:00 PM<br>Sat: 9:00 AM - 3:00 PM, Sun: Closed</p>
+                    </div>
+                </div>
+            </div>
+            <div class="c-form">
+                <div class="c-form-row">
+                    <input type="text" placeholder="Your name">
+                    <input type="text" placeholder="Company">
+                </div>
+                <div class="c-form-row">
+                    <input type="tel" placeholder="Phone">
+                    <input type="email" placeholder="Email">
+                </div>
+                <textarea placeholder="Describe what you need. We'll find it and send you a quote."></textarea>
+                <button>Submit Request</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-copy">&copy; 2024 Cable Pro LLC. Houston, TX. All rights reserved.</div>
+            <div class="footer-legal">EIN 12-3456789 | TX License #012345</div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

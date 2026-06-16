@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIR AUDIO — Hi-Fi Equipment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#000000',
+            'void-card': '#0a0a0a',
+            'void-border': '#1a1a1a',
+            acid: '#c8ff00',
+            'acid-dark': '#a3d100',
+            neon: '#00ff88',
+            smoke: '#666666',
+            ash: '#999999',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Space Grotesk', sans-serif; background: #000; }
+    .font-mono { font-family: 'Space Mono', monospace; }
+
+    /* Brutalist grid lines */
+    .grid-lines {
+      background-image:
+        linear-gradient(rgba(200,255,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,255,0,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Glitch effect */
+    @keyframes glitch {
+      0% { clip-path: inset(40% 0 61% 0); transform: translate(-2px, 2px); }
+      20% { clip-path: inset(92% 0 1% 0); transform: translate(1px, -1px); }
+      40% { clip-path: inset(43% 0 1% 0); transform: translate(-1px, 3px); }
+      60% { clip-path: inset(25% 0 58% 0); transform: translate(3px, 1px); }
+      80% { clip-path: inset(54% 0 7% 0); transform: translate(-3px, -2px); }
+      100% { clip-path: inset(58% 0 43% 0); transform: translate(2px, -3px); }
+    }
+    .glitch-text {
+      position: relative;
+    }
+    .glitch-text::before,
+    .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .glitch-text::before {
+      color: #c8ff00;
+      animation: glitch 3s infinite;
+      opacity: 0.3;
+    }
+    .glitch-text::after {
+      color: #00ff88;
+      animation: glitch 3s infinite reverse;
+      opacity: 0.3;
+    }
+
+    /* Noise texture overlay */
+    .noise-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* Product card brutalist */
+    .brutal-card {
+      border: 1px solid #1a1a1a;
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      position: relative;
+    }
+    .brutal-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid #c8ff00;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      transform: translate(4px, 4px);
+    }
+    .brutal-card:hover {
+      border-color: #c8ff00;
+      transform: translate(-4px, -4px);
+    }
+    .brutal-card:hover::before {
+      opacity: 1;
+    }
+    .brutal-card:hover .card-img {
+      filter: contrast(1.1) brightness(1.1);
+    }
+    .card-img {
+      transition: filter 0.4s ease;
+    }
+
+    /* Marquee */
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-brutal {
+      animation: scroll-left 20s linear infinite;
+    }
+
+    /* Scan line animation */
+    @keyframes scan {
+      0% { top: -10%; }
+      100% { top: 110%; }
+    }
+    .scan-line {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #c8ff00, transparent);
+      animation: scan 4s linear infinite;
+      opacity: 0.15;
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    /* Brutal button */
+    .btn-brutal {
+      background: #c8ff00;
+      color: #000;
+      font-family: 'Space Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .btn-brutal:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 3px 3px 0 #c8ff00;
+    }
+    .btn-brutal-outline {
+      border: 1px solid #c8ff00;
+      color: #c8ff00;
+      font-family: 'Space Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: all 0.2s ease;
+    }
+    .btn-brutal-outline:hover {
+      background: #c8ff00;
+      color: #000;
+      transform: translate(-3px, -3px);
+      box-shadow: 3px 3px 0 #666;
+    }
+
+    /* Counter */
+    .counter-brutal {
+      border-left: 3px solid #c8ff00;
+    }
+  </style>
+</head>
+<body class="bg-void text-white">
+  <div class="noise-overlay"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-void/95 backdrop-blur border-b border-void-border">
+    <div class="max-w-[1400px] mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-mono text-lg font-bold tracking-wider">
+        NOIR<span class="text-acid">_</span>AUDIO
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#catalog" class="font-mono text-smoke text-[11px] tracking-[0.15em] uppercase hover:text-acid transition-colors">Catalog</a>
+        <a href="#brands" class="font-mono text-smoke text-[11px] tracking-[0.15em] uppercase hover:text-acid transition-colors">Brands</a>
+        <a href="#reviews" class="font-mono text-smoke text-[11px] tracking-[0.15em] uppercase hover:text-acid transition-colors">Reviews</a>
+        <a href="#contact" class="font-mono text-smoke text-[11px] tracking-[0.15em] uppercase hover:text-acid transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <button class="text-smoke hover:text-acid transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button class="relative text-smoke hover:text-acid transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="absolute -top-1 -right-2 font-mono text-acid text-[10px] font-bold">[1]</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center grid-lines overflow-hidden pt-16">
+    <div class="scan-line"></div>
+    <div class="max-w-[1400px] mx-auto px-6 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left column -->
+        <div class="lg:col-span-5 relative z-10">
+          <div class="font-mono text-acid text-[10px] tracking-[0.3em] uppercase mb-6">
+            // 001 &mdash; flagship store
+          </div>
+          <h1 class="text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.9] mb-8 tracking-tight glitch-text" data-text="SOUND IS POWER">
+            SOUND<br>IS<br><span class="text-acid">POWER</span>
+          </h1>
+          <p class="text-smoke text-base leading-relaxed max-w-sm mb-10 font-light">
+            Hi-Fi audio equipment for those who hear the difference. Headphones, amplifiers, DACs, and speakers from the world's leading brands.
+          </p>
+          <div class="flex gap-4">
+            <a href="#catalog" class="btn-brutal px-8 py-4 text-[11px]">Catalog</a>
+            <a href="#" class="btn-brutal-outline px-8 py-4 text-[11px]">Reviews</a>
+          </div>
+        </div>
+
+        <!-- Right column: Hero image -->
+        <div class="lg:col-span-7 relative">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1545127398-14699f92334b?w=900&q=85" alt="Headphones" class="w-full aspect-[4/3] object-cover grayscale contrast-125 brightness-90">
+            <!-- Overlay lines -->
+            <div class="absolute inset-0 border border-acid/10"></div>
+            <div class="absolute top-4 left-4 font-mono text-acid/40 text-[9px] tracking-[0.2em]">IMG_001.RAW</div>
+            <div class="absolute bottom-4 right-4 font-mono text-acid/40 text-[9px] tracking-[0.2em]">2024.NOIR</div>
+          </div>
+          <!-- Tech spec box -->
+          <div class="absolute -bottom-6 -left-6 bg-void border border-acid/30 p-6">
+            <div class="font-mono text-acid text-[9px] tracking-[0.2em] uppercase mb-2">Specs</div>
+            <div class="font-mono text-[11px] text-white/60 space-y-1">
+              <p>Freq: 5Hz–50kHz</p>
+              <p>Imp: 32Ω</p>
+              <p>THD: &lt;0.1%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <section class="py-4 border-y border-void-border overflow-hidden">
+    <div class="marquee-brutal flex items-center gap-12 whitespace-nowrap">
+      <span class="font-mono text-xl text-acid/30 tracking-widest">SENNHEISER</span>
+      <span class="text-void-border">///</span>
+      <span class="font-mono text-xl text-acid/30 tracking-widest">FOCAL</span>
+      <span class="text-void-border">///</span>
+      <span class="font-mono text-xl text-acid/30 tracking-widest">AUDEZE</span>
+      <span class="text-void-border">///</span>
+      <span class="font-mono text-xl text-acid/30 tracking-widest">TOPPING</span>
+      <span class="text-void-border">///</span>
+      <span class="font-mono text-xl text-acid/30 tracking-widest">HIFIMAN</span>
+      <span class="text-void-border">///</span>
+      <span class="font-mono text-xl text-acid/30 tracking-widest">BEYERDYNAMIC</span>
+      <span class="text-void-border">///</span>
+      <span class="font-mono text-xl text-acid/30 tracking-widest">FIIO</span>
+      <span class="text-void-border">///</span>
+      <span class="font-mono text-xl text-acid/30 tracking-widest">SENNHEISER</span>
+      <span class="text-void-border">///</span>
+      <span class="font-mono text-xl text-acid/30 tracking-widest">FOCAL</span>
+      <span class="text-void-border">///</span>
+      <span class="font-mono text-xl text-acid/30 tracking-widest">AUDEZE</span>
+      <span class="text-void-border">///</span>
+      <span class="font-mono text-xl text-acid/30 tracking-widest">TOPPING</span>
+      <span class="text-void-border">///</span>
+      <span class="font-mono text-xl text-acid/30 tracking-widest">HIFIMAN</span>
+      <span class="text-void-border">///</span>
+    </div>
+  </section>
+
+  <!-- Categories: Brutalist Grid -->
+  <section class="py-20 bg-void">
+    <div class="max-w-[1400px] mx-auto px-6">
+      <div class="flex items-center gap-4 mb-12 reveal">
+        <span class="font-mono text-acid text-[10px] tracking-[0.3em] uppercase">// 002</span>
+        <div class="flex-1 h-px bg-void-border"></div>
+        <span class="font-mono text-smoke text-[10px] tracking-[0.2em] uppercase">Categories</span>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-void-border reveal">
+        <a href="#" class="group bg-void p-8 hover:bg-acid/5 transition-colors">
+          <div class="font-mono text-acid/40 text-[10px] tracking-wider mb-4">01</div>
+          <h3 class="text-xl font-bold mb-2 group-hover:text-acid transition-colors">Headphones</h3>
+          <p class="text-smoke text-sm">Over-ear, In-ear, IEM</p>
+          <svg class="w-5 h-5 text-void-border group-hover:text-acid mt-6 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+        <a href="#" class="group bg-void p-8 hover:bg-acid/5 transition-colors">
+          <div class="font-mono text-acid/40 text-[10px] tracking-wider mb-4">02</div>
+          <h3 class="text-xl font-bold mb-2 group-hover:text-acid transition-colors">Amplifiers</h3>
+          <p class="text-smoke text-sm">Tube, solid-state</p>
+          <svg class="w-5 h-5 text-void-border group-hover:text-acid mt-6 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+        <a href="#" class="group bg-void p-8 hover:bg-acid/5 transition-colors">
+          <div class="font-mono text-acid/40 text-[10px] tracking-wider mb-4">03</div>
+          <h3 class="text-xl font-bold mb-2 group-hover:text-acid transition-colors">DAC</h3>
+          <p class="text-smoke text-sm">Portable, desktop</p>
+          <svg class="w-5 h-5 text-void-border group-hover:text-acid mt-6 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+        <a href="#" class="group bg-void p-8 hover:bg-acid/5 transition-colors">
+          <div class="font-mono text-acid/40 text-[10px] tracking-wider mb-4">04</div>
+          <h3 class="text-xl font-bold mb-2 group-hover:text-acid transition-colors">Speakers</h3>
+          <p class="text-smoke text-sm">Bookshelf, floorstanding</p>
+          <svg class="w-5 h-5 text-void-border group-hover:text-acid mt-6 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="catalog" class="py-20 bg-void">
+    <div class="max-w-[1400px] mx-auto px-6">
+      <div class="flex items-center gap-4 mb-12 reveal">
+        <span class="font-mono text-acid text-[10px] tracking-[0.3em] uppercase">// 003</span>
+        <div class="flex-1 h-px bg-void-border"></div>
+        <span class="font-mono text-smoke text-[10px] tracking-[0.2em] uppercase">Products</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+        <!-- Product 1 -->
+        <div class="brutal-card bg-void-card p-0">
+          <div class="relative aspect-square overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80" alt="Headphones" class="card-img w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
+            <div class="absolute top-3 left-3 font-mono text-acid text-[9px] tracking-wider bg-void/80 px-2 py-1">NEW</div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <div>
+                <p class="font-mono text-acid/50 text-[9px] tracking-wider uppercase">Sennheiser</p>
+                <h3 class="font-bold text-lg mt-1">HD 800 S</h3>
+              </div>
+              <span class="font-mono text-acid font-bold text-lg">$899</span>
+            </div>
+            <div class="flex items-center gap-3 text-smoke/50 text-[10px] font-mono tracking-wider">
+              <span>300Ω</span>
+              <span class="text-void-border">|</span>
+              <span>4Hz-51kHz</span>
+              <span class="text-void-border">|</span>
+              <span>Open-back</span>
+            </div>
+            <button class="w-full btn-brutal mt-6 py-3 text-[10px]">Add to cart</button>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="brutal-card bg-void-card p-0">
+          <div class="relative aspect-square overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80" alt="Amplifier" class="card-img w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
+            <div class="absolute top-3 left-3 font-mono text-neon text-[9px] tracking-wider bg-void/80 px-2 py-1">TOP</div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <div>
+                <p class="font-mono text-acid/50 text-[9px] tracking-wider uppercase">Topping</p>
+                <h3 class="font-bold text-lg mt-1">A90 Discrete</h3>
+              </div>
+              <span class="font-mono text-acid font-bold text-lg">$425</span>
+            </div>
+            <div class="flex items-center gap-3 text-smoke/50 text-[10px] font-mono tracking-wider">
+              <span>7600mW</span>
+              <span class="text-void-border">|</span>
+              <span>THD&lt;0.0003%</span>
+              <span class="text-void-border">|</span>
+              <span>Balanced</span>
+            </div>
+            <button class="w-full btn-brutal mt-6 py-3 text-[10px]">Add to cart</button>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="brutal-card bg-void-card p-0">
+          <div class="relative aspect-square overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1593078166039-c9878df5c520?w=600&q=80" alt="DAC" class="card-img w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <div>
+                <p class="font-mono text-acid/50 text-[9px] tracking-wider uppercase">FiiO</p>
+                <h3 class="font-bold text-lg mt-1">K9 Pro ESS</h3>
+              </div>
+              <span class="font-mono text-acid font-bold text-lg">$349</span>
+            </div>
+            <div class="flex items-center gap-3 text-smoke/50 text-[10px] font-mono tracking-wider">
+              <span>ES9038PRO</span>
+              <span class="text-void-border">|</span>
+              <span>DSD512</span>
+              <span class="text-void-border">|</span>
+              <span>Desktop</span>
+            </div>
+            <button class="w-full btn-brutal mt-6 py-3 text-[10px]">Add to cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-12 reveal">
+        <a href="#" class="btn-brutal-outline px-12 py-4 text-[10px] inline-block">All products [128]</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-16 border-y border-void-border bg-void">
+    <div class="max-w-[1400px] mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 reveal">
+        <div class="counter-brutal pl-6">
+          <p class="font-mono text-acid text-3xl md:text-4xl font-bold">128</p>
+          <p class="font-mono text-smoke text-[10px] tracking-wider uppercase mt-2">Products in catalog</p>
+        </div>
+        <div class="counter-brutal pl-6">
+          <p class="font-mono text-acid text-3xl md:text-4xl font-bold">24</p>
+          <p class="font-mono text-smoke text-[10px] tracking-wider uppercase mt-2">Brands</p>
+        </div>
+        <div class="counter-brutal pl-6">
+          <p class="font-mono text-acid text-3xl md:text-4xl font-bold">5K+</p>
+          <p class="font-mono text-smoke text-[10px] tracking-wider uppercase mt-2">Orders</p>
+        </div>
+        <div class="counter-brutal pl-6">
+          <p class="font-mono text-acid text-3xl md:text-4xl font-bold">2</p>
+          <p class="font-mono text-smoke text-[10px] tracking-wider uppercase mt-2">Years of warranty</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Review -->
+  <section id="reviews" class="py-24 bg-void grid-lines relative overflow-hidden">
+    <div class="scan-line"></div>
+    <div class="max-w-[1400px] mx-auto px-6">
+      <div class="flex items-center gap-4 mb-16 reveal">
+        <span class="font-mono text-acid text-[10px] tracking-[0.3em] uppercase">// 004</span>
+        <div class="flex-1 h-px bg-void-border"></div>
+        <span class="font-mono text-smoke text-[10px] tracking-[0.2em] uppercase">Review of the week</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center reveal">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&q=80" alt="Review" class="w-full aspect-[4/3] object-cover grayscale">
+          <div class="absolute inset-0 border border-acid/20"></div>
+          <div class="absolute -bottom-4 -right-4 bg-acid text-void font-mono text-[11px] font-bold px-4 py-2 tracking-wider">
+            9.4 / 10
+          </div>
+        </div>
+        <div>
+          <div class="font-mono text-acid/50 text-[10px] tracking-wider uppercase mb-4">Video review • 15 min</div>
+          <h2 class="text-3xl md:text-4xl font-bold mb-6 leading-tight">
+            Sennheiser HD 800 S — the <span class="text-acid">benchmark</span> of open-back sound
+          </h2>
+          <p class="text-smoke leading-relaxed mb-8">
+            We break down the legendary headphones: from build quality to soundstage. Compared with HiFiMAN Arya and Focal Clear. Tested on various amplifiers and sources.
+          </p>
+          <div class="flex gap-4 flex-wrap">
+            <span class="font-mono text-[10px] tracking-wider bg-void-card border border-void-border px-4 py-2 text-smoke">#headphones</span>
+            <span class="font-mono text-[10px] tracking-wider bg-void-card border border-void-border px-4 py-2 text-smoke">#open-back</span>
+            <span class="font-mono text-[10px] tracking-wider bg-void-card border border-void-border px-4 py-2 text-smoke">#hi-fi</span>
+          </div>
+          <a href="#" class="btn-brutal inline-block mt-8 px-8 py-4 text-[10px]">Watch review</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="py-20 bg-acid relative overflow-hidden">
+    <div class="absolute inset-0 grid-lines opacity-20"></div>
+    <div class="relative z-10 max-w-[1400px] mx-auto px-6 text-center reveal">
+      <h2 class="text-4xl md:text-6xl font-bold text-void leading-tight mb-6">
+        SUBSCRIBE TO<br>NEW ARRIVALS
+      </h2>
+      <p class="text-void/60 font-mono text-sm mb-10 max-w-md mx-auto">
+        Be the first to know about new arrivals, reviews, and exclusive offers for subscribers.
+      </p>
+      <div class="flex gap-0 max-w-lg mx-auto">
+        <input type="email" placeholder="your@email.com" class="flex-1 bg-void text-white font-mono text-sm px-6 py-4 focus:outline-none placeholder-smoke">
+        <button class="bg-void text-acid font-mono text-[10px] tracking-wider uppercase px-8 py-4 border-l border-void-border hover:bg-void-card transition-colors">
+          &gt;&gt; Subscribe
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16 bg-void border-t border-void-border">
+    <div class="max-w-[1400px] mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <div>
+          <span class="font-mono text-lg font-bold tracking-wider">NOIR<span class="text-acid">_</span>AUDIO</span>
+          <p class="text-smoke/50 text-sm mt-4 leading-relaxed">Hi-Fi audio equipment for audiophiles. New York & online.</p>
+        </div>
+        <div>
+          <h4 class="font-mono text-acid/50 text-[9px] tracking-[0.2em] uppercase mb-6">Catalog</h4>
+          <div class="space-y-3">
+            <a href="#" class="block text-smoke/40 text-sm hover:text-acid transition-colors font-mono">Headphones</a>
+            <a href="#" class="block text-smoke/40 text-sm hover:text-acid transition-colors font-mono">Amplifiers</a>
+            <a href="#" class="block text-smoke/40 text-sm hover:text-acid transition-colors font-mono">DAC</a>
+            <a href="#" class="block text-smoke/40 text-sm hover:text-acid transition-colors font-mono">Speakers</a>
+            <a href="#" class="block text-smoke/40 text-sm hover:text-acid transition-colors font-mono">Cables</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-mono text-acid/50 text-[9px] tracking-[0.2em] uppercase mb-6">Info</h4>
+          <div class="space-y-3">
+            <a href="#" class="block text-smoke/40 text-sm hover:text-acid transition-colors font-mono">Shipping</a>
+            <a href="#" class="block text-smoke/40 text-sm hover:text-acid transition-colors font-mono">Returns</a>
+            <a href="#" class="block text-smoke/40 text-sm hover:text-acid transition-colors font-mono">Warranty</a>
+            <a href="#" class="block text-smoke/40 text-sm hover:text-acid transition-colors font-mono">Reviews</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-mono text-acid/50 text-[9px] tracking-[0.2em] uppercase mb-6">Contact</h4>
+          <div class="space-y-3">
+            <p class="text-smoke/40 text-sm font-mono">1 (800) 555-1234</p>
+            <p class="text-smoke/40 text-sm font-mono">info@noiraudio.com</p>
+            <p class="text-smoke/40 text-sm font-mono">Mon–Sun: 10am–10pm</p>
+          </div>
+        </div>
+      </div>
+      <div class="h-px bg-void-border mb-8"></div>
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="font-mono text-smoke/20 text-[10px] tracking-wider">&copy; 2024 NOIR_AUDIO. ALL RIGHTS RESERVED.</p>
+        <p class="font-mono text-smoke/20 text-[10px] tracking-wider">DESIGNED WITH <span class="text-acid/40">&lt;3</span> FOR AUDIOPHILES</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

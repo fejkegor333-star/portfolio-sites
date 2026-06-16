@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+html {
+  -webkit-text-size-adjust: 100%;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior-x: none;
+}
+
+body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior-x: none;
+}
+
+/*
+  Telegram Desktop (WebView): wheel часто не прокручивает documentElement/body.
+  Один внутренний контейнер с фиксированной высотой и overflow-y: auto — стандартный обходной путь для TMA.
+*/
+.tg-app-scroll {
+  width: 100%;
+  height: 100%;
+  max-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (pointer: coarse) {
+  .tg-app-scroll {
+    touch-action: manipulation;
+  }
+}
+
+/* Custom breakpoints for Tailwind v4 */
+@theme {
+  --breakpoint-xxs: 320; /* 64rem = 1024xp --> 1380px = 86.25rem */
+  --breakpoint-xs: 389; /* 64rem = 1024xp --> 1380px = 86.25rem */
+}
+
+:root {
+  /* Внутри блоков рынка (кнопки, ряды карточек) */
+  --market-gap: 0.5rem;
+  /* Между крупными секциями (≈ как от «Рынок» до ряда вкладок, ~в 2× от --market-gap) */
+  --market-section-gap: 1rem;
+
+  /* Light theme colors - White, Gray, Gold */
+  --color-bg-light: #ffffff;
+  --color-surface-light: #ffffff;
+  --color-text-light: #1a1a1a;
+  --color-text-secondary-light: #6b7280;
+  --color-border-light: #e5e7eb;
+  --color-accent-light: #f7d250;
+
+  /* Dark theme colors - Black, Gold */
+  --color-bg-dark: #ffffff;
+  --color-surface-dark: #ffffff;
+  --color-text-dark: #ffffff;
+  --color-text-secondary-dark: #a0a0a0;
+  --color-border-dark: rgba(247, 210, 80, 0.1);
+  --color-accent-dark: #f7d250;
+
+  /* Universal Gold accent */
+  --color-gold: #f7d250;
+  --color-gold-dark: #f5c734;
+  --color-gold-light: #f9dd6c;
+
+  /* Game board gradients */
+  --color-game-board-light: linear-gradient(135deg, #f7d250 0%, #f5c734 100%);
+  --color-game-board-dark: linear-gradient(135deg, #f7d250 0%, #f5c734 100%);
+  --color-game-tile-light: rgba(255, 215, 0, 0.1);
+  --color-game-tile-dark: rgba(255, 215, 0, 0.15);
+
+  /* Animations */
+  --animate-bounce: bounce 1s infinite;
+  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-wiggle: wiggle 1s ease-in-out infinite;
+}
+
+/* Light theme (default) */
+:root,
+[data-theme="light"] {
+  --bg: var(--color-bg-light);
+  --surface: var(--color-surface-light);
+  --text: var(--color-text-light);
+  --text-secondary: var(--color-text-secondary-light);
+  --border: var(--color-border-light);
+  --game-board: var(--color-game-board-light);
+  --game-tile: var(--color-game-tile-light);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --bg: var(--color-bg-dark);
+  --surface: var(--color-surface-dark);
+  --text: var(--color-text-dark);
+  --text-secondary: var(--color-text-secondary-dark);
+  --border: var(--color-border-dark);
+  --game-board: var(--color-game-board-dark);
+  --game-tile: var(--color-game-tile-dark);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  /* Montserrat задаётся через next/font в layout.tsx (не блокируется CSP) */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes merge {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes letter-bounce {
+  0% {
+    transform: translateY(150px) scale(0) rotate(-180deg);
+    opacity: 0;
+    filter: blur(10px);
+  }
+  60% {
+    transform: translateY(-30px) scale(1.2) rotate(10deg);
+    filter: blur(0px);
+  }
+  80% {
+    transform: translateY(15px) scale(0.9) rotate(-5deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    transform: translateY(50px) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(2);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+}
+
+/* Коллекция: найденные ячейки с золотой рамкой и мягким «свечением» */
+@keyframes collection-golden-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 6px rgba(255, 200, 60, 0.45),
+      0 0 14px rgba(255, 193, 7, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 0 12px rgba(255, 220, 100, 0.7),
+      0 0 24px rgba(255, 185, 40, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  }
+}
+
+.animate-collection-golden-glow {
+  animation: collection-golden-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes float-pattern {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 80px 80px;
+  }
+}
+
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardFlyIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(var(--x), var(--y)) scale(1.1) rotate(720deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(var(--x), var(--y)) scale(1) rotate(720deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-letter-bounce {
+  animation: letter-bounce 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 1.2s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fade-in {
+  animation: fade-in 1.5s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-cardFlyIn {
+  animation: cardFlyIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}

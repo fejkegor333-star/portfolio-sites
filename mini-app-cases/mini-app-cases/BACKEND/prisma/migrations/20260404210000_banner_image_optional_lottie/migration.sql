@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "AppBanner" ADD COLUMN IF NOT EXISTS "imageUrl" TEXT;
+ALTER TABLE "AppBanner" ALTER COLUMN "lottieUrl" DROP NOT NULL;

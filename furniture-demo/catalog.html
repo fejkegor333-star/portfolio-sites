@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог - Мебель.РНД</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__logo">Мебель.<span>РНД</span></a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html" class="nav__link">Главная</a></li>
+        <li><a href="catalog.html" class="nav__link active">Каталог</a></li>
+        <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+        <li>
+          <a href="cart.html" class="nav__link nav__cart">
+            Корзина
+            <span class="nav__cart-count" id="cartCount">0</span>
+          </a>
+        </li>
+      </ul>
+      <div class="nav__burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-header__title">Каталог</h1>
+      <p class="breadcrumbs"><a href="index.html">Главная</a> / <span>Каталог</span></p>
+    </div>
+  </div>
+
+  <!-- Catalog -->
+  <div class="container">
+    <div class="catalog">
+      <!-- Sidebar Filters -->
+      <aside class="catalog__sidebar">
+        <div class="filter-group">
+          <h3 class="filter-group__title">Категория</h3>
+          <div class="filter-group__items">
+            <label class="filter-item active" onclick="this.classList.toggle('active')">
+              <span class="filter-checkbox"></span>Диваны
+            </label>
+            <label class="filter-item" onclick="this.classList.toggle('active')">
+              <span class="filter-checkbox"></span>Кресла
+            </label>
+            <label class="filter-item" onclick="this.classList.toggle('active')">
+              <span class="filter-checkbox"></span>Столы
+            </label>
+            <label class="filter-item" onclick="this.classList.toggle('active')">
+              <span class="filter-checkbox"></span>Кровати
+            </label>
+            <label class="filter-item" onclick="this.classList.toggle('active')">
+              <span class="filter-checkbox"></span>Шкафы
+            </label>
+            <label class="filter-item" onclick="this.classList.toggle('active')">
+              <span class="filter-checkbox"></span>Декор
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-group__title">Цена</h3>
+          <div class="price-range">
+            <input type="text" class="price-input" placeholder="От 10 000">
+            <span class="price-range__sep">-</span>
+            <input type="text" class="price-input" placeholder="До 500 000">
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-group__title">Цвет</h3>
+          <div class="color-filters">
+            <div class="color-swatch active" style="background:#2c2c2c" onclick="this.classList.toggle('active')"></div>
+            <div class="color-swatch" style="background:#8B7355" onclick="this.classList.toggle('active')"></div>
+            <div class="color-swatch" style="background:#C5B9A8" onclick="this.classList.toggle('active')"></div>
+            <div class="color-swatch" style="background:#E8DDD3" onclick="this.classList.toggle('active')"></div>
+            <div class="color-swatch" style="background:#4A6741" onclick="this.classList.toggle('active')"></div>
+            <div class="color-swatch" style="background:#8B4513" onclick="this.classList.toggle('active')"></div>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-group__title">Материал</h3>
+          <div class="filter-group__items">
+            <label class="filter-item" onclick="this.classList.toggle('active')">
+              <span class="filter-checkbox"></span>Натуральная кожа
+            </label>
+            <label class="filter-item" onclick="this.classList.toggle('active')">
+              <span class="filter-checkbox"></span>Массив дуба
+            </label>
+            <label class="filter-item" onclick="this.classList.toggle('active')">
+              <span class="filter-checkbox"></span>Бархат
+            </label>
+            <label class="filter-item" onclick="this.classList.toggle('active')">
+              <span class="filter-checkbox"></span>Орех
+            </label>
+            <label class="filter-item" onclick="this.classList.toggle('active')">
+              <span class="filter-checkbox"></span>Текстиль
+            </label>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--small btn--full">Применить</button>
+      </aside>
+
+      <!-- Products -->
+      <div>
+        <div class="catalog__toolbar">
+          <span class="catalog__count">Найдено 12 товаров</span>
+          <div class="catalog__sort">
+            <select>
+              <option>По популярности</option>
+              <option>Сначала дешевые</option>
+              <option>Сначала дорогие</option>
+              <option>По названию</option>
+              <option>Новинки</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog__products">
+
+          <a href="product.html" class="product-card">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=500&q=80" alt="Кресло Nordic">
+              <span class="product-card__badge">New</span>
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('nordic')">В корзину</button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Кресла</p>
+              <h3 class="product-card__name">Кресло Nordic Velvet</h3>
+              <div class="product-card__price">
+                <span class="product-card__current-price">89 900 &#8381;</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="product.html" class="product-card">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&q=80" alt="Диван Milano">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('milano')">В корзину</button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Диваны</p>
+              <h3 class="product-card__name">Диван Milano Leather</h3>
+              <div class="product-card__price">
+                <span class="product-card__current-price">245 000 &#8381;</span>
+                <span class="product-card__old-price">289 000 &#8381;</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="product.html" class="product-card">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1530018607912-eff2daa1bac4?w=500&q=80" alt="Стол Oak">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('oak')">В корзину</button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Столы</p>
+              <h3 class="product-card__name">Обеденный стол Oak Line</h3>
+              <div class="product-card__price">
+                <span class="product-card__current-price">156 000 &#8381;</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="product.html" class="product-card">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=500&q=80" alt="Кровать Dream">
+              <span class="product-card__badge">-15%</span>
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('dream')">В корзину</button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Спальня</p>
+              <h3 class="product-card__name">Кровать Dream Cloud</h3>
+              <div class="product-card__price">
+                <span class="product-card__current-price">198 000 &#8381;</span>
+                <span class="product-card__old-price">233 000 &#8381;</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="product.html" class="product-card">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?w=500&q=80" alt="Стеллаж">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('shelf')">В корзину</button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Шкафы</p>
+              <h3 class="product-card__name">Стеллаж Loft Industrial</h3>
+              <div class="product-card__price">
+                <span class="product-card__current-price">78 500 &#8381;</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="product.html" class="product-card">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&q=80" alt="Диван Comfort">
+              <span class="product-card__badge">Hit</span>
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('comfort')">В корзину</button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Диваны</p>
+              <h3 class="product-card__name">Угловой диван Comfort Plus</h3>
+              <div class="product-card__price">
+                <span class="product-card__current-price">312 000 &#8381;</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="product.html" class="product-card">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=500&q=80" alt="Кресло Egg">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('egg')">В корзину</button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Кресла</p>
+              <h3 class="product-card__name">Кресло Egg Classic</h3>
+              <div class="product-card__price">
+                <span class="product-card__current-price">124 000 &#8381;</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="product.html" class="product-card">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1532372576444-dda954194ad0?w=500&q=80" alt="Журнальный стол">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('coffee')">В корзину</button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Столы</p>
+              <h3 class="product-card__name">Журнальный стол Marble</h3>
+              <div class="product-card__price">
+                <span class="product-card__current-price">67 000 &#8381;</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="product.html" class="product-card">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1507473885765-e6ed057ab6fe?w=500&q=80" alt="Лампа">
+              <span class="product-card__badge">New</span>
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('lamp')">В корзину</button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Декор</p>
+              <h3 class="product-card__name">Торшер Arch Brass</h3>
+              <div class="product-card__price">
+                <span class="product-card__current-price">34 500 &#8381;</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Мебель.<span>РНД</span></div>
+          <p class="footer__about">Премиальная мебель из натуральных материалов. Создаем интерьеры, в которых хочется жить.</p>
+        </div>
+        <div>
+          <h4 class="footer__heading">Каталог</h4>
+          <ul class="footer__list">
+            <li><a href="catalog.html">Диваны</a></li>
+            <li><a href="catalog.html">Кресла</a></li>
+            <li><a href="catalog.html">Столы</a></li>
+            <li><a href="catalog.html">Спальня</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Компания</h4>
+          <ul class="footer__list">
+            <li><a href="#">О нас</a></li>
+            <li><a href="#">Доставка</a></li>
+            <li><a href="#">Гарантия</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Контакты</h4>
+          <ul class="footer__list">
+            <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><a href="mailto:info@luxwood.ru">info@luxwood.ru</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Мебель.РНД. Все права защищены.</span>
+        <span>Политика конфиденциальности</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

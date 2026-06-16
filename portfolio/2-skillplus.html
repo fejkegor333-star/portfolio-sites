@@ -1,0 +1,439 @@
+<!-- SITE 2: SKILLPLUS — Tutoring Center, Austin, TX -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillPlus - Tutoring Center in Austin, TX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: #1a1a2e; background: #fff; }
+
+        /* NAV */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: #fff; border-bottom: 1px solid #eee;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 50px;
+        }
+        .logo { font-size: 24px; font-weight: 800; }
+        .logo span { color: #4361ee; }
+        header nav { display: flex; gap: 28px; }
+        header nav a { text-decoration: none; color: #555; font-weight: 500; font-size: 15px; transition: 0.3s; }
+        header nav a:hover { color: #4361ee; }
+        .header-btn {
+            padding: 10px 24px; background: #4361ee; color: #fff; border-radius: 8px;
+            text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s;
+        }
+        .header-btn:hover { background: #3a56d4; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding: 100px 50px 60px; gap: 60px;
+            background: linear-gradient(170deg, #f8f9ff 0%, #eef0ff 50%, #fff 100%);
+        }
+        .hero-left { flex: 1; }
+        .hero-right { flex: 1; display: flex; justify-content: center; }
+        .hero-badge {
+            display: inline-block; padding: 8px 18px; background: #eef0ff; color: #4361ee;
+            border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 20px;
+        }
+        .hero h1 { font-size: 48px; font-weight: 800; line-height: 1.15; margin-bottom: 20px; color: #1a1a2e; }
+        .hero h1 span { color: #4361ee; }
+        .hero p { font-size: 18px; color: #666; line-height: 1.7; margin-bottom: 30px; max-width: 500px; }
+        .hero-btns { display: flex; gap: 15px; }
+        .btn-blue {
+            padding: 15px 35px; background: #4361ee; color: #fff; border-radius: 10px;
+            text-decoration: none; font-weight: 600; font-size: 15px; transition: 0.3s;
+            display: inline-block;
+        }
+        .btn-blue:hover { background: #3a56d4; transform: translateY(-2px); }
+        .btn-outline {
+            padding: 15px 35px; background: transparent; color: #4361ee; border: 2px solid #4361ee;
+            border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; transition: 0.3s;
+            display: inline-block;
+        }
+        .btn-outline:hover { background: #4361ee; color: #fff; }
+        .hero-img {
+            width: 100%; max-width: 480px; border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(67,97,238,0.15);
+        }
+        .hero-stats { display: flex; gap: 40px; margin-top: 40px; }
+        .hero-stat-num { font-size: 32px; font-weight: 800; color: #4361ee; }
+        .hero-stat-label { font-size: 13px; color: #999; margin-top: 4px; }
+
+        /* SECTIONS */
+        section { padding: 80px 50px; }
+        .section-title { font-size: 36px; font-weight: 800; text-align: center; margin-bottom: 12px; }
+        .section-sub { font-size: 16px; color: #888; text-align: center; margin-bottom: 50px; }
+
+        /* COURSES */
+        .courses { background: #fff; }
+        .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .course-card {
+            border-radius: 16px; padding: 35px 30px; transition: 0.3s;
+            border: 1px solid #eee; position: relative; overflow: hidden;
+        }
+        .course-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+        }
+        .course-card:nth-child(1) { background: #fff8f0; }
+        .course-card:nth-child(1)::before { background: #ff9800; }
+        .course-card:nth-child(2) { background: #f0f4ff; }
+        .course-card:nth-child(2)::before { background: #4361ee; }
+        .course-card:nth-child(3) { background: #f0fff4; }
+        .course-card:nth-child(3)::before { background: #2ecc71; }
+        .course-card:nth-child(4) { background: #fff0f3; }
+        .course-card:nth-child(4)::before { background: #e74c3c; }
+        .course-card:nth-child(5) { background: #f5f0ff; }
+        .course-card:nth-child(5)::before { background: #9b59b6; }
+        .course-card:nth-child(6) { background: #f0fcff; }
+        .course-card:nth-child(6)::before { background: #00bcd4; }
+        .course-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+        .course-icon { font-size: 36px; margin-bottom: 15px; }
+        .course-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+        .course-card p { font-size: 14px; color: #777; line-height: 1.6; margin-bottom: 15px; }
+        .course-tag {
+            display: inline-block; padding: 5px 14px; background: rgba(0,0,0,0.05); border-radius: 20px;
+            font-size: 12px; font-weight: 600; color: #555;
+        }
+
+        /* TEACHERS */
+        .teachers { background: #f8f9ff; }
+        .teachers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .teacher-card { background: #fff; border-radius: 16px; overflow: hidden; transition: 0.3s; text-align: center; }
+        .teacher-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+        .teacher-photo { width: 100%; height: 260px; object-fit: cover; }
+        .teacher-info { padding: 20px; }
+        .teacher-name { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+        .teacher-subject { font-size: 13px; color: #4361ee; font-weight: 600; margin-bottom: 8px; }
+        .teacher-exp { font-size: 13px; color: #999; }
+
+        /* PRICING */
+        .pricing { background: #fff; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; max-width: 1000px; margin: 0 auto; }
+        .price-card {
+            border: 2px solid #eee; border-radius: 16px; padding: 40px 30px; text-align: center;
+            transition: 0.3s; position: relative;
+        }
+        .price-card.popular { border-color: #4361ee; background: #fafbff; }
+        .price-card.popular::after {
+            content: 'Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            background: #4361ee; color: #fff; padding: 4px 16px; border-radius: 20px; font-size: 12px; font-weight: 600;
+        }
+        .price-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+        .price-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+        .price-card .price { font-size: 42px; font-weight: 800; color: #4361ee; margin: 20px 0; }
+        .price-card .price small { font-size: 16px; color: #999; font-weight: 400; }
+        .price-features { list-style: none; margin-bottom: 30px; }
+        .price-features li { padding: 8px 0; font-size: 14px; color: #666; border-bottom: 1px solid #f0f0f0; }
+        .price-btn {
+            display: inline-block; padding: 13px 35px; border-radius: 10px;
+            font-weight: 600; font-size: 14px; transition: 0.3s; text-decoration: none;
+        }
+        .price-card .price-btn { background: #eef0ff; color: #4361ee; }
+        .price-card.popular .price-btn { background: #4361ee; color: #fff; }
+        .price-btn:hover { transform: translateY(-2px); }
+
+        /* REVIEWS */
+        .reviews { background: #f8f9ff; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; max-width: 900px; margin: 0 auto; }
+        .review-card { background: #fff; border-radius: 14px; padding: 28px; border: 1px solid #eee; }
+        .review-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+        .review-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+        .review-name { font-weight: 700; font-size: 15px; }
+        .review-course { font-size: 12px; color: #4361ee; font-weight: 500; }
+        .review-text { font-size: 14px; color: #666; line-height: 1.7; }
+        .review-stars { color: #ffb800; font-size: 14px; margin-bottom: 10px; }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #4361ee, #3a56d4);
+            text-align: center; color: #fff; border-radius: 0;
+        }
+        .cta h2 { font-size: 36px; font-weight: 800; margin-bottom: 15px; }
+        .cta p { font-size: 17px; opacity: 0.85; margin-bottom: 30px; max-width: 500px; margin-left: auto; margin-right: auto; }
+        .cta-form { display: flex; gap: 12px; justify-content: center; max-width: 550px; margin: 0 auto; }
+        .cta-form input {
+            flex: 1; padding: 15px 20px; border: 2px solid rgba(255,255,255,0.3); border-radius: 10px;
+            font-size: 15px; background: rgba(255,255,255,0.1); color: #fff; outline: none; font-family: inherit;
+        }
+        .cta-form input::placeholder { color: rgba(255,255,255,0.6); }
+        .cta-form button {
+            padding: 15px 30px; background: #fff; color: #4361ee; border: none; border-radius: 10px;
+            font-weight: 700; font-size: 15px; cursor: pointer; font-family: inherit; transition: 0.3s; white-space: nowrap;
+        }
+        .cta-form button:hover { transform: translateY(-2px); }
+
+        /* FOOTER */
+        footer {
+            background: #1a1a2e; padding: 40px 50px; color: #aaa;
+            display: flex; justify-content: space-between; align-items: center; font-size: 14px;
+        }
+        footer .footer-logo { font-size: 20px; font-weight: 800; color: #fff; }
+        footer .footer-logo span { color: #4361ee; }
+        footer a { color: #4361ee; text-decoration: none; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header { padding: 12px 20px; }
+            header nav { display: none; }
+            section { padding: 60px 20px; }
+            .hero { flex-direction: column; padding: 100px 20px 40px; }
+            .hero-right { display: none; }
+            .hero h1 { font-size: 32px; }
+            .hero-stats { gap: 25px; }
+            .courses-grid { grid-template-columns: 1fr; }
+            .teachers-grid { grid-template-columns: repeat(2, 1fr); }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .cta-form { flex-direction: column; }
+            footer { flex-direction: column; gap: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">Skill<span>Plus</span></div>
+    <nav>
+        <a href="#courses">Courses</a>
+        <a href="#teachers">Tutors</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Reviews</a>
+    </nav>
+    <a href="#cta" class="header-btn">Enroll Now</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-left">
+        <div class="hero-badge">Summer 2025 Enrollment Open</div>
+        <h1>Prepare for the <span>SAT</span> and learn foreign languages in Austin</h1>
+        <p>One-on-one and group sessions with the best tutors in the city. Our students' average SAT score is 1480.</p>
+        <div class="hero-btns">
+            <a href="#cta" class="btn-blue">Book a Free Trial</a>
+            <a href="#courses" class="btn-outline">Courses</a>
+        </div>
+        <div class="hero-stats">
+            <div>
+                <div class="hero-stat-num">1,200+</div>
+                <div class="hero-stat-label">Students over 5 years</div>
+            </div>
+            <div>
+                <div class="hero-stat-num">1480</div>
+                <div class="hero-stat-label">Average SAT score</div>
+            </div>
+            <div>
+                <div class="hero-stat-num">24</div>
+                <div class="hero-stat-label">Tutors</div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-right">
+        <img class="hero-img" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&h=600&fit=crop" alt="Students studying together">
+    </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+    <h2 class="section-title">Our Programs</h2>
+    <p class="section-sub">Choose the course that's right for you</p>
+    <div class="courses-grid">
+        <div class="course-card">
+            <div class="course-icon">🇬🇧</div>
+            <h3>English Language</h3>
+            <p>Conversational, business, IELTS and TOEFL prep. Sessions with native speakers available.</p>
+            <span class="course-tag">All Levels</span>
+        </div>
+        <div class="course-card">
+            <div class="course-icon">🇫🇷</div>
+            <h3>French Language</h3>
+            <p>From zero to fluency. DELF/DALF preparation. Conversation clubs included.</p>
+            <span class="course-tag">A1 - C1</span>
+        </div>
+        <div class="course-card">
+            <div class="course-icon">📐</div>
+            <h3>SAT Math</h3>
+            <p>Advanced and standard math sections. Problem breakdowns and practice exams every month.</p>
+            <span class="course-tag">Grades 10-11</span>
+        </div>
+        <div class="course-card">
+            <div class="course-icon">📝</div>
+            <h3>SAT Reading & Writing</h3>
+            <p>Essay writing, reading comprehension, and grammar. Personalized review of weak areas.</p>
+            <span class="course-tag">Grades 10-11</span>
+        </div>
+        <div class="course-card">
+            <div class="course-icon">🧪</div>
+            <h3>AP Exams (All Subjects)</h3>
+            <p>Preparation for AP exams in Math, English, History, Physics, and Chemistry.</p>
+            <span class="course-tag">Grades 8-9</span>
+        </div>
+        <div class="course-card">
+            <div class="course-icon">💡</div>
+            <h3>Competition Prep</h3>
+            <p>Preparation for national and regional academic competitions. Advanced problem solving.</p>
+            <span class="course-tag">Grades 7-11</span>
+        </div>
+    </div>
+</section>
+
+<!-- TUTORS -->
+<section class="teachers" id="teachers">
+    <h2 class="section-title">Our Tutors</h2>
+    <p class="section-sub">Experienced educators who are passionate about what they do</p>
+    <div class="teachers-grid">
+        <div class="teacher-card">
+            <img class="teacher-photo" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=320&fit=crop&crop=face" alt="Anna S., English tutor">
+            <div class="teacher-info">
+                <div class="teacher-name">Anna S.</div>
+                <div class="teacher-subject">English Language</div>
+                <div class="teacher-exp">12 years experience, IELTS 8.5</div>
+            </div>
+        </div>
+        <div class="teacher-card">
+            <img class="teacher-photo" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=320&fit=crop&crop=face" alt="Dmitry O., Math tutor">
+            <div class="teacher-info">
+                <div class="teacher-name">Dmitry O.</div>
+                <div class="teacher-subject">SAT Math</div>
+                <div class="teacher-exp">15 years experience, SAT expert</div>
+            </div>
+        </div>
+        <div class="teacher-card">
+            <img class="teacher-photo" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=320&fit=crop&crop=face" alt="Maria V., French tutor">
+            <div class="teacher-info">
+                <div class="teacher-name">Maria V.</div>
+                <div class="teacher-subject">French Language</div>
+                <div class="teacher-exp">8 years experience, lived in Paris</div>
+            </div>
+        </div>
+        <div class="teacher-card">
+            <img class="teacher-photo" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&h=320&fit=crop&crop=face" alt="Igor P., English tutor">
+            <div class="teacher-info">
+                <div class="teacher-name">Igor P.</div>
+                <div class="teacher-subject">SAT Reading & Writing</div>
+                <div class="teacher-exp">10 years experience, M.A. in English</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+    <h2 class="section-title">Pricing</h2>
+    <p class="section-sub">Transparent prices, no hidden fees</p>
+    <div class="pricing-grid">
+        <div class="price-card">
+            <h3>One-on-One</h3>
+            <div class="price">$18 <small>/ session</small></div>
+            <ul class="price-features">
+                <li>60 minutes</li>
+                <li>Personalized curriculum</li>
+                <li>Flexible scheduling</li>
+                <li>Homework included</li>
+            </ul>
+            <a href="#cta" class="price-btn">Enroll</a>
+        </div>
+        <div class="price-card popular">
+            <h3>Small Group</h3>
+            <div class="price">$12 <small>/ session</small></div>
+            <ul class="price-features">
+                <li>90 minutes</li>
+                <li>3-5 students</li>
+                <li>Interactive sessions</li>
+                <li>Weekly quizzes</li>
+            </ul>
+            <a href="#cta" class="price-btn">Enroll</a>
+        </div>
+        <div class="price-card">
+            <h3>Intensive</h3>
+            <div class="price">$149 <small>/ month</small></div>
+            <ul class="price-features">
+                <li>12 sessions per month</li>
+                <li>3 times a week</li>
+                <li>Practice exam included</li>
+                <li>24/7 advisor support</li>
+            </ul>
+            <a href="#cta" class="price-btn">Enroll</a>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+    <h2 class="section-title">What Our Students Say</h2>
+    <p class="section-sub">Real reviews from students and their parents</p>
+    <div class="reviews-grid">
+        <div class="review-card">
+            <div class="review-top">
+                <img class="review-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face" alt="Polina, student">
+                <div>
+                    <div class="review-name">Polina, age 17</div>
+                    <div class="review-course">SAT Math</div>
+                </div>
+            </div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="review-text">I came in scoring 1120 on a practice test and left with a 1480 on the real SAT. Dmitry explains things so well that even geometry starts making sense.</div>
+        </div>
+        <div class="review-card">
+            <div class="review-top">
+                <img class="review-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" alt="Artem, student">
+                <div>
+                    <div class="review-name">Artem, age 22</div>
+                    <div class="review-course">English Language</div>
+                </div>
+            </div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="review-text">I studied for six months and scored a 7.0 on the IELTS. The session format is convenient, with lots of speaking practice. Now I'm studying in London.</div>
+        </div>
+        <div class="review-card">
+            <div class="review-top">
+                <img class="review-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face" alt="Kirill's mother">
+                <div>
+                    <div class="review-name">Kirill's mom, AP Exams</div>
+                    <div class="review-course">Math + English</div>
+                </div>
+            </div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <div class="review-text">My son stopped being afraid of exams. The tutors find the right approach -- no pressure, just support. Results were visible within a month.</div>
+        </div>
+        <div class="review-card">
+            <div class="review-top">
+                <img class="review-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Maxim, student">
+                <div>
+                    <div class="review-name">Maxim, age 19</div>
+                    <div class="review-course">French Language</div>
+                </div>
+            </div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="review-text">I started from scratch, and within a year I passed the DELF B1. Maria is an amazing teacher -- the sessions fly by.</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+    <h2>Sign Up for a Free Trial Lesson</h2>
+    <p>Leave your number and we'll call you back to schedule a convenient time for your first session</p>
+    <div class="cta-form">
+        <input type="text" placeholder="Your name">
+        <input type="tel" placeholder="Phone number">
+        <button>Sign Up</button>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div>
+        <div class="footer-logo">Skill<span>Plus</span></div>
+        <div style="margin-top:8px;">Austin, TX &middot; 71 Main Street</div>
+    </div>
+    <div>&copy; 2024 SkillPlus | <a href="#">1 (800) 555-1234</a></div>
+</footer>
+
+</body>
+</html>

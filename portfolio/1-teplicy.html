@@ -1,0 +1,383 @@
+<!-- SITE 1: GREENHOUSE USA — Greenhouse construction and delivery company -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenHouse USA - Reliable Greenhouses with Nationwide Delivery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; color: #2c3e2c; background: #fafdf7; }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 60px;
+        }
+        .logo { font-size: 22px; font-weight: 800; color: #2E7D32; }
+        .logo span { color: #81C784; }
+        nav ul { list-style: none; display: flex; gap: 30px; }
+        nav ul a { text-decoration: none; color: #555; font-weight: 600; font-size: 15px; transition: color 0.3s; }
+        nav ul a:hover { color: #2E7D32; }
+        .nav-phone { font-weight: 700; color: #2E7D32; font-size: 16px; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            background: linear-gradient(135deg, rgba(46,125,50,0.85), rgba(56,142,60,0.7)),
+                        url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=1400&fit=crop') center/cover;
+            padding: 140px 60px 80px;
+        }
+        .hero-content { max-width: 650px; }
+        .hero h1 { font-size: 52px; font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 20px; }
+        .hero h1 span { color: #A5D6A7; }
+        .hero p { font-size: 19px; color: rgba(255,255,255,0.9); line-height: 1.7; margin-bottom: 35px; }
+        .btn-primary {
+            display: inline-block; padding: 16px 40px; background: #fff; color: #2E7D32;
+            font-weight: 700; font-size: 16px; border-radius: 50px; text-decoration: none;
+            transition: all 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+        .btn-green {
+            display: inline-block; padding: 16px 40px; background: #2E7D32; color: #fff;
+            font-weight: 700; font-size: 16px; border-radius: 50px; text-decoration: none;
+            transition: all 0.3s; border: none; cursor: pointer;
+        }
+        .btn-green:hover { background: #1B5E20; transform: translateY(-2px); }
+
+        /* SECTIONS */
+        section { padding: 90px 60px; }
+        .section-title { text-align: center; font-size: 38px; font-weight: 800; color: #1B5E20; margin-bottom: 15px; }
+        .section-sub { text-align: center; font-size: 17px; color: #666; margin-bottom: 55px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* CATALOG */
+        .catalog { background: #fff; }
+        .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .catalog-card {
+            background: #fafdf7; border-radius: 20px; overflow: hidden;
+            transition: all 0.3s; border: 2px solid #e8f5e9;
+        }
+        .catalog-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(46,125,50,0.12); border-color: #81C784; }
+        .catalog-card img { width: 100%; height: 220px; object-fit: cover; }
+        .catalog-card-body { padding: 25px; }
+        .catalog-card h3 { font-size: 20px; font-weight: 700; color: #2E7D32; margin-bottom: 8px; }
+        .catalog-card .size { font-size: 14px; color: #888; margin-bottom: 12px; }
+        .catalog-card .features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+        .catalog-card .features span {
+            padding: 4px 12px; background: #e8f5e9; color: #2E7D32; border-radius: 20px; font-size: 12px; font-weight: 600;
+        }
+        .catalog-card .price-row { display: flex; justify-content: space-between; align-items: center; }
+        .catalog-card .price { font-size: 24px; font-weight: 800; color: #1B5E20; }
+        .catalog-card .price small { font-size: 14px; color: #888; font-weight: 400; }
+        .card-btn {
+            padding: 10px 20px; background: #2E7D32; color: #fff; border: none;
+            border-radius: 25px; font-weight: 600; cursor: pointer; font-size: 14px; transition: 0.3s;
+        }
+        .card-btn:hover { background: #1B5E20; }
+
+        /* ADVANTAGES */
+        .advantages { background: #f0f7f0; }
+        .adv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .adv-item {
+            background: #fff; border-radius: 16px; padding: 35px 25px; text-align: center;
+            transition: 0.3s; border: 1px solid #e0efe0;
+        }
+        .adv-item:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+        .adv-icon { font-size: 42px; margin-bottom: 15px; }
+        .adv-item h4 { font-size: 17px; font-weight: 700; color: #2E7D32; margin-bottom: 10px; }
+        .adv-item p { font-size: 14px; color: #777; line-height: 1.6; }
+
+        /* STEPS */
+        .steps { background: #fff; }
+        .steps-grid { display: flex; gap: 20px; max-width: 1200px; margin: 0 auto; align-items: flex-start; }
+        .step-item { flex: 1; text-align: center; position: relative; padding: 20px; }
+        .step-num {
+            width: 60px; height: 60px; border-radius: 50%; background: #2E7D32; color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; font-weight: 800; margin: 0 auto 18px;
+        }
+        .step-item h4 { font-size: 16px; font-weight: 700; color: #333; margin-bottom: 8px; }
+        .step-item p { font-size: 14px; color: #888; line-height: 1.5; }
+        .step-item::after {
+            content: ''; position: absolute; top: 48px; right: -15px;
+            width: 30px; height: 2px; background: #81C784;
+        }
+        .step-item:last-child::after { display: none; }
+
+        /* REVIEWS */
+        .reviews { background: #f0f7f0; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .review-card {
+            background: #fff; border-radius: 16px; padding: 30px;
+            border: 1px solid #e0efe0; transition: 0.3s;
+        }
+        .review-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+        .review-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .review-avatar {
+            width: 50px; height: 50px; border-radius: 50%; object-fit: cover;
+            border: 3px solid #e8f5e9;
+        }
+        .review-name { font-weight: 700; color: #333; font-size: 15px; }
+        .review-city { font-size: 13px; color: #999; }
+        .review-stars { color: #FFB300; font-size: 16px; margin-bottom: 10px; }
+        .review-text { font-size: 14px; color: #666; line-height: 1.7; }
+
+        /* FORM */
+        .form-section {
+            background: linear-gradient(135deg, #2E7D32, #1B5E20);
+            border-radius: 0; color: #fff;
+        }
+        .form-section .section-title { color: #fff; }
+        .form-section .section-sub { color: rgba(255,255,255,0.8); }
+        .form-container { max-width: 550px; margin: 0 auto; }
+        .form-group { margin-bottom: 20px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 16px 20px; border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 12px; font-size: 15px; font-family: inherit;
+            background: rgba(255,255,255,0.1); color: #fff; outline: none; transition: 0.3s;
+        }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.6); }
+        .form-group input:focus, .form-group textarea:focus { border-color: #A5D6A7; background: rgba(255,255,255,0.15); }
+        .form-group textarea { height: 100px; resize: vertical; }
+        .form-submit { text-align: center; margin-top: 10px; }
+        .form-submit button {
+            padding: 16px 50px; background: #fff; color: #2E7D32; border: none;
+            border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer;
+            font-family: inherit; transition: 0.3s;
+        }
+        .form-submit button:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+        /* FOOTER */
+        footer {
+            background: #1a2e1a; color: #aaa; padding: 40px 60px;
+            display: flex; justify-content: space-between; align-items: center; font-size: 14px;
+        }
+        footer a { color: #81C784; text-decoration: none; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav { padding: 12px 20px; }
+            nav ul { display: none; }
+            section { padding: 60px 20px; }
+            .hero { padding: 120px 20px 60px; }
+            .hero h1 { font-size: 32px; }
+            .catalog-grid, .reviews-grid { grid-template-columns: 1fr; }
+            .adv-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps-grid { flex-direction: column; }
+            .step-item::after { display: none; }
+            footer { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">GreenHouse<span>USA</span></div>
+    <ul>
+        <li><a href="#catalog">Catalog</a></li>
+        <li><a href="#advantages">Advantages</a></li>
+        <li><a href="#steps">How to Order</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#order">Request</a></li>
+    </ul>
+    <span class="nav-phone">1 (800) 555-1234</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Polycarbonate Greenhouses <span>with Delivery</span> Across the USA</h1>
+        <p>We have been manufacturing and installing reliable greenhouses for 12 years. Galvanized steel frame, 10-year warranty, free measurement and estimate.</p>
+        <a href="#order" class="btn-primary">Get a Quote</a>
+    </div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog" id="catalog">
+    <h2 class="section-title">Greenhouse Catalog</h2>
+    <p class="section-sub">Choose the right model or request a custom estimate for your property</p>
+    <div class="catalog-grid">
+        <div class="catalog-card">
+            <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=600&h=300&fit=crop" alt="Harvest Greenhouse">
+            <div class="catalog-card-body">
+                <h3>Harvest</h3>
+                <div class="size">10 x 13 ft, height 7 ft</div>
+                <div class="features">
+                    <span>4 mm Polycarbonate</span>
+                    <span>Galvanized</span>
+                    <span>2 Doors</span>
+                </div>
+                <div class="price-row">
+                    <div class="price">&#36;219 <small>/ kit</small></div>
+                    <button class="card-btn">Order</button>
+                </div>
+            </div>
+        </div>
+        <div class="catalog-card">
+            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&h=300&fit=crop" alt="Farmer Greenhouse">
+            <div class="catalog-card-body">
+                <h3>Farmer</h3>
+                <div class="size">10 x 20 ft, height 7 ft</div>
+                <div class="features">
+                    <span>6 mm Polycarbonate</span>
+                    <span>Reinforced</span>
+                    <span>Vents</span>
+                </div>
+                <div class="price-row">
+                    <div class="price">&#36;345 <small>/ kit</small></div>
+                    <button class="card-btn">Order</button>
+                </div>
+            </div>
+        </div>
+        <div class="catalog-card">
+            <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=600&h=300&fit=crop" alt="Premium Greenhouse">
+            <div class="catalog-card-body">
+                <h3>Premium</h3>
+                <div class="size">10 x 26 ft, height 7.5 ft</div>
+                <div class="features">
+                    <span>8 mm Polycarbonate</span>
+                    <span>Drip Irrigation</span>
+                    <span>Auto Ventilation</span>
+                </div>
+                <div class="price-row">
+                    <div class="price">&#36;528 <small>/ kit</small></div>
+                    <button class="card-btn">Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="advantages" id="advantages">
+    <h2 class="section-title">Why Choose Us</h2>
+    <p class="section-sub">Over 15,000 greenhouses installed across the country</p>
+    <div class="adv-grid">
+        <div class="adv-item">
+            <div class="adv-icon">🏗️</div>
+            <h4>Our Own Manufacturing</h4>
+            <p>Our own factory in Ohio. We control quality at every stage.</p>
+        </div>
+        <div class="adv-item">
+            <div class="adv-icon">🛡️</div>
+            <h4>10-Year Warranty</h4>
+            <p>1.5 mm galvanized steel frame. Withstands snow loads up to 50 lbs/sq ft.</p>
+        </div>
+        <div class="adv-item">
+            <div class="adv-icon">🚚</div>
+            <h4>Nationwide Delivery</h4>
+            <p>Free delivery within the state. Nationwide shipping via freight carriers.</p>
+        </div>
+        <div class="adv-item">
+            <div class="adv-icon">🔧</div>
+            <h4>Installation in 1 Day</h4>
+            <p>Our crews will assemble the greenhouse on your property in 4-6 hours.</p>
+        </div>
+    </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps" id="steps">
+    <h2 class="section-title">How We Work</h2>
+    <p class="section-sub">Four simple steps from request to finished greenhouse</p>
+    <div class="steps-grid">
+        <div class="step-item">
+            <div class="step-num">1</div>
+            <h4>Request</h4>
+            <p>Submit a request on the website or give us a call. A manager will call you back within 15 minutes.</p>
+        </div>
+        <div class="step-item">
+            <div class="step-num">2</div>
+            <h4>Measurement</h4>
+            <p>We visit your property and measure the site. We select the optimal model for you.</p>
+        </div>
+        <div class="step-item">
+            <div class="step-num">3</div>
+            <h4>Manufacturing</h4>
+            <p>We build the greenhouse to your specifications. Lead time starts at 3 business days.</p>
+        </div>
+        <div class="step-item">
+            <div class="step-num">4</div>
+            <h4>Installation</h4>
+            <p>We deliver and install on your property. You inspect it, and we sign off on completion.</p>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+    <h2 class="section-title">Customer Reviews</h2>
+    <p class="section-sub">Real reviews from people who already use our greenhouses</p>
+    <div class="reviews-grid">
+        <div class="review-card">
+            <div class="review-header">
+                <img class="review-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="">
+                <div>
+                    <div class="review-name">Elena Kovaleva</div>
+                    <div class="review-city">Oregon</div>
+                </div>
+            </div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="review-text">We ordered the "Farmer" 10x20 greenhouse. They arrived on time and assembled it in half a day. It has been standing for two seasons now, and the polycarbonate looks like new. Very happy!</div>
+        </div>
+        <div class="review-card">
+            <div class="review-header">
+                <img class="review-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="">
+                <div>
+                    <div class="review-name">Aleksey Dmitriev</div>
+                    <div class="review-city">Ohio</div>
+                </div>
+            </div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="review-text">I got the Premium with auto ventilation. It works great, the tomatoes don't overheat. The frame is sturdy - we had a lot of snow this winter and it didn't even bend.</div>
+        </div>
+        <div class="review-card">
+            <div class="review-header">
+                <img class="review-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="">
+                <div>
+                    <div class="review-name">Natalya Petrova</div>
+                    <div class="review-city">California</div>
+                </div>
+            </div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <div class="review-text">The greenhouse is great, quality is top-notch. The only thing is that delivery took a bit longer than promised. But the guys then installed everything quickly.</div>
+        </div>
+    </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="order">
+    <h2 class="section-title">Submit a Request</h2>
+    <p class="section-sub">We will calculate the cost and call you back within 15 minutes</p>
+    <div class="form-container">
+        <div class="form-group">
+            <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+            <input type="tel" placeholder="Phone number">
+        </div>
+        <div class="form-group">
+            <input type="text" placeholder="Property size (if known)">
+        </div>
+        <div class="form-group">
+            <textarea placeholder="Comments about your order"></textarea>
+        </div>
+        <div class="form-submit">
+            <button>Submit Request</button>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div>&copy; 2024 GreenHouse USA. All rights reserved.</div>
+    <div>1 (800) 555-1234 | <a href="#">info@greenhouse-usa.com</a></div>
+</footer>
+
+</body>
+</html>

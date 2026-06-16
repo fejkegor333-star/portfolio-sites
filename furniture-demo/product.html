@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кресло Nordic Velvet - Мебель.РНД</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__logo">Мебель.<span>РНД</span></a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html" class="nav__link">Главная</a></li>
+        <li><a href="catalog.html" class="nav__link active">Каталог</a></li>
+        <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+        <li>
+          <a href="cart.html" class="nav__link nav__cart">
+            Корзина
+            <span class="nav__cart-count" id="cartCount">0</span>
+          </a>
+        </li>
+      </ul>
+      <div class="nav__burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Product Detail -->
+  <div class="product-page">
+    <div class="container">
+      <p class="breadcrumbs" style="margin-bottom: 40px;">
+        <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <a href="catalog.html">Кресла</a> / <span>Nordic Velvet</span>
+      </p>
+
+      <div class="product-detail">
+        <!-- Gallery -->
+        <div class="product-gallery">
+          <div class="product-gallery__main">
+            <img id="mainImage" src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80" alt="Кресло Nordic Velvet">
+          </div>
+          <div class="product-gallery__thumbs">
+            <div class="product-gallery__thumb active" onclick="changeImage(this, 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80')">
+              <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=200&q=80" alt="Вид 1">
+            </div>
+            <div class="product-gallery__thumb" onclick="changeImage(this, 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=800&q=80')">
+              <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=200&q=80" alt="Вид 2">
+            </div>
+            <div class="product-gallery__thumb" onclick="changeImage(this, 'https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=800&q=80')">
+              <img src="https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=200&q=80" alt="Вид 3">
+            </div>
+            <div class="product-gallery__thumb" onclick="changeImage(this, 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80')">
+              <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=200&q=80" alt="Вид 4">
+            </div>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="product-info">
+          <p class="product-info__category">Кресла</p>
+          <h1 class="product-info__title">Кресло Nordic Velvet</h1>
+          <div class="product-info__price">
+            <span>89 900 &#8381;</span>
+          </div>
+
+          <p class="product-info__desc">
+            Кресло Nordic Velvet - это сочетание скандинавского минимализма и роскоши. Мягкий бархат премиум-класса обволакивает тело, создавая ощущение невесомости. Каркас из массива бука обеспечивает надежность на десятилетия, а высокие ножки из латуни добавляют изысканности.
+          </p>
+
+          <div class="product-info__specs">
+            <div class="spec-row">
+              <span class="spec-row__label">Материал обивки</span>
+              <span class="spec-row__value">Итальянский бархат</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-row__label">Каркас</span>
+              <span class="spec-row__value">Массив бука</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-row__label">Ножки</span>
+              <span class="spec-row__value">Латунь, матовая</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-row__label">Размеры (Ш x Г x В)</span>
+              <span class="spec-row__value">82 x 78 x 96 см</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-row__label">Вес</span>
+              <span class="spec-row__value">18 кг</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-row__label">Гарантия</span>
+              <span class="spec-row__value">10 лет</span>
+            </div>
+          </div>
+
+          <div class="product-info__quantity">
+            <span class="quantity-label">Количество</span>
+            <div class="quantity-control">
+              <button class="quantity-btn" onclick="changeQty(-1)">-</button>
+              <span class="quantity-value" id="qty">1</span>
+              <button class="quantity-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+
+          <div class="product-info__buttons">
+            <button class="btn btn--primary" onclick="addToCart('nordic'); alert('Товар добавлен в корзину!')">Добавить в корзину</button>
+            <a href="contacts.html" class="btn btn--outline">Задать вопрос</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <section class="section" style="padding-bottom: 0;">
+        <div class="section__header">
+          <p class="section__label">Вам также понравится</p>
+          <h2 class="section__title">Похожие товары</h2>
+        </div>
+        <div class="products__grid">
+          <a href="product.html" class="product-card">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=500&q=80" alt="Кресло Egg">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('egg')">В корзину</button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Кресла</p>
+              <h3 class="product-card__name">Кресло Egg Classic</h3>
+              <div class="product-card__price">
+                <span class="product-card__current-price">124 000 &#8381;</span>
+              </div>
+            </div>
+          </a>
+          <a href="product.html" class="product-card">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&q=80" alt="Диван Milano">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('milano')">В корзину</button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Диваны</p>
+              <h3 class="product-card__name">Диван Milano Leather</h3>
+              <div class="product-card__price">
+                <span class="product-card__current-price">245 000 &#8381;</span>
+                <span class="product-card__old-price">289 000 &#8381;</span>
+              </div>
+            </div>
+          </a>
+          <a href="product.html" class="product-card">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1507473885765-e6ed057ab6fe?w=500&q=80" alt="Торшер">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('lamp')">В корзину</button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Декор</p>
+              <h3 class="product-card__name">Торшер Arch Brass</h3>
+              <div class="product-card__price">
+                <span class="product-card__current-price">34 500 &#8381;</span>
+              </div>
+            </div>
+          </a>
+          <a href="product.html" class="product-card">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&q=80" alt="Диван Comfort">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" onclick="event.preventDefault(); addToCart('comfort')">В корзину</button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Диваны</p>
+              <h3 class="product-card__name">Угловой диван Comfort Plus</h3>
+              <div class="product-card__price">
+                <span class="product-card__current-price">312 000 &#8381;</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Мебель.<span>РНД</span></div>
+          <p class="footer__about">Премиальная мебель из натуральных материалов.</p>
+        </div>
+        <div>
+          <h4 class="footer__heading">Каталог</h4>
+          <ul class="footer__list">
+            <li><a href="catalog.html">Диваны</a></li>
+            <li><a href="catalog.html">Кресла</a></li>
+            <li><a href="catalog.html">Столы</a></li>
+            <li><a href="catalog.html">Спальня</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Компания</h4>
+          <ul class="footer__list">
+            <li><a href="#">О нас</a></li>
+            <li><a href="#">Доставка</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Контакты</h4>
+          <ul class="footer__list">
+            <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><a href="mailto:info@luxwood.ru">info@luxwood.ru</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Мебель.РНД. Все права защищены.</span>
+        <span>Политика конфиденциальности</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

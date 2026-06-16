@@ -1,0 +1,643 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum PackType {
+  COMMON_PACK
+  RARE_PACK
+  EPIC_PACK
+  LEGENDARY_PACK
+}
+
+enum Provider {
+  NOWPAYMENTS
+  TON
+  TELEGRAM_STARS
+  CRYPTO_BOT
+  ANYPAY
+}
+
+enum Rarity {
+  COMMON
+  RARE
+  EPIC
+  LEGENDARY
+  MYTHIC
+}
+
+enum Level {
+  L0
+  L1
+  L2
+  L3
+  L4
+  L5
+  L6
+  L7
+  L8
+  L9
+  L10
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum PayoutStatus {
+  PENDING
+  COMPLETED
+  PROCESSING
+  FAILED
+}
+
+enum AuctionStatus {
+  ACTIVE
+  FINISHED
+  CANCELLED
+}
+
+enum MarketListingStatus {
+  ACTIVE
+  SOLD
+  CANCELLED
+}
+
+enum WinnerChoice {
+  COMPENSATION
+  GIFT
+  PENDING
+}
+
+enum ValueType {
+  FIXED
+  PERCENTAGE
+}
+
+enum ReferralSettingsName {
+  REFERRAL_FIRST_LEVEL
+  REFERRAL_SECOND_LEVEL
+  REFERRAL_FULL_COLLECTION
+}
+
+enum ReferralEarningKind {
+  DEPOSIT_LEVEL_1
+  DEPOSIT_LEVEL_2
+  FULL_COLLECTION
+}
+
+enum CollectionPrizeKind {
+  VERTICAL_LINE
+  HORIZONTAL_LINE
+  FULL_COLLECTION
+}
+
+model User {
+  id         String   @id @default(uuid())
+  telegramId String   @unique
+  username   String?
+  role       Role     @default(USER)
+  balance    Decimal  @default(0)
+  streak     Int      @default(0)
+  isBanned   Boolean  @default(false)
+  notificationsEnabled Boolean @default(true)
+  /** Если задано и в будущем — временный бан до этой даты (UTC). Постоянный бан: isBanned=true и bannedUntil=null */
+  bannedUntil DateTime?
+  referredBy String?
+  cryptoWallet String?
+  tonWalletAddress String?
+  photo      String?
+  /** Время последнего успешного депозита (любой провайдер) — для правила 15 дней до вывода */
+  lastCompletedDepositAt DateTime?
+
+  activeAt   DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  email            Email?
+  referrer         User?    @relation("UserReferrals", fields: [referredBy], references: [id], onDelete: SetNull)
+  referrals        User[]   @relation("UserReferrals")
+
+  inventory        Item[]
+  collectionPrizeClaims CollectionPrizeClaim[]
+  craft            CraftItem[]
+  recipes          Recipe[]
+  auctions         Auction[]
+  bids             Bid[]
+  payments         Payment[]
+  compensations    Compensation[]
+  winnings         Winner[] @relation("GiveawayWinner")
+  entries          Entry[] @relation("GiveawayEntries")
+  payouts          Payout[]
+
+  marketListingsSold    MarketListing[]        @relation("MarketListingsSold")
+  marketListingsBought  MarketListing[]        @relation("MarketListingsBought")
+  packPurchaseProgress  PackPurchaseProgress[]
+  referralLinks         ReferralLink[]
+  referralEarningsReceived ReferralEarning[] @relation("ReferralEarningsBeneficiary")
+  referralEarningsAsSource ReferralEarning[] @relation("ReferralEarningsSource")
+  activityLogs          UserActivityLog[]
+
+  @@index([referredBy])
+}
+
+/** События для ленты «Активность» в профиле (сейчас: крафт L10; остальное — из Payment, Payout, Market, и т.д.) */
+model UserActivityLog {
+  id        String   @id @default(uuid())
+  userId    String
+  kind      String
+  giftName  String?
+  rarity    String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model ReferralLink {
+  id        String   @id @default(uuid())
+  userId    String
+  slug      String   @unique
+  label     String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Email {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  email     String   @unique
+  isVerified Boolean @default(false)
+  code      String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+}
+
+model Statistics {
+  id            String   @id @default(uuid())
+  totalUsers    Int      @default(0)
+  totalGifts    Int      @default(0)
+  totalAuctions Int      @default(0)
+  totalGiveaways Int     @default(0)
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Gift {
+  id        String      @id @default(uuid())
+  name      String      @unique
+  rarity    Rarity
+  url       String
+
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  inventory  Item[]
+  craft      CraftItem[]
+  recipes    Recipe[]
+  auctions   Auction[]
+  giveaways  Giveaway[]
+  entries    Entry[]
+  marketListings MarketListing[]
+}
+
+model CollectionPrizeClaim {
+  id        String   @id @default(uuid())
+  userId    String
+  cycleKey  String
+  kind      CollectionPrizeKind
+  lineKey   String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, cycleKey, kind, lineKey])
+  @@index([userId])
+}
+
+model Item {
+  id         String   @id @default(uuid())
+  userId     String
+  giftId     String
+  level      Level
+  quantity   Int
+  isTradeable Boolean
+  /** Карты из компенсаций: не учитываются в сетке 200 до этой даты (UTC), см. ТЗ розыгрыши §9 */
+  collectionGridEligibleFrom DateTime?
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gift       Gift     @relation(fields: [giftId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, giftId, level, isTradeable])
+  @@index([userId])
+  @@index([giftId])
+}
+
+model CraftItem {
+  id         String   @id @default(uuid())
+  userId     String
+  giftId     String
+  level      Level
+  isTradeable Boolean
+  positionX  Int      // 0-3 for 4x4 grid
+  positionY  Int      // 0-3 for 4x4 grid
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gift       Gift     @relation(fields: [giftId], references: [id], onDelete: Cascade)
+
+  // Отдельная 4×4 сетка на каждый подарок (карусель), а не одна сетка на весь аккаунт
+  @@unique([userId, giftId, positionX, positionY])
+  @@index([userId])
+  @@index([giftId])
+}
+
+/**
+ * Рецепт MergeVerse: привязан к конкретной редкости и типу подарка (Gift).
+ * Допускаются дубликаты (одинаковые рецепты могут накапливаться).
+ * Источник: только платные паки (2% шанс).
+ */
+model Recipe {
+  id        String   @id @default(uuid())
+  userId    String
+  giftId    String
+  rarity    Rarity
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gift Gift @relation(fields: [giftId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([giftId])
+  @@index([rarity])
+}
+
+model History {
+  id         String   @id @default(uuid())
+  userId     String
+  giftId     String
+  level      Level
+  quantity   Int
+  isTradeable Boolean
+  itemCreatedAt DateTime
+  itemUpdatedAt DateTime
+
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([giftId])
+}
+
+enum SystemSettingsName {
+  GIVEAWAY_STEPS
+  COLLECTION_VISIBLE
+  COLLECTION_SEASON
+  /** JSON: { userCountDelta, giftCountDelta, ... } для отображения в админ-аналитике */
+  ADMIN_STATS_DISPLAY
+}
+
+/** Секреты и URL платёжных интеграций (управление из админки) */
+enum PaymentProviderKey {
+  NOWPAYMENTS
+  TON
+  CRYPTOBOT
+  TELEGRAM
+  PUBLIC_URLS
+  ANYPAY
+}
+
+model PaymentProviderCredentials {
+  id        String             @id @default(uuid())
+  provider  PaymentProviderKey @unique
+  secrets   Json
+  updatedAt DateTime           @updatedAt
+}
+
+model VerticalPrice {
+  id        String   @id @default(uuid())
+  level     Level    @unique
+  price     Decimal
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+}
+
+model Auction {
+  id         String   @id @default(uuid())
+  status     AuctionStatus @default(ACTIVE)
+  userId     String
+  giftId     String
+  level      Level
+  start      Decimal
+  current    Decimal
+  endsAt     DateTime
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gift       Gift     @relation(fields: [giftId], references: [id], onDelete: Cascade)
+
+  bids       Bid[]
+  @@index([userId])
+  @@index([giftId])
+}
+
+model MarketListing {
+  id         String              @id @default(uuid())
+  sellerId   String
+  giftId     String
+  level      Level
+  basePrice  Decimal
+  listPrice  Decimal
+  status     MarketListingStatus @default(ACTIVE)
+  buyerId    String?
+
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+
+  seller     User                @relation("MarketListingsSold", fields: [sellerId], references: [id], onDelete: Cascade)
+  buyer      User?               @relation("MarketListingsBought", fields: [buyerId], references: [id], onDelete: SetNull)
+  gift       Gift                @relation(fields: [giftId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([giftId, level])
+  @@index([sellerId])
+}
+
+model PackPurchaseProgress {
+  id        String   @id @default(uuid())
+  userId    String
+  packType  PackType
+  count     Int      @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, packType])
+  @@index([userId])
+}
+
+model Price {
+  id        String   @id @default(uuid())
+  level     Level
+  rarity    Rarity
+  price     Decimal
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([level, rarity])
+}
+
+model Bid {
+  id         String   @id @default(uuid())
+  auctionId  String
+  userId     String
+  amount     Decimal
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  auction    Auction  @relation(fields: [auctionId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([auctionId, userId])
+  @@index([auctionId])
+  @@index([userId])
+}
+
+model HorizontalPrice {
+  id        String   @id @default(uuid())
+  name      String
+  rarity    Rarity
+  price     Decimal
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([name, rarity])
+}
+
+enum GiveawayStatus {
+  PENDING
+  ACTIVE
+  FINISHED
+  CANCELLED
+}
+
+model Giveaway {
+  id         String         @id @default(uuid())
+  giftId     String
+  status     GiveawayStatus @default(PENDING)
+  startAt    DateTime
+  endsAt     DateTime
+
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  gift       Gift           @relation(fields: [giftId], references: [id], onDelete: Cascade)
+  entries    Entry[]
+  winners    Winner[]
+
+  @@index([giftId])
+  @@index([status])
+  @@index([startAt])
+  @@index([endsAt])
+}
+
+model Winner {
+  id          String    @id @default(uuid())
+  giveawayId  String
+  userId      String
+  choice      WinnerChoice @default(PENDING)
+  isFinished  Boolean   @default(false)
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  giveaway    Giveaway  @relation(fields: [giveawayId], references: [id], onDelete: Cascade)
+  user        User      @relation("GiveawayWinner", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([giveawayId])
+  @@index([userId])
+}
+
+model Compensation {
+  id         String   @id @default(uuid())
+  userId     String
+  type       PackType
+  amount     Int     @default(1)
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Entry {
+  id          String    @id @default(uuid())
+  giveawayId  String
+  userId      String
+  giftId      String
+  isTradeable Boolean 
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  giveaway    Giveaway  @relation(fields: [giveawayId], references: [id], onDelete: Cascade)
+  user        User      @relation("GiveawayEntries", fields: [userId], references: [id], onDelete: Cascade)
+  gift        Gift      @relation(fields: [giftId], references: [id], onDelete: Cascade)
+
+  @@index([giveawayId])
+  @@index([userId])
+}
+
+model Payment {
+  id         String   @id @default(uuid())
+  userId     String
+  amount     Decimal
+  provider   Provider
+  status     PaymentStatus @default(PENDING)
+  externalId String?  @unique
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  referralEarnings ReferralEarning[]
+
+  @@index([userId])
+}
+
+model ReferralEarning {
+  id               String              @id @default(uuid())
+  beneficiaryId    String
+  sourceUserId     String
+  kind             ReferralEarningKind
+  amount           Decimal             @db.Decimal(14, 4)
+  /** Сумма депозита реферала (только для начислений с депозита) */
+  depositAmountUsd Decimal?            @db.Decimal(14, 4)
+  paymentId        String?
+
+  createdAt DateTime @default(now())
+
+  beneficiary User    @relation("ReferralEarningsBeneficiary", fields: [beneficiaryId], references: [id], onDelete: Cascade)
+  sourceUser  User    @relation("ReferralEarningsSource", fields: [sourceUserId], references: [id], onDelete: Cascade)
+  payment     Payment? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  @@index([beneficiaryId, createdAt])
+  @@index([sourceUserId])
+}
+
+model Payout {
+  id         String   @id @default(uuid())
+  userId     String
+  amount     Decimal
+  status     PayoutStatus @default(PENDING)
+  /** Адрес кошелька, указанный в момент инициации вывода */
+  payoutWalletAddress String?
+  externalId String?  @unique
+  /** ID батча NOWPayments (POST /v1/payout) — для статуса и подтверждения 2FA в кабинете */
+  nowpaymentsBatchId String?
+  /** Сколько списали с баланса (нетто + комиссия MergeVerse 6% + комиссия сети NOWPayments) — для корректного возврата при FAILED */
+  debitedFromBalance Decimal?
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+
+}
+
+model SystemSettings {
+  id        String   @id @default(uuid())
+  name      SystemSettingsName @unique
+  value     Json
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+}
+
+/** Баннеры Mini App (Lottie и/или картинка), управление из админки */
+model AppBanner {
+  id         String   @id @default(uuid())
+  name       String
+  lottieUrl  String?
+  imageUrl   String?
+  isActive   Boolean  @default(false)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+/**
+ * Праздничная скидка на платный пак (процент от базовой цены из Pack const).
+ * Период опционален: null = без ограничения по дате.
+ */
+model HolidayPackPromotion {
+  id              String    @id @default(uuid())
+  title           String
+  description     String?
+  packType        PackType
+  discountPercent Int       @default(0)
+  startsAt        DateTime?
+  endsAt          DateTime?
+  isActive        Boolean   @default(true)
+  sortOrder       Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([packType, isActive])
+}
+
+model ReferralSettings {
+  id                String   @id @default(uuid())
+  name              ReferralSettingsName @unique
+  type              ValueType
+  value             Decimal
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}

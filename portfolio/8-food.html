@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimplyDelicious — Home-Cooked Food Delivery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warm: '#fff7ed',
+            'warm-dark': '#fef3e2',
+            orange: '#ea580c',
+            'orange-light': '#fb923c',
+            green: '#16a34a',
+            brown: '#78350f',
+          },
+          borderRadius: {
+            '4xl': '2rem',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+    body { font-family: 'Nunito', system-ui, sans-serif; }
+    .btn-orange { background: linear-gradient(135deg, #ea580c 0%, #fb923c 100%); transition: all 0.3s ease; }
+    .btn-orange:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 40px rgba(234,88,12,0.35); }
+    .food-card { transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+    .food-card:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+    .food-card:hover .food-img { transform: scale(1.08); }
+    .food-img { transition: transform 0.5s ease; }
+    .blob { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    .fade-up { opacity: 0; transform: translateY(25px); transition: all 0.6s ease; }
+    .fade-up.vis { opacity: 1; transform: translateY(0); }
+    .badge-new { animation: pulse-badge 2s infinite; }
+    @keyframes pulse-badge { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    .hero-wave { position: absolute; bottom: -2px; left: 0; width: 100%; }
+    .menu-tag { transition: all 0.2s ease; }
+    .menu-tag:hover { background: #ea580c; color: white; }
+    .star { color: #f59e0b; }
+  </style>
+</head>
+<body class="bg-warm text-brown">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 transition-all duration-300" id="nav">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <span class="text-3xl">🍲</span>
+        <span class="text-xl font-extrabold text-brown">Simply<span class="text-orange">Delicious</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#menu" class="text-brown/60 hover:text-orange transition-colors text-sm font-semibold">Menu</a>
+        <a href="#how" class="text-brown/60 hover:text-orange transition-colors text-sm font-semibold">How It Works</a>
+        <a href="#reviews" class="text-brown/60 hover:text-orange transition-colors text-sm font-semibold">Reviews</a>
+        <a href="#order" class="btn-orange text-white font-bold px-6 py-2.5 rounded-full text-sm">Choose a Meal</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative pt-24 pb-32 overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-orange/10 blob blur-[80px]"></div>
+    <div class="absolute bottom-20 left-10 w-[300px] h-[300px] bg-green/10 blob blur-[60px]"></div>
+
+    <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+      <div>
+        <div class="inline-flex items-center bg-green/10 text-green text-xs font-bold px-4 py-2 rounded-full mb-6">
+          🕐 Delivery from 40 minutes &nbsp;•&nbsp; 📍 Austin, TX
+        </div>
+        <h1 class="text-4xl md:text-[3.5rem] font-extrabold leading-[1.1] mb-6 text-brown">
+          Home-cooked food delivered to your <span class="text-orange">table</span>
+        </h1>
+        <p class="text-brown/50 text-lg leading-relaxed mb-8 max-w-md">
+          We cook like home — from fresh ingredients, no frozen meals or preservatives. A new menu every day, every dish made with love.
+        </p>
+        <div class="flex flex-wrap gap-4 mb-10">
+          <a href="#menu" class="btn-orange text-white font-bold px-8 py-4 rounded-full text-base flex items-center gap-2">
+            Choose a Meal <span class="text-xl">→</span>
+          </a>
+          <a href="#how" class="bg-white border-2 border-brown/10 text-brown font-bold px-8 py-4 rounded-full hover:border-orange hover:text-orange transition-all text-base">
+            How It Works
+          </a>
+        </div>
+        <div class="flex gap-6 items-center">
+          <div class="flex -space-x-3">
+            <div class="w-10 h-10 bg-orange/20 rounded-full flex items-center justify-center text-sm border-2 border-warm">😊</div>
+            <div class="w-10 h-10 bg-green/20 rounded-full flex items-center justify-center text-sm border-2 border-warm">🤩</div>
+            <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center text-sm border-2 border-warm">😋</div>
+          </div>
+          <div class="text-sm text-brown/50">
+            <span class="font-bold text-brown">2,400+</span> happy customers
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden lg:block relative">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80" alt="Home-cooked food" class="rounded-4xl shadow-2xl shadow-orange/10 w-full">
+          <!-- Floating badges -->
+          <div class="absolute -top-4 -right-4 bg-white rounded-2xl p-4 shadow-xl badge-new">
+            <div class="text-2xl mb-1">⭐</div>
+            <div class="text-xs font-bold">Rating 4.9</div>
+          </div>
+          <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl px-5 py-3 shadow-xl">
+            <div class="text-xs text-brown/40">Delivery</div>
+            <div class="text-lg font-extrabold text-green">Free</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="hero-wave" viewBox="0 0 1440 100" fill="none"><path d="M0 40C240 80 480 0 720 40C960 80 1200 0 1440 40V100H0V40Z" fill="white"/></svg>
+  </section>
+
+  <!-- Popular Dishes -->
+  <section class="py-20 bg-white" id="menu">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-14 fade-up">
+        <span class="text-orange text-sm font-bold tracking-wide uppercase">Hits of the Week</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-3">Popular Dishes</h2>
+        <div class="flex flex-wrap justify-center gap-3 mt-6">
+          <span class="menu-tag bg-orange/10 text-orange text-sm font-bold px-4 py-2 rounded-full cursor-pointer">All</span>
+          <span class="menu-tag bg-brown/5 text-brown/50 text-sm font-bold px-4 py-2 rounded-full cursor-pointer">Soups</span>
+          <span class="menu-tag bg-brown/5 text-brown/50 text-sm font-bold px-4 py-2 rounded-full cursor-pointer">Entrees</span>
+          <span class="menu-tag bg-brown/5 text-brown/50 text-sm font-bold px-4 py-2 rounded-full cursor-pointer">Sides</span>
+          <span class="menu-tag bg-brown/5 text-brown/50 text-sm font-bold px-4 py-2 rounded-full cursor-pointer">Desserts</span>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="food-card bg-warm rounded-3xl overflow-hidden fade-up">
+          <div class="h-52 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Beet soup" class="food-img w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-green/10 text-green text-xs font-bold px-3 py-1 rounded-full">Hit</span>
+              <span class="text-brown/30 text-sm">12 oz</span>
+            </div>
+            <h3 class="font-bold text-lg mb-1">Homestyle Beet Soup</h3>
+            <p class="text-brown/40 text-sm mb-4">Rich beef-based beet soup served with sour cream and garlic bread</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xl font-extrabold text-orange">$2.90</span>
+              <button class="bg-orange text-white w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform text-xl">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="food-card bg-warm rounded-3xl overflow-hidden fade-up">
+          <div class="h-52 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Meatballs" class="food-img w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-orange/10 text-orange text-xs font-bold px-3 py-1 rounded-full">New</span>
+              <span class="text-brown/30 text-sm">15 oz</span>
+            </div>
+            <h3 class="font-bold text-lg mb-1">Homestyle Meatballs</h3>
+            <p class="text-brown/40 text-sm mb-4">Juicy farm-raised beef meatballs with creamy mashed potatoes</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xl font-extrabold text-orange">$3.80</span>
+              <button class="bg-orange text-white w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform text-xl">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="food-card bg-warm rounded-3xl overflow-hidden fade-up">
+          <div class="h-52 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="Crepes" class="food-img w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-yellow-100 text-yellow-700 text-xs font-bold px-3 py-1 rounded-full">Breakfast</span>
+              <span class="text-brown/30 text-sm">10 oz</span>
+            </div>
+            <h3 class="font-bold text-lg mb-1">Cheese-Filled Crepes</h3>
+            <p class="text-brown/40 text-sm mb-4">Thin crepes with a delicate ricotta filling and berry sauce</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xl font-extrabold text-orange">$2.50</span>
+              <button class="bg-orange text-white w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform text-xl">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="#" class="inline-flex items-center gap-2 text-orange font-bold hover:gap-3 transition-all">
+          View Full Menu <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="py-20" id="how">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-14 fade-up">
+        <span class="text-orange text-sm font-bold tracking-wide uppercase">Easy as 1-2-3</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-3">How to Order</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center fade-up">
+          <div class="w-20 h-20 bg-orange/10 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">📱</div>
+          <div class="text-orange font-extrabold text-sm mb-2">Step 1</div>
+          <h3 class="font-bold text-xl mb-2">Choose Your Dishes</h3>
+          <p class="text-brown/40 text-sm">Browse the menu and add your favorite dishes to the cart. You can even order a week ahead.</p>
+        </div>
+        <div class="text-center fade-up">
+          <div class="w-20 h-20 bg-green/10 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">👨‍🍳</div>
+          <div class="text-green font-extrabold text-sm mb-2">Step 2</div>
+          <h3 class="font-bold text-xl mb-2">We Cook It</h3>
+          <p class="text-brown/40 text-sm">Our chefs prepare everything from fresh ingredients. No freezing, no pre-made meals — just like home.</p>
+        </div>
+        <div class="text-center fade-up">
+          <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">🚗</div>
+          <div class="text-yellow-600 font-extrabold text-sm mb-2">Step 3</div>
+          <h3 class="font-bold text-xl mb-2">We Deliver</h3>
+          <p class="text-brown/40 text-sm">We bring hot food right to your door. Average delivery time is 40 minutes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="py-20 bg-white" id="reviews">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-14 fade-up">
+        <span class="text-orange text-sm font-bold tracking-wide uppercase">Reviews</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-3">What Our Customers Say</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-warm rounded-3xl p-6 fade-up food-card">
+          <div class="flex gap-1 mb-4">
+            <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span>
+          </div>
+          <p class="text-brown/60 text-sm leading-relaxed mb-6">"I order lunch for the office every day. It's genuinely delicious, the portions are generous, and the food is always hot. The beet soup is absolutely amazing — just like grandma used to make!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-orange/20 rounded-full flex items-center justify-center text-sm font-bold">O</div>
+            <div>
+              <div class="font-bold text-sm">Oleg K.</div>
+              <div class="text-brown/30 text-xs">Regular customer</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-warm rounded-3xl p-6 fade-up food-card">
+          <div class="flex gap-1 mb-4">
+            <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span>
+          </div>
+          <p class="text-brown/60 text-sm leading-relaxed mb-6">"I subscribed to the weekly meal plan — it's a lifesaver for a working mom. The kids love it, and I no longer spend my evenings cooking."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-green/20 rounded-full flex items-center justify-center text-sm font-bold">N</div>
+            <div>
+              <div class="font-bold text-sm">Natalia D.</div>
+              <div class="text-brown/30 text-xs">Meal plan subscriber</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-warm rounded-3xl p-6 fade-up food-card">
+          <div class="flex gap-1 mb-4">
+            <span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span>
+          </div>
+          <p class="text-brown/60 text-sm leading-relaxed mb-6">"We ordered for a company event — all 30 people were thrilled. Great variety of dishes, everything was fresh, and it arrived right on time. We'll definitely be ordering again!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center text-sm font-bold">A</div>
+            <div>
+              <div class="font-bold text-sm">Andrey M.</div>
+              <div class="text-brown/30 text-xs">Corporate order</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="py-20" id="order">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="bg-gradient-to-br from-orange to-orange-light rounded-4xl p-10 md:p-16 text-center text-white relative overflow-hidden fade-up">
+        <div class="absolute top-0 right-0 text-[200px] opacity-10 leading-none">🍽</div>
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-4 relative z-10">20% Off Your First Order</h2>
+        <p class="text-white/70 text-lg mb-8 relative z-10">Try it and see for yourself — home-cooked food delivered right to you</p>
+        <a href="#" class="inline-block bg-white text-orange font-extrabold px-10 py-4 rounded-full hover:shadow-xl hover:-translate-y-1 transition-all text-lg relative z-10">Choose a Meal</a>
+        <p class="text-white/40 text-sm mt-4 relative z-10">Promo code: YUMMY20</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 bg-brown">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2">
+        <span class="text-2xl">🍲</span>
+        <span class="text-lg font-extrabold text-white">Simply<span class="text-orange-light">Delicious</span></span>
+      </a>
+      <div class="flex gap-6 text-white/30 text-sm">
+        <a href="#" class="hover:text-orange-light transition-colors">Telegram</a>
+        <a href="#" class="hover:text-orange-light transition-colors">WhatsApp</a>
+        <a href="#" class="hover:text-orange-light transition-colors">Instagram</a>
+      </div>
+      <span class="text-white/20 text-sm">&copy; 2026 SimplyDelicious</span>
+    </div>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('nav');
+      nav.style.background = window.scrollY > 60 ? 'rgba(255,247,237,0.95)' : 'transparent';
+      nav.style.backdropFilter = window.scrollY > 60 ? 'blur(20px)' : 'none';
+      nav.style.boxShadow = window.scrollY > 60 ? '0 1px 10px rgba(0,0,0,0.05)' : 'none';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOTANICA — Rare Houseplants</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            leaf: '#2d5a3d',
+            'leaf-dark': '#1a3d28',
+            'leaf-light': '#4a7c5c',
+            moss: '#8fae7e',
+            'moss-light': '#b8cfad',
+            sand: '#f2ece4',
+            'sand-dark': '#e8dfd4',
+            'warm-bg': '#f9f6f1',
+            terra: '#c47d5a',
+            'terra-light': '#d9a588',
+            bark: '#3d2e22',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #f9f6f1; }
+    .font-display { font-family: 'Playfair Display', serif; }
+
+    /* Organic shapes */
+    .blob-1 {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      animation: morph 8s ease-in-out infinite;
+    }
+    .blob-2 {
+      border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%;
+      animation: morph 8s ease-in-out infinite reverse;
+    }
+    @keyframes morph {
+      0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    }
+
+    /* Leaf decoration */
+    .leaf-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5C30 5 15 20 15 30s15 25 15 25 15-15 15-25S30 5 30 5z' fill='none' stroke='%232d5a3d' stroke-width='0.5' opacity='0.05'/%3E%3C/svg%3E");
+    }
+
+    /* Plant card */
+    .plant-card {
+      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .plant-card:hover {
+      transform: translateY(-12px);
+    }
+    .plant-card:hover .plant-img {
+      transform: scale(1.06);
+    }
+    .plant-card:hover .plant-badge {
+      background: #2d5a3d;
+      color: #f9f6f1;
+    }
+    .plant-img {
+      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .plant-badge {
+      transition: all 0.3s ease;
+    }
+
+    /* Category pill */
+    .cat-pill {
+      transition: all 0.3s ease;
+    }
+    .cat-pill:hover {
+      background: #2d5a3d;
+      color: #f9f6f1;
+      transform: translateY(-2px);
+    }
+
+    /* Button styles */
+    .btn-leaf {
+      background: #2d5a3d;
+      color: #f9f6f1;
+      transition: all 0.4s ease;
+    }
+    .btn-leaf:hover {
+      background: #1a3d28;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(45,90,61,0.25);
+    }
+    .btn-leaf-outline {
+      border: 1.5px solid #2d5a3d;
+      color: #2d5a3d;
+      transition: all 0.4s ease;
+    }
+    .btn-leaf-outline:hover {
+      background: #2d5a3d;
+      color: #f9f6f1;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* Smooth scroll indicator */
+    @keyframes bounce-soft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+    .bounce-soft { animation: bounce-soft 2s ease-in-out infinite; }
+
+    /* Testimonial card */
+    .testimonial-card {
+      transition: all 0.4s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(45,90,61,0.08);
+    }
+  </style>
+</head>
+<body class="bg-warm-bg text-bark">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-warm-bg/90 backdrop-blur-xl">
+    <div class="max-w-[1300px] mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <svg class="w-8 h-8 text-leaf" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M16 2C16 2 6 10 6 18c0 5.523 4.477 10 10 10s10-4.477 10-10C26 10 16 2 16 2zm0 24c-4.418 0-8-3.582-8-8 0-5.5 6-12 8-14 2 2 8 8.5 8 14 0 4.418-3.582 8-8 8z"/>
+          <path d="M16 10v12M12 16c2 2 6 2 8 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="font-display text-xl font-medium tracking-wide text-leaf-dark">Botanica</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#catalog" class="text-bark/60 text-sm hover:text-leaf transition-colors">Catalog</a>
+        <a href="#care" class="text-bark/60 text-sm hover:text-leaf transition-colors">Care</a>
+        <a href="#about" class="text-bark/60 text-sm hover:text-leaf transition-colors">About Us</a>
+        <a href="#blog" class="text-bark/60 text-sm hover:text-leaf transition-colors">Blog</a>
+      </div>
+      <div class="flex items-center gap-5">
+        <button class="text-bark/60 hover:text-leaf transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </button>
+        <button class="relative text-bark/60 hover:text-leaf transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-terra text-white text-[9px] rounded-full flex items-center justify-center font-medium">3</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center overflow-hidden pt-20">
+    <!-- Background decorative blobs -->
+    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-moss/10 blob-1"></div>
+    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-leaf/5 blob-2"></div>
+
+    <div class="max-w-[1300px] mx-auto px-6 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Left: Text -->
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 bg-leaf/8 text-leaf px-4 py-2 rounded-full text-sm mb-8">
+            <span class="w-2 h-2 bg-leaf rounded-full"></span>
+            Free shipping on orders over $30
+          </div>
+          <h1 class="font-display text-5xl md:text-6xl lg:text-7xl leading-[1.05] mb-6">
+            Rare<br>
+            <span class="text-leaf italic">plants</span><br>
+            for your home
+          </h1>
+          <p class="text-bark/60 text-lg leading-relaxed max-w-md mb-10">
+            Collectible Hoyas, Philodendrons, and Monsteras. Careful delivery in specialized packaging across the United States.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#catalog" class="btn-leaf px-8 py-4 rounded-full text-sm font-medium">Browse catalog</a>
+            <a href="#care" class="btn-leaf-outline px-8 py-4 rounded-full text-sm font-medium">Care guide</a>
+          </div>
+
+          <!-- Stats -->
+          <div class="flex gap-10 mt-14 pt-8 border-t border-bark/10">
+            <div>
+              <p class="font-display text-3xl text-leaf">250+</p>
+              <p class="text-bark/50 text-sm mt-1">Plant species</p>
+            </div>
+            <div>
+              <p class="font-display text-3xl text-leaf">12K</p>
+              <p class="text-bark/50 text-sm mt-1">Happy customers</p>
+            </div>
+            <div>
+              <p class="font-display text-3xl text-leaf">98%</p>
+              <p class="text-bark/50 text-sm mt-1">Survival rate</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Hero Image -->
+        <div class="relative">
+          <div class="relative z-10 rounded-[2rem] overflow-hidden shadow-2xl shadow-leaf/10">
+            <img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=800&q=85" alt="Houseplant" class="w-full aspect-[4/5] object-cover">
+          </div>
+          <!-- Floating product badge -->
+          <div class="absolute -left-6 bottom-24 z-20 bg-white rounded-2xl p-4 shadow-xl shadow-bark/5 flex items-center gap-3">
+            <div class="w-14 h-14 rounded-xl overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=100&q=80" alt="" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <p class="font-medium text-sm">Hoya Kerrii</p>
+              <p class="text-leaf font-medium text-sm">$28</p>
+            </div>
+          </div>
+          <!-- Floating care badge -->
+          <div class="absolute -right-4 top-20 z-20 bg-white rounded-2xl p-4 shadow-xl shadow-bark/5">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">☀️</span>
+              <div>
+                <p class="font-medium text-xs">Indirect light</p>
+                <p class="text-bark/50 text-[11px]">Water once a week</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 bounce-soft">
+      <svg class="w-5 h-5 text-leaf/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="py-20 bg-warm-bg">
+    <div class="max-w-[1300px] mx-auto px-6">
+      <div class="text-center mb-12 reveal">
+        <span class="text-leaf text-sm font-medium">Categories</span>
+        <h2 class="font-display text-3xl md:text-4xl mt-2">Find <span class="italic text-leaf">your</span> plant</h2>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 reveal">
+        <button class="cat-pill bg-leaf text-sand px-6 py-3 rounded-full text-sm font-medium">All plants</button>
+        <button class="cat-pill bg-sand px-6 py-3 rounded-full text-sm font-medium text-bark/70">Hoyas</button>
+        <button class="cat-pill bg-sand px-6 py-3 rounded-full text-sm font-medium text-bark/70">Philodendrons</button>
+        <button class="cat-pill bg-sand px-6 py-3 rounded-full text-sm font-medium text-bark/70">Monsteras</button>
+        <button class="cat-pill bg-sand px-6 py-3 rounded-full text-sm font-medium text-bark/70">Cacti</button>
+        <button class="cat-pill bg-sand px-6 py-3 rounded-full text-sm font-medium text-bark/70">Succulents</button>
+        <button class="cat-pill bg-sand px-6 py-3 rounded-full text-sm font-medium text-bark/70">Pots</button>
+        <button class="cat-pill bg-sand px-6 py-3 rounded-full text-sm font-medium text-bark/70">Care</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section id="catalog" class="py-20 bg-warm-bg">
+    <div class="max-w-[1300px] mx-auto px-6">
+      <div class="flex items-end justify-between mb-12 reveal">
+        <div>
+          <span class="text-leaf text-sm font-medium">Bestsellers</span>
+          <h2 class="font-display text-3xl md:text-4xl mt-2">Popular picks</h2>
+        </div>
+        <a href="#" class="hidden md:flex items-center gap-2 text-leaf text-sm font-medium hover:gap-3 transition-all">
+          Full catalog
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Product 1 -->
+        <div class="plant-card reveal reveal-delay-1">
+          <div class="relative aspect-[3/4] bg-sand rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=500&q=80" alt="Hoya Kerrii" class="plant-img w-full h-full object-cover">
+            <span class="plant-badge absolute top-3 left-3 bg-sand-dark text-leaf px-3 py-1 rounded-full text-xs font-medium">Best</span>
+            <button class="absolute top-3 right-3 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-bark/40 hover:text-terra transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </button>
+          </div>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-medium">Hoya Kerrii</h3>
+              <p class="text-bark/50 text-sm mt-0.5">Hoya kerrii, variegated</p>
+            </div>
+            <span class="text-leaf font-semibold whitespace-nowrap">$28</span>
+          </div>
+          <div class="flex items-center gap-3 mt-3">
+            <div class="flex items-center gap-1 text-bark/40 text-xs">
+              <span>☀️</span> Bright light
+            </div>
+            <div class="flex items-center gap-1 text-bark/40 text-xs">
+              <span>💧</span> Moderate
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="plant-card reveal reveal-delay-2">
+          <div class="relative aspect-[3/4] bg-sand rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1637967886160-fd78dc3ce3f5?w=500&q=80" alt="Monstera" class="plant-img w-full h-full object-cover">
+            <span class="plant-badge absolute top-3 left-3 bg-terra/10 text-terra px-3 py-1 rounded-full text-xs font-medium">New</span>
+            <button class="absolute top-3 right-3 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-bark/40 hover:text-terra transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </button>
+          </div>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-medium">Monstera Thai</h3>
+              <p class="text-bark/50 text-sm mt-0.5">Thai Constellation</p>
+            </div>
+            <span class="text-leaf font-semibold whitespace-nowrap">$159</span>
+          </div>
+          <div class="flex items-center gap-3 mt-3">
+            <div class="flex items-center gap-1 text-bark/40 text-xs">
+              <span>☀️</span> Indirect
+            </div>
+            <div class="flex items-center gap-1 text-bark/40 text-xs">
+              <span>💧</span> Regular
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="plant-card reveal reveal-delay-2">
+          <div class="relative aspect-[3/4] bg-sand rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1620127252536-03bdfcb279cd?w=500&q=80" alt="Philodendron" class="plant-img w-full h-full object-cover">
+            <button class="absolute top-3 right-3 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-bark/40 hover:text-terra transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </button>
+          </div>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-medium">Philodendron Pink</h3>
+              <p class="text-bark/50 text-sm mt-0.5">Pink Princess</p>
+            </div>
+            <span class="text-leaf font-semibold whitespace-nowrap">$84</span>
+          </div>
+          <div class="flex items-center gap-3 mt-3">
+            <div class="flex items-center gap-1 text-bark/40 text-xs">
+              <span>☀️</span> Bright light
+            </div>
+            <div class="flex items-center gap-1 text-bark/40 text-xs">
+              <span>💧</span> Moderate
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="plant-card reveal reveal-delay-3">
+          <div class="relative aspect-[3/4] bg-sand rounded-2xl overflow-hidden mb-4">
+            <img src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=500&q=80" alt="Cactus" class="plant-img w-full h-full object-cover">
+            <span class="plant-badge absolute top-3 left-3 bg-leaf/10 text-leaf px-3 py-1 rounded-full text-xs font-medium">-20%</span>
+            <button class="absolute top-3 right-3 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-bark/40 hover:text-terra transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </button>
+          </div>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-medium">Hoya Compacta</h3>
+              <p class="text-bark/50 text-sm mt-0.5">Hindu Rope</p>
+            </div>
+            <div class="text-right">
+              <span class="text-bark/30 text-sm line-through">$35</span>
+              <span class="text-leaf font-semibold block">$28</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 mt-3">
+            <div class="flex items-center gap-1 text-bark/40 text-xs">
+              <span>☀️</span> Indirect
+            </div>
+            <div class="flex items-center gap-1 text-bark/40 text-xs">
+              <span>💧</span> Infrequent
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner: Plant Care Guide -->
+  <section id="care" class="py-24 bg-leaf relative overflow-hidden">
+    <div class="absolute inset-0 leaf-pattern opacity-30"></div>
+    <div class="relative z-10 max-w-[1300px] mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center reveal">
+        <div>
+          <span class="text-moss-light text-sm font-medium">Helpful tips</span>
+          <h2 class="font-display text-4xl md:text-5xl text-white mt-3 mb-6 leading-tight">
+            Care guide for<br><span class="italic">rare</span> plants
+          </h2>
+          <p class="text-moss-light/80 text-lg leading-relaxed mb-8">
+            Every plant comes with an individual care card. Watering, lighting, temperature — everything you need to know for healthy growth.
+          </p>
+          <div class="grid grid-cols-2 gap-4 mb-10">
+            <div class="bg-white/10 backdrop-blur rounded-xl p-5">
+              <span class="text-2xl mb-2 block">💧</span>
+              <h4 class="text-white font-medium text-sm">Watering</h4>
+              <p class="text-moss-light/60 text-xs mt-1">Individual schedule for each species</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-5">
+              <span class="text-2xl mb-2 block">☀️</span>
+              <h4 class="text-white font-medium text-sm">Lighting</h4>
+              <p class="text-moss-light/60 text-xs mt-1">Placement recommendations</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-5">
+              <span class="text-2xl mb-2 block">🌡️</span>
+              <h4 class="text-white font-medium text-sm">Temperature</h4>
+              <p class="text-moss-light/60 text-xs mt-1">Optimal indoor climate</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-5">
+              <span class="text-2xl mb-2 block">🌱</span>
+              <h4 class="text-white font-medium text-sm">Soil</h4>
+              <p class="text-moss-light/60 text-xs mt-1">Ready-made substrates in stock</p>
+            </div>
+          </div>
+          <a href="#" class="inline-flex items-center gap-2 bg-white text-leaf px-8 py-4 rounded-full text-sm font-medium hover:bg-sand transition-colors">
+            Read the guide
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+        <div class="relative">
+          <div class="rounded-[2rem] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&q=80" alt="Plant care" class="w-full aspect-[4/5] object-cover">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-24 bg-sand">
+    <div class="max-w-[1300px] mx-auto px-6">
+      <div class="text-center mb-14 reveal">
+        <span class="text-leaf text-sm font-medium">Reviews</span>
+        <h2 class="font-display text-3xl md:text-4xl mt-2">What our <span class="italic text-leaf">customers</span> say</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        <div class="testimonial-card bg-white rounded-2xl p-8">
+          <div class="flex items-center gap-1 mb-4">
+            <span class="text-terra">★</span><span class="text-terra">★</span><span class="text-terra">★</span><span class="text-terra">★</span><span class="text-terra">★</span>
+          </div>
+          <p class="text-bark/70 leading-relaxed mb-6">"I ordered a Hoya Kerrii — it arrived perfectly packaged. Not a single leaf was damaged! It's been sitting on my windowsill for a month and I love it."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-moss/20 rounded-full flex items-center justify-center text-leaf font-medium text-sm">AM</div>
+            <div>
+              <p class="font-medium text-sm">Anna M.</p>
+              <p class="text-bark/40 text-xs">New York</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card bg-white rounded-2xl p-8">
+          <div class="flex items-center gap-1 mb-4">
+            <span class="text-terra">★</span><span class="text-terra">★</span><span class="text-terra">★</span><span class="text-terra">★</span><span class="text-terra">★</span>
+          </div>
+          <p class="text-bark/70 leading-relaxed mb-6">"The Monstera Thai Constellation exceeded my expectations. Alive, healthy, with beautiful variegation. Thank you for the care card!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-moss/20 rounded-full flex items-center justify-center text-leaf font-medium text-sm">DK</div>
+            <div>
+              <p class="font-medium text-sm">Dmitry K.</p>
+              <p class="text-bark/40 text-xs">San Francisco</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card bg-white rounded-2xl p-8">
+          <div class="flex items-center gap-1 mb-4">
+            <span class="text-terra">★</span><span class="text-terra">★</span><span class="text-terra">★</span><span class="text-terra">★</span><span class="text-terra">★</span>
+          </div>
+          <p class="text-bark/70 leading-relaxed mb-6">"This is already my third order. The quality of the plants is outstanding, and delivery is fast. I really appreciate the care tips they include."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-moss/20 rounded-full flex items-center justify-center text-leaf font-medium text-sm">EV</div>
+            <div>
+              <p class="font-medium text-sm">Elena V.</p>
+              <p class="text-bark/40 text-xs">Austin</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="py-24 bg-warm-bg">
+    <div class="max-w-[600px] mx-auto px-6 text-center reveal">
+      <span class="text-3xl mb-4 block">🌿</span>
+      <h2 class="font-display text-3xl md:text-4xl mb-4">Stay updated on<br>new <span class="italic text-leaf">arrivals</span></h2>
+      <p class="text-bark/50 mb-8">Be the first to know about rare plants, discounts, and helpful care tips</p>
+      <div class="flex gap-3">
+        <input type="email" placeholder="Your email" class="flex-1 bg-sand border border-bark/10 px-6 py-4 rounded-full text-sm focus:outline-none focus:border-leaf transition-colors">
+        <button class="btn-leaf px-8 py-4 rounded-full text-sm font-medium whitespace-nowrap">Subscribe</button>
+      </div>
+      <p class="text-bark/30 text-xs mt-4">No spam. Unsubscribe in one click.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16 bg-leaf-dark">
+    <div class="max-w-[1300px] mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-14">
+        <div>
+          <div class="flex items-center gap-2 mb-6">
+            <svg class="w-7 h-7 text-moss" viewBox="0 0 32 32" fill="currentColor">
+              <path d="M16 2C16 2 6 10 6 18c0 5.523 4.477 10 10 10s10-4.477 10-10C26 10 16 2 16 2z"/>
+            </svg>
+            <span class="font-display text-xl text-white">Botanica</span>
+          </div>
+          <p class="text-moss/60 text-sm leading-relaxed">A shop for rare and collectible houseplants. Shipping across the United States.</p>
+        </div>
+        <div>
+          <h4 class="text-moss text-xs tracking-[0.15em] uppercase font-medium mb-6">Catalog</h4>
+          <div class="space-y-3">
+            <a href="#" class="block text-white/40 text-sm hover:text-moss transition-colors">Hoyas</a>
+            <a href="#" class="block text-white/40 text-sm hover:text-moss transition-colors">Philodendrons</a>
+            <a href="#" class="block text-white/40 text-sm hover:text-moss transition-colors">Monsteras</a>
+            <a href="#" class="block text-white/40 text-sm hover:text-moss transition-colors">Cacti</a>
+            <a href="#" class="block text-white/40 text-sm hover:text-moss transition-colors">Pots & Soil</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-moss text-xs tracking-[0.15em] uppercase font-medium mb-6">Customer Service</h4>
+          <div class="space-y-3">
+            <a href="#" class="block text-white/40 text-sm hover:text-moss transition-colors">Shipping & Payment</a>
+            <a href="#" class="block text-white/40 text-sm hover:text-moss transition-colors">Returns</a>
+            <a href="#" class="block text-white/40 text-sm hover:text-moss transition-colors">Care Guide</a>
+            <a href="#" class="block text-white/40 text-sm hover:text-moss transition-colors">Blog</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-moss text-xs tracking-[0.15em] uppercase font-medium mb-6">Contact</h4>
+          <div class="space-y-3">
+            <p class="text-white/40 text-sm">1 (800) 555-1234</p>
+            <p class="text-white/40 text-sm">hello@botanica.com</p>
+            <p class="text-white/40 text-sm">Mon-Sun: 9:00 AM - 9:00 PM</p>
+          </div>
+          <div class="flex gap-3 mt-6">
+            <a href="#" class="w-9 h-9 bg-white/5 rounded-full flex items-center justify-center text-white/40 hover:bg-moss/20 hover:text-moss transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 bg-white/5 rounded-full flex items-center justify-center text-white/40 hover:bg-moss/20 hover:text-moss transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 17.406c-.248.694-1.45 1.34-1.972 1.413-.523.074-1.005.037-1.871-.118-.432-.136-.985-.319-1.694-.625-2.981-1.287-4.928-4.289-5.077-4.487-.148-.199-1.213-1.612-1.213-3.074 0-1.463.768-2.182 1.04-2.479.272-.298.594-.372.792-.372.199 0 .397.002.57.01.182.01.427-.069.669.51.247.595.841 2.058.916 2.207.075.149.124.323.025.52-.1.199-.149.323-.298.497-.148.173-.312.387-.446.52-.148.148-.303.309-.13.606.173.298.77 1.271 1.653 2.059 1.135 1.012 2.093 1.325 2.39 1.475.297.148.471.124.644-.075.173-.198.743-.867.94-1.164.199-.298.397-.249.67-.15.272.1 1.733.818 2.03.967.298.149.496.223.57.347.075.124.075.719-.173 1.413z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 bg-white/5 rounded-full flex items-center justify-center text-white/40 hover:bg-moss/20 hover:text-moss transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9a6.33 6.33 0 00-.79-.05A6.34 6.34 0 003.15 15.3a6.34 6.34 0 0010.86 4.43 6.34 6.34 0 001.83-4.43V8.73a8.3 8.3 0 004.87 1.56V6.84a4.85 4.85 0 01-1.12-.15z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="h-px bg-white/5 mb-8"></div>
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-white/20 text-xs">&copy; 2024 Botanica. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-white/20 text-xs hover:text-moss transition-colors">Privacy Policy</a>
+          <a href="#" class="text-white/20 text-xs hover:text-moss transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOICE — Public Speaking Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#f8f4ed',
+            gold: '#b8953e',
+            'gold-light': '#d4b96a',
+            dark: '#1a1a1a',
+            'dark-soft': '#2d2d2d',
+          },
+          fontFamily: {
+            heading: ['Georgia', 'Times New Roman', 'serif'],
+            body: ['system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    .hero-gradient { background: linear-gradient(135deg, rgba(26,26,26,0.92) 0%, rgba(26,26,26,0.7) 50%, rgba(26,26,26,0.4) 100%); }
+    .gold-line { width: 60px; height: 3px; background: #b8953e; }
+    .card-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+    .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .counter-num { font-variant-numeric: tabular-nums; }
+    .btn-gold { background: linear-gradient(135deg, #b8953e 0%, #d4b96a 100%); transition: all 0.3s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(184,149,62,0.4); }
+    .testimonial-card { border-left: 3px solid #b8953e; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .float-anim { animation: float 6s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-cream text-dark font-body">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 transition-all duration-500" id="nav">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+      <a href="#" class="font-heading text-2xl text-white tracking-wider">VOICE<span class="text-gold">.</span></a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#program" class="text-white/80 hover:text-gold transition-colors text-sm tracking-wide">Program</a>
+        <a href="#results" class="text-white/80 hover:text-gold transition-colors text-sm tracking-wide">Results</a>
+        <a href="#reviews" class="text-white/80 hover:text-gold transition-colors text-sm tracking-wide">Reviews</a>
+        <a href="#cta" class="btn-gold text-dark font-semibold px-6 py-2.5 rounded-full text-sm">Enroll Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1920&q=80" alt="Speaker on stage" class="w-full h-full object-cover">
+      <div class="hero-gradient absolute inset-0"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-32 grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <div class="flex items-center gap-4 mb-8">
+          <div class="gold-line"></div>
+          <span class="text-gold text-sm tracking-[0.2em] uppercase font-medium">Public Speaking Studio</span>
+        </div>
+        <h1 class="font-heading text-5xl md:text-7xl text-white leading-[1.1] mb-6">
+          Speak so that people <em class="text-gold not-italic">listen</em>
+        </h1>
+        <p class="text-white/60 text-lg leading-relaxed mb-10 max-w-lg">
+          A signature methodology for unlocking your voice and confidence. In 8 weeks you will learn to speak in front of any audience without fear or anxiety.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#cta" class="btn-gold text-dark font-semibold px-8 py-4 rounded-full text-base">Sign Up for a Trial Class</a>
+          <a href="#program" class="border border-white/20 text-white px-8 py-4 rounded-full hover:border-gold hover:text-gold transition-all text-base">Course Program</a>
+        </div>
+      </div>
+      <div class="hidden lg:flex justify-end">
+        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 float-anim">
+          <div class="text-center">
+            <div class="text-6xl font-heading text-gold mb-2">12+</div>
+            <div class="text-white/50 text-sm">years of experience</div>
+          </div>
+          <div class="w-full h-px bg-white/10 my-6"></div>
+          <div class="text-center">
+            <div class="text-6xl font-heading text-gold mb-2">3,000</div>
+            <div class="text-white/50 text-sm">graduates</div>
+          </div>
+          <div class="w-full h-px bg-white/10 my-6"></div>
+          <div class="text-center">
+            <div class="text-6xl font-heading text-gold mb-2">98%</div>
+            <div class="text-white/50 text-sm">satisfied students</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2">
+      <div class="w-px h-16 bg-gradient-to-b from-transparent to-gold/50"></div>
+    </div>
+  </section>
+
+  <!-- Program -->
+  <section class="py-24 lg:py-32" id="program">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-20 fade-up">
+        <span class="text-gold text-sm tracking-[0.2em] uppercase font-medium">Program</span>
+        <h2 class="font-heading text-4xl md:text-5xl mt-4 mb-6">What You Will Learn</h2>
+        <p class="text-dark/50 max-w-2xl mx-auto text-lg">An 8-module course, each designed to sharpen a specific public speaking skill</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="card-hover bg-white rounded-2xl p-8 fade-up">
+          <div class="w-14 h-14 bg-cream rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+          </div>
+          <h3 class="font-heading text-xl mb-3">Voice Training</h3>
+          <p class="text-dark/50 leading-relaxed">Learn to control your timbre, volume, and intonation. Your voice will become your greatest instrument.</p>
+          <div class="mt-6 text-gold text-sm font-medium">Module 1-2 → 2 weeks</div>
+        </div>
+
+        <div class="card-hover bg-white rounded-2xl p-8 fade-up">
+          <div class="w-14 h-14 bg-cream rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </div>
+          <h3 class="font-heading text-xl mb-3">Audience Engagement</h3>
+          <p class="text-dark/50 leading-relaxed">How to hold the room's attention, work with eye contact and gestures, and engage your listeners.</p>
+          <div class="mt-6 text-gold text-sm font-medium">Module 3-4 → 2 weeks</div>
+        </div>
+
+        <div class="card-hover bg-white rounded-2xl p-8 fade-up">
+          <div class="w-14 h-14 bg-cream rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3 class="font-heading text-xl mb-3">Speech Structure</h3>
+          <p class="text-dark/50 leading-relaxed">Formulas for persuasive speech, storytelling, working with arguments and emotional hooks.</p>
+          <div class="mt-6 text-gold text-sm font-medium">Module 5-6 → 2 weeks</div>
+        </div>
+
+        <div class="card-hover bg-white rounded-2xl p-8 fade-up lg:col-span-1.5">
+          <div class="w-14 h-14 bg-cream rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="font-heading text-xl mb-3">Overcoming Stage Fright</h3>
+          <p class="text-dark/50 leading-relaxed">Techniques for managing anxiety, methods for quick self-calming, and recovering from freezing on stage.</p>
+          <div class="mt-6 text-gold text-sm font-medium">Module 7 → 1 week</div>
+        </div>
+
+        <div class="card-hover bg-dark rounded-2xl p-8 fade-up lg:col-span-2 flex flex-col md:flex-row md:items-center gap-8">
+          <div class="flex-1">
+            <div class="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+            </div>
+            <h3 class="font-heading text-xl text-white mb-3">Final Presentation</h3>
+            <p class="text-white/50 leading-relaxed">Preparation and delivery of a public speech in front of a live audience. Video recording + instructor feedback.</p>
+          </div>
+          <div class="text-gold font-heading text-5xl whitespace-nowrap">Module 8</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results Counter -->
+  <section class="py-20 bg-dark" id="results">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center fade-up">
+          <div class="font-heading text-5xl md:text-6xl text-gold counter-num mb-3">3,247</div>
+          <div class="text-white/40 text-sm tracking-wide uppercase">graduates</div>
+        </div>
+        <div class="text-center fade-up">
+          <div class="font-heading text-5xl md:text-6xl text-gold counter-num mb-3">12</div>
+          <div class="text-white/40 text-sm tracking-wide uppercase">years in the industry</div>
+        </div>
+        <div class="text-center fade-up">
+          <div class="font-heading text-5xl md:text-6xl text-gold counter-num mb-3">94%</div>
+          <div class="text-white/40 text-sm tracking-wide uppercase">increased their income</div>
+        </div>
+        <div class="text-center fade-up">
+          <div class="font-heading text-5xl md:text-6xl text-gold counter-num mb-3">8</div>
+          <div class="text-white/40 text-sm tracking-wide uppercase">week course</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-24 lg:py-32" id="reviews">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-20 fade-up">
+        <span class="text-gold text-sm tracking-[0.2em] uppercase font-medium">Testimonials</span>
+        <h2 class="font-heading text-4xl md:text-5xl mt-4">What Our Students Say</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="testimonial-card bg-white rounded-2xl p-8 card-hover fade-up">
+          <div class="flex gap-1 mb-6">
+            <span class="text-gold text-lg">&#9733;</span><span class="text-gold text-lg">&#9733;</span><span class="text-gold text-lg">&#9733;</span><span class="text-gold text-lg">&#9733;</span><span class="text-gold text-lg">&#9733;</span>
+          </div>
+          <p class="text-dark/70 leading-relaxed mb-8">"Before the course I literally trembled before every meeting. Now I give presentations to 200+ people and love every moment of it. The best investment in myself."</p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-cream rounded-full flex items-center justify-center font-heading text-gold text-lg">A</div>
+            <div>
+              <div class="font-semibold text-sm">Anna Svetlova</div>
+              <div class="text-dark/40 text-sm">Product Manager, Google</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card bg-white rounded-2xl p-8 card-hover fade-up">
+          <div class="flex gap-1 mb-6">
+            <span class="text-gold text-lg">&#9733;</span><span class="text-gold text-lg">&#9733;</span><span class="text-gold text-lg">&#9733;</span><span class="text-gold text-lg">&#9733;</span><span class="text-gold text-lg">&#9733;</span>
+          </div>
+          <p class="text-dark/70 leading-relaxed mb-8">"I am an entrepreneur, and it is critical for me to communicate ideas clearly. The course gave me a system: how to prepare, how to open, and how to hold attention."</p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-cream rounded-full flex items-center justify-center font-heading text-gold text-lg">D</div>
+            <div>
+              <div class="font-semibold text-sm">Dmitry Kozlov</div>
+              <div class="text-dark/40 text-sm">CEO, TechStart</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card bg-white rounded-2xl p-8 card-hover fade-up">
+          <div class="flex gap-1 mb-6">
+            <span class="text-gold text-lg">&#9733;</span><span class="text-gold text-lg">&#9733;</span><span class="text-gold text-lg">&#9733;</span><span class="text-gold text-lg">&#9733;</span><span class="text-gold text-lg">&#9733;</span>
+          </div>
+          <p class="text-dark/70 leading-relaxed mb-8">"My dissertation defense went brilliantly. The committee noted it was one of the best presentations in recent years. Thank you, VOICE studio!"</p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-cream rounded-full flex items-center justify-center font-heading text-gold text-lg">M</div>
+            <div>
+              <div class="font-semibold text-sm">Maria Efremova</div>
+              <div class="text-dark/40 text-sm">PhD Candidate, Columbia University</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="py-24 bg-dark relative overflow-hidden" id="cta">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-gold rounded-full blur-[150px]"></div>
+      <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold rounded-full blur-[150px]"></div>
+    </div>
+    <div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
+      <span class="text-gold text-sm tracking-[0.2em] uppercase font-medium">Get Started Now</span>
+      <h2 class="font-heading text-4xl md:text-5xl text-white mt-4 mb-6">Sign Up for a Free<br>Trial Class</h2>
+      <p class="text-white/50 text-lg mb-10">Meet your instructor, experience the methodology, and receive a personalized plan to develop your public speaking skills</p>
+      <a href="#" class="btn-gold inline-block text-dark font-semibold px-10 py-4 rounded-full text-lg">Sign Up for Free</a>
+      <p class="text-white/30 text-sm mt-6">Only 4 spots left in the April group</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 bg-dark-soft border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="#" class="font-heading text-xl text-white tracking-wider">VOICE<span class="text-gold">.</span></a>
+      <div class="flex gap-6 text-white/30 text-sm">
+        <a href="#" class="hover:text-gold transition-colors">Twitter</a>
+        <a href="#" class="hover:text-gold transition-colors">Facebook</a>
+        <a href="#" class="hover:text-gold transition-colors">YouTube</a>
+      </div>
+      <span class="text-white/20 text-sm">&copy; 2026 VOICE. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Nav background on scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('nav');
+      if (window.scrollY > 80) {
+        nav.style.background = 'rgba(26,26,26,0.95)';
+        nav.style.backdropFilter = 'blur(20px)';
+        nav.style.padding = '0';
+      } else {
+        nav.style.background = 'transparent';
+        nav.style.backdropFilter = 'none';
+        nav.style.padding = '';
+      }
+    });
+  </script>
+</body>
+</html>

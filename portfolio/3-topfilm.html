@@ -1,0 +1,472 @@
+<!-- SITE 3: TOPFILM — Online Cinema (dark streaming interface) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TopFilm - Online Cinema</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: #0a0a0a; color: #fff; overflow-x: hidden; }
+        ::-webkit-scrollbar { height: 4px; width: 6px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb { background: #e50914; border-radius: 10px; }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 50px; transition: background 0.3s;
+        }
+        .logo { font-size: 28px; font-weight: 900; color: #e50914; letter-spacing: -1px; }
+        nav ul { list-style: none; display: flex; gap: 30px; }
+        nav ul a { text-decoration: none; color: #bbb; font-weight: 500; font-size: 14px; transition: 0.3s; letter-spacing: 0.5px; }
+        nav ul a:hover { color: #fff; }
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .search-box {
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 6px; padding: 8px 14px; color: #fff; font-size: 13px;
+            outline: none; width: 200px; font-family: inherit;
+        }
+        .search-box::placeholder { color: #888; }
+        .nav-avatar {
+            width: 34px; height: 34px; border-radius: 6px;
+            background: linear-gradient(135deg, #e50914, #b20710);
+            display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+        }
+
+        /* HERO BANNER */
+        .hero {
+            min-height: 85vh; position: relative;
+            background: linear-gradient(90deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.1) 100%),
+                        url('https://image.tmdb.org/t/p/original/lE9KpVwgeWHMwgwkNaeH5nEFh20.jpg') right center/cover;
+            display: flex; align-items: flex-end; padding: 0 50px 80px;
+        }
+        .hero-content { max-width: 550px; }
+        .hero-badge {
+            display: inline-block; padding: 4px 12px; background: #e50914; color: #fff;
+            border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 15px;
+        }
+        .hero h1 { font-size: 48px; font-weight: 900; line-height: 1.1; margin-bottom: 15px; letter-spacing: -1px; }
+        .hero-meta { display: flex; gap: 15px; align-items: center; margin-bottom: 15px; font-size: 13px; color: #aaa; }
+        .hero-meta span { display: flex; align-items: center; gap: 5px; }
+        .hero-rating { color: #ffd700; font-weight: 700; }
+        .hero p { font-size: 15px; color: #ccc; line-height: 1.7; margin-bottom: 25px; }
+        .hero-btns { display: flex; gap: 12px; }
+        .btn-watch {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 30px; background: #e50914; color: #fff;
+            border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 15px;
+            transition: 0.3s; border: none; cursor: pointer;
+        }
+        .btn-watch:hover { background: #f6121d; transform: scale(1.02); }
+        .btn-more {
+            padding: 14px 30px; background: rgba(255,255,255,0.15); color: #fff;
+            border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 15px;
+            transition: 0.3s; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn-more:hover { background: rgba(255,255,255,0.25); }
+
+        /* CATEGORIES */
+        .categories {
+            padding: 30px 50px 10px; display: flex; gap: 10px; flex-wrap: wrap;
+        }
+        .cat-tag {
+            padding: 8px 20px; background: #1a1a1a; border: 1px solid #2a2a2a;
+            border-radius: 20px; color: #bbb; font-size: 13px; font-weight: 500;
+            cursor: pointer; transition: 0.3s;
+        }
+        .cat-tag:hover, .cat-tag.active { background: #e50914; border-color: #e50914; color: #fff; }
+
+        /* MOVIE ROWS */
+        .movie-section { padding: 30px 50px 10px; }
+        .section-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
+        }
+        .section-header h2 { font-size: 22px; font-weight: 700; }
+        .see-all { color: #e50914; font-size: 13px; text-decoration: none; font-weight: 600; }
+        .see-all:hover { text-decoration: underline; }
+
+        .movie-row {
+            display: flex; gap: 15px; overflow-x: auto; padding-bottom: 15px;
+            scroll-snap-type: x mandatory;
+        }
+        .movie-card {
+            flex: 0 0 185px; scroll-snap-align: start;
+            border-radius: 8px; overflow: hidden; position: relative;
+            transition: all 0.3s; cursor: pointer;
+        }
+        .movie-card:hover { transform: scale(1.08); z-index: 5; }
+        .movie-card img {
+            width: 100%; height: 278px; object-fit: cover; display: block;
+        }
+        .movie-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.95));
+            padding: 60px 12px 12px; opacity: 0; transition: 0.3s;
+        }
+        .movie-card:hover .movie-overlay { opacity: 1; }
+        .movie-overlay .title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+        .movie-overlay .info { font-size: 11px; color: #aaa; }
+        .movie-overlay .rating { color: #ffd700; font-size: 12px; font-weight: 700; }
+
+        /* WIDE CARDS ROW */
+        .wide-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .wide-card {
+            border-radius: 10px; overflow: hidden; position: relative; height: 200px; cursor: pointer;
+            transition: 0.3s;
+        }
+        .wide-card:hover { transform: scale(1.03); }
+        .wide-card img { width: 100%; height: 100%; object-fit: cover; }
+        .wide-card-overlay {
+            position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(0,0,0,0.9));
+            display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
+        }
+        .wide-card-overlay h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+        .wide-card-overlay p { font-size: 12px; color: #aaa; }
+
+        /* TOP 10 */
+        .top10-row { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 15px; }
+        .top10-card {
+            flex: 0 0 200px; display: flex; align-items: flex-end; position: relative;
+            cursor: pointer; transition: 0.3s;
+        }
+        .top10-card:hover { transform: scale(1.05); }
+        .top10-num {
+            font-size: 120px; font-weight: 900; color: transparent;
+            -webkit-text-stroke: 3px #333; line-height: 0.85; margin-right: -20px;
+            position: relative; z-index: 2;
+        }
+        .top10-card img {
+            width: 130px; height: 195px; object-fit: cover; border-radius: 6px;
+            position: relative; z-index: 3;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 40px; padding: 40px 50px; border-top: 1px solid #1a1a1a;
+            color: #555; font-size: 13px;
+        }
+        .footer-grid { display: flex; justify-content: space-between; margin-bottom: 30px; }
+        .footer-col h4 { color: #888; font-size: 13px; font-weight: 600; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-col a { display: block; color: #555; text-decoration: none; margin-bottom: 8px; font-size: 13px; transition: 0.3s; }
+        .footer-col a:hover { color: #e50914; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #1a1a1a; }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; }
+            nav ul { display: none; }
+            .search-box { display: none; }
+            .hero { padding: 0 20px 60px; min-height: 70vh; }
+            .hero h1 { font-size: 28px; }
+            .movie-section, .categories { padding-left: 20px; padding-right: 20px; }
+            .wide-row { grid-template-columns: repeat(2, 1fr); }
+            footer { padding: 30px 20px; }
+            .footer-grid { flex-direction: column; gap: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">TOPFILM</div>
+    <ul>
+        <li><a href="#">Movies</a></li>
+        <li><a href="#">TV Shows</a></li>
+        <li><a href="#">Cartoons</a></li>
+        <li><a href="#">Collections</a></li>
+        <li><a href="#">Subscription</a></li>
+    </ul>
+    <div class="nav-right">
+        <input class="search-box" type="text" placeholder="Search movies...">
+        <div class="nav-avatar">A</div>
+    </div>
+</nav>
+
+<!-- HERO BANNER -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-badge">Premiere</span>
+        <h1>Avatar: Fire and Ash</h1>
+        <div class="hero-meta">
+            <span class="hero-rating">&#9733; 8.4</span>
+            <span>2025</span>
+            <span>Sci-Fi</span>
+            <span>2 h 48 min</span>
+            <span>16+</span>
+        </div>
+        <p>Jake Sully and Neytiri once again fight for the future of Pandora. This time the threat comes from within — an ancient force awakens in the depths of the planet.</p>
+        <div class="hero-btns">
+            <button class="btn-watch">&#9654; Watch</button>
+            <a href="#" class="btn-more">Details</a>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="categories">
+    <span class="cat-tag active">All</span>
+    <span class="cat-tag">Action</span>
+    <span class="cat-tag">Comedy</span>
+    <span class="cat-tag">Drama</span>
+    <span class="cat-tag">Sci-Fi</span>
+    <span class="cat-tag">Thriller</span>
+    <span class="cat-tag">Horror</span>
+    <span class="cat-tag">Animation</span>
+    <span class="cat-tag">Documentary</span>
+</div>
+
+<!-- TRENDING NOW -->
+<section class="movie-section">
+    <div class="section-header">
+        <h2>Trending Now</h2>
+        <a href="#" class="see-all">All &#8594;</a>
+    </div>
+    <div class="movie-row">
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/5VhF4IxrieKUVBYZ5As4AVphsUH.jpg" alt="Scream 7">
+            <div class="movie-overlay">
+                <div class="rating">&#9733; 7.8</div>
+                <div class="title">Scream 7</div>
+                <div class="info">Horror, 2025</div>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/6HqXgrCDKLNX9Wxs5ZhsJx6fgoe.jpg" alt="Peaky Blinders">
+            <div class="movie-overlay">
+                <div class="rating">&#9733; 8.6</div>
+                <div class="title">Peaky Blinders: The Immortal</div>
+                <div class="info">Crime, 2025</div>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/sNnIZ06lIU8TnnlOT7tK87C9bPj.jpg" alt="War Machine">
+            <div class="movie-overlay">
+                <div class="rating">&#9733; 7.5</div>
+                <div class="title">War Machine</div>
+                <div class="info">Action, 2025</div>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/rXqR2EWniXLzrs6cDmFCAueTlgc.jpg" alt="Greenland 2">
+            <div class="movie-overlay">
+                <div class="rating">&#9733; 7.2</div>
+                <div class="title">Greenland 2</div>
+                <div class="info">Disaster, 2025</div>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/1PQLWjtGH1QfiGlFI83WUFbw5GN.jpg" alt="Zootopia 2">
+            <div class="movie-overlay">
+                <div class="rating">&#9733; 8.1</div>
+                <div class="title">Zootopia 2</div>
+                <div class="info">Animation, 2025</div>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/dTFbdBTPTxhlPk4tdMmivu0FCrC.jpg" alt="The Astronaut">
+            <div class="movie-overlay">
+                <div class="rating">&#9733; 8.3</div>
+                <div class="title">The Astronaut</div>
+                <div class="info">Sci-Fi, 2025</div>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/cytGWiEiqGD8vxaSD7noaLrZwIR.jpg" alt="Silent Hill">
+            <div class="movie-overlay">
+                <div class="rating">&#9733; 6.9</div>
+                <div class="title">Return to Silent Hill</div>
+                <div class="info">Horror, 2025</div>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/6T7ra8tsoYCQJMTZpkAqbKS17lE.jpg" alt="Crime 101">
+            <div class="movie-overlay">
+                <div class="rating">&#9733; 7.7</div>
+                <div class="title">Heist of the Century</div>
+                <div class="info">Thriller, 2025</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TOP 10 -->
+<section class="movie-section">
+    <div class="section-header">
+        <h2>Top 10 This Week</h2>
+        <a href="#" class="see-all">All &#8594;</a>
+    </div>
+    <div class="top10-row">
+        <div class="top10-card">
+            <span class="top10-num">1</span>
+            <img src="https://image.tmdb.org/t/p/w500/lE9KpVwgeWHMwgwkNaeH5nEFh20.jpg" alt="Avatar 3">
+        </div>
+        <div class="top10-card">
+            <span class="top10-num">2</span>
+            <img src="https://image.tmdb.org/t/p/w500/6HqXgrCDKLNX9Wxs5ZhsJx6fgoe.jpg" alt="Peaky Blinders">
+        </div>
+        <div class="top10-card">
+            <span class="top10-num">3</span>
+            <img src="https://image.tmdb.org/t/p/w500/5VhF4IxrieKUVBYZ5As4AVphsUH.jpg" alt="Scream 7">
+        </div>
+        <div class="top10-card">
+            <span class="top10-num">4</span>
+            <img src="https://image.tmdb.org/t/p/w500/sNnIZ06lIU8TnnlOT7tK87C9bPj.jpg" alt="War Machine">
+        </div>
+        <div class="top10-card">
+            <span class="top10-num">5</span>
+            <img src="https://image.tmdb.org/t/p/w500/1PQLWjtGH1QfiGlFI83WUFbw5GN.jpg" alt="Zootopia 2">
+        </div>
+        <div class="top10-card">
+            <span class="top10-num">6</span>
+            <img src="https://image.tmdb.org/t/p/w500/rXqR2EWniXLzrs6cDmFCAueTlgc.jpg" alt="Greenland 2">
+        </div>
+        <div class="top10-card">
+            <span class="top10-num">7</span>
+            <img src="https://image.tmdb.org/t/p/w500/dTFbdBTPTxhlPk4tdMmivu0FCrC.jpg" alt="The Astronaut">
+        </div>
+        <div class="top10-card">
+            <span class="top10-num">8</span>
+            <img src="https://image.tmdb.org/t/p/w500/4PvnAwa0JUo6ATPy15tiBxRwfP6.jpg" alt="The Whistle">
+        </div>
+    </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="movie-section">
+    <div class="section-header">
+        <h2>Collections for You</h2>
+        <a href="#" class="see-all">All &#8594;</a>
+    </div>
+    <div class="wide-row">
+        <div class="wide-card">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&h=300&fit=crop" alt="Sci-Fi">
+            <div class="wide-card-overlay">
+                <h3>Best Sci-Fi</h3>
+                <p>42 movies</p>
+            </div>
+        </div>
+        <div class="wide-card">
+            <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=500&h=300&fit=crop" alt="Horror">
+            <div class="wide-card-overlay">
+                <h3>Horror Night</h3>
+                <p>38 movies</p>
+            </div>
+        </div>
+        <div class="wide-card">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&h=300&fit=crop" alt="Crime">
+            <div class="wide-card-overlay">
+                <h3>Crime Masterpieces</h3>
+                <p>56 movies</p>
+            </div>
+        </div>
+        <div class="wide-card">
+            <img src="https://images.unsplash.com/photo-1518676590747-1e3dcf5a9953?w=500&h=300&fit=crop" alt="Comedy">
+            <div class="wide-card-overlay">
+                <h3>Evening Comedies</h3>
+                <p>65 movies</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEW RELEASES -->
+<section class="movie-section">
+    <div class="section-header">
+        <h2>New Releases</h2>
+        <a href="#" class="see-all">All &#8594;</a>
+    </div>
+    <div class="movie-row">
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/tZsVALMor8lsFNH4FYqxyRJ9ylA.jpg" alt="Shelter">
+            <div class="movie-overlay">
+                <div class="rating">&#9733; 7.1</div>
+                <div class="title">Shelter</div>
+                <div class="info">Thriller, 2025</div>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/nP3oMYwggLjnv5v1oQSmUso6yTd.jpg" alt="Hoppers">
+            <div class="movie-overlay">
+                <div class="rating">&#9733; 7.5</div>
+                <div class="title">Hoppers</div>
+                <div class="info">Adventure, 2025</div>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/iGpMm603GUKH2SiXB2S5m4sZ17t.jpg" alt="Your Heart">
+            <div class="movie-overlay">
+                <div class="rating">&#9733; 7.9</div>
+                <div class="title">Your Heart Will Break</div>
+                <div class="info">Drama, 2025</div>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/lLyipreraQYBCpzABtqBXEeYlqJ.jpg" alt="Mercy">
+            <div class="movie-overlay">
+                <div class="rating">&#9733; 6.8</div>
+                <div class="title">Mercy</div>
+                <div class="info">Action, 2025</div>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/zuXjNG3o6as2au643nyXcdiKrfB.jpg" alt="Wuthering Heights">
+            <div class="movie-overlay">
+                <div class="rating">&#9733; 7.4</div>
+                <div class="title">Wuthering Heights</div>
+                <div class="info">Drama, 2025</div>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/ov8vrRLZGoXHpYjSY9Vpv1tHJX7.jpg" alt="Dhurandhar">
+            <div class="movie-overlay">
+                <div class="rating">&#9733; 7.6</div>
+                <div class="title">Dhurandhar: Retribution</div>
+                <div class="info">Action, 2025</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>Navigation</h4>
+            <a href="#">Movies</a>
+            <a href="#">TV Shows</a>
+            <a href="#">Cartoons</a>
+            <a href="#">Collections</a>
+        </div>
+        <div class="footer-col">
+            <h4>Genres</h4>
+            <a href="#">Action</a>
+            <a href="#">Comedy</a>
+            <a href="#">Drama</a>
+            <a href="#">Sci-Fi</a>
+        </div>
+        <div class="footer-col">
+            <h4>Information</h4>
+            <a href="#">About the Service</a>
+            <a href="#">Subscription</a>
+            <a href="#">Legal Information</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="#">FAQ</a>
+            <a href="#">Help</a>
+            <a href="#">support@topfilm.ru</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2024 TopFilm. All rights reserved. Movie data provided by TMDB.
+    </div>
+</footer>
+
+</body>
+</html>
